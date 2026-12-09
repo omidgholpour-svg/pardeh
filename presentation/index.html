@@ -5,12 +5,14 @@
 <title>PERSÉ · طراحی جامع محصول</title>
 <style>
 @font-face{font-family:'Vazirmatn';src:url('fonts/Vazirmatn.ttf') format('truetype');font-weight:100 900}
-@font-face{font-family:'Lalezar';src:url('fonts/Lalezar.ttf') format('truetype')}
+@font-face{font-family:'Marhey';src:url('fonts/Marhey.ttf') format('truetype');font-weight:300 700}
+@font-face{font-family:'Kaushan';src:url('fonts/Kaushan.ttf') format('truetype')}
+@font-face{font-family:'Inter';src:url('fonts/Inter.ttf') format('truetype');font-weight:100 900}
 @page{size:1600px 900px;margin:0}
 :root{
-  --night:#17142B; --night2:#221E3D; --red:#C2253D; --red2:#FF5470; --sun:#FFC24B;
-  --paper:#FBF6EC; --card:#FFFFFF; --line:#E7E0D2; --muted:#6A6680; --ink:#17142B; --soft:#F3ECDD;
-  --body:'Vazirmatn',Tahoma,sans-serif; --disp:'Lalezar','Vazirmatn',sans-serif;
+  --night:#12347C; --night2:#0E2A68; --red:#4E5BD1; --red2:#B7C6EF; --sun:#B7C6EF;
+  --paper:#F3F0E8; --card:#FFFFFF; --line:#E1E1EA; --muted:#5E6782; --ink:#12347C; --soft:#F0F2FC;
+  --body:'Vazirmatn',Tahoma,sans-serif; --disp:'Vazirmatn',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#888}
@@ -18,25 +20,25 @@ body{font-family:var(--body);color:var(--ink);font-size:19px;line-height:1.75;-w
 .page{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);page-break-after:always;break-after:page;padding:104px 96px 80px}
 .page:last-child{page-break-after:auto}
 b,strong{font-weight:800}
-.en{font-family:'Vazirmatn',sans-serif;direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+.en{font-family:'Inter','Vazirmatn',sans-serif;direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
 
 /* chrome */
 .hd{position:absolute;top:38px;right:96px;left:96px;display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted)}
 .hd .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800}
-.hd .brand svg{width:30px;height:30px}
+.hd .brand svg.lg{width:76px;height:44px;margin-top:-6px}
 .hd .sec{display:flex;align-items:center;gap:10px}
 .hd .sec i{font-style:normal;background:var(--night);color:var(--sun);border-radius:999px;padding:1px 12px;font-weight:800}
 .ft{position:absolute;bottom:30px;right:96px;left:96px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
 .ft .pn{font-weight:800;color:var(--ink)}
-.dark .hd,.dark .ft{color:#A09CBA}.dark .hd .brand,.dark .ft .pn{color:#F1EFFA}
+.dark .hd,.dark .ft{color:#AFC0EA}.dark .hd .brand,.dark .ft .pn{color:#F7F5F0}
 
 /* type */
 .kick{display:inline-block;font-size:16px;font-weight:800;color:var(--red);letter-spacing:.02em;margin-bottom:6px}
-h1{font-family:var(--disp);font-weight:400;line-height:1.25;font-size:64px}
-h2{font-family:var(--disp);font-weight:400;line-height:1.3;font-size:46px;margin-bottom:14px}
+h1{font-family:var(--disp);font-weight:900;font-weight:900;letter-spacing:-.01em;line-height:1.25;font-size:64px}
+h2{font-family:var(--disp);font-weight:900;font-weight:900;letter-spacing:-.01em;line-height:1.3;font-size:46px;margin-bottom:14px}
 h3{font-size:22px;font-weight:800;line-height:1.45;margin-bottom:8px}
 h4{font-size:17px;font-weight:800;color:var(--red);margin-bottom:6px}
-.lead{font-size:22px;line-height:1.8;color:#3a3650;max-width:1150px}
+.lead{font-size:22px;line-height:1.8;color:#33405F;max-width:1150px}
 p{margin-bottom:10px}
 .muted{color:var(--muted)}
 .sm{font-size:16px;line-height:1.7}
@@ -50,14 +52,14 @@ p{margin-bottom:10px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .mt{margin-top:26px}.mt2{margin-top:40px}.mts{margin-top:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
-.card.night{background:var(--night);color:#F1EFFA;border-color:var(--night)}
-.card.night .muted{color:#B9B5D0}
+.card.night{background:var(--night);color:#F7F5F0;border-color:var(--night)}
+.card.night .muted{color:#B7C6EF}
 .card.soft{background:var(--soft);border-color:var(--soft)}
 .card.sun{background:var(--sun);border-color:var(--sun)}
 .card.red{background:var(--red);color:#fff;border-color:var(--red)}
 .tag{display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:2px 12px;background:var(--soft);color:var(--ink)}
 .tag.r{background:var(--red);color:#fff}.tag.y{background:var(--sun);color:var(--night)}.tag.n{background:var(--night);color:var(--sun)}
-.num{font-family:var(--disp);font-size:44px;line-height:1;color:var(--red)}
+.num{font-family:var(--disp);font-weight:900;font-size:44px;line-height:1;color:var(--red)}
 .chip{display:inline-block;border:1.5px solid var(--night);border-radius:999px;padding:4px 16px;margin:0 0 10px 8px;font-weight:700;font-size:17px;background:#fff}
 
 /* numbered list */
@@ -73,19 +75,19 @@ ul.dl>li::before{content:"";position:absolute;right:2px;top:.62em;width:11px;hei
 
 /* table */
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-th{background:var(--night);color:#F1EFFA;text-align:right;font-weight:800;padding:12px 18px;font-size:16px}
+th{background:var(--night);color:#F7F5F0;text-align:right;font-weight:800;padding:12px 18px;font-size:16px}
 td{padding:11px 18px;border-top:1px solid var(--line);vertical-align:top}
-tr:nth-child(even) td{background:#FDFBF6}
+tr:nth-child(even) td{background:#FAFAFD}
 td.k{font-weight:800;white-space:nowrap}
 td.c{text-align:center;white-space:nowrap}
 
 /* divider pages */
-.divider{background:var(--night);color:#F1EFFA;padding:0}
-.divider .bignum{position:absolute;left:70px;bottom:-60px;font-family:var(--disp);font-size:560px;line-height:1;color:#221E3D}
+.divider{background:var(--night);color:#F7F5F0;padding:0}
+.divider .bignum{position:absolute;left:70px;bottom:-60px;font-family:var(--disp);font-weight:900;font-size:560px;line-height:1;color:#0E2A68}
 .divider .inner{position:absolute;right:120px;top:50%;transform:translateY(-50%);max-width:900px}
 .divider h1{font-size:88px;color:#fff}
 .divider .en-t{font-size:26px;color:var(--sun);margin-top:6px;font-weight:600}
-.divider .lead{color:#CFCBE3;margin-top:24px;font-size:24px}
+.divider .lead{color:#C9D5F3;margin-top:24px;font-size:24px}
 .divider .bar{width:110px;height:8px;background:var(--red);border-radius:8px;margin-bottom:28px}
 
 /* route ornament */
@@ -98,43 +100,228 @@ td.c{text-align:center;white-space:nowrap}
 .big h3{font-size:22px!important}
 .big .tag{font-size:15px}
 .mid table{font-size:16.5px!important}.mid td{padding:12px 16px}.mid .xs{font-size:16px!important}
+
+/* ===== app showcase ===== */
+.ph{width:336px;height:700px;border-radius:48px;background:#0B1F4D;padding:9px;box-shadow:0 46px 70px -40px rgba(11,31,77,.7),0 0 0 1px #1F4492 inset;flex:none;position:relative}
+.ph::after{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:14px;background:#0B1F4D;z-index:5}
+.sc{width:100%;height:100%;border-radius:40px;background:#F7F6F2;overflow:hidden;position:relative;font-size:12.5px;line-height:1.55;color:#12347C}
+.stb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:12px;font-weight:800;direction:ltr}
+.stb i{display:inline-block;width:20px;height:9px;border:1.5px solid #12347C;border-radius:3px;position:relative}
+.stb i::after{content:"";position:absolute;inset:1px;right:5px;background:#12347C;border-radius:1px}
+.dk .stb i{border-color:#F3F0E8}.dk .stb i::after{background:#F3F0E8}
+.bd{padding:2px 16px 0}
+.ahd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ahd svg.l{width:58px;height:34px}
+.city{display:flex;align-items:center;gap:4px;font-weight:800;font-size:12px;background:#F0F2FC;border-radius:99px;padding:3px 10px}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:7px 12px;color:#8A93AE;font-size:12px}
+.srch svg{width:15px;height:15px;color:#12347C}
+.ttl{font-weight:900;font-size:17px;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.ttl small{font-size:11px;font-weight:700;color:#4E5BD1}
+.seg{display:flex;gap:5px;flex-wrap:nowrap}
+.seg span{font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid #E1E1EA;white-space:nowrap}
+.seg span.on{background:#12347C;color:#F3F0E8;border-color:#12347C}
+.hero{border-radius:22px;overflow:hidden;position:relative;height:198px;margin-top:10px}
+.hero svg.ill{width:100%;height:100%;display:block}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(11,31,77,.92));color:#F3F0E8}
+.hero .cap b{font-size:15px;display:block}
+.demo{position:absolute;top:10px;left:10px;background:rgba(243,240,232,.95);color:#12347C;font:800 10px 'Inter',sans-serif;border-radius:99px;padding:1px 8px;letter-spacing:.04em}
+.why{background:#F0F2FC;border-radius:12px;padding:7px 10px;margin-top:8px;font-size:12px;display:flex;gap:6px;align-items:flex-start}
+.why::before{content:"چرا؟";font-weight:900;color:#4E5BD1;white-space:nowrap}
+.n3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
+.n3 div{background:#fff;border:1px solid #E1E1EA;border-radius:12px;padding:4px 0;font-size:10.5px;color:#5E6782}
+.n3 b{display:block;font-size:13px;color:#12347C}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:13px;padding:7px 0;font-weight:900;font-size:12.5px;border:1.5px solid #12347C}
+.acts span.go{background:#4E5BD1;border-color:#4E5BD1;color:#fff}
+.acts span.ghost{border-color:#E1E1EA;font-weight:700}
+.acts svg{width:13px;height:13px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.moods span{background:#fff;border:1px solid #E1E1EA;border-radius:14px;text-align:center;padding:6px 0 4px;font-size:10.5px;font-weight:800}
+.moods span i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 3px;background:#B7C6EF}
+.moods span.on{background:#12347C;color:#F3F0E8;border-color:#12347C}.moods span.on i{background:#4E6BD8}
+.tbar{position:absolute;bottom:0;left:0;right:0;height:70px;background:#fff;border-top:1px solid #E1E1EA;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding-top:9px;font-size:10px;font-weight:800;color:#8A93AE}
+.tbar svg{width:21px;height:21px;display:block;margin:0 auto 2px}
+.tbar .on{color:#12347C}.tbar .on svg{color:#4E5BD1}
+.hs{display:flex;gap:8px;overflow:hidden;margin-top:4px}
+.mc{width:136px;flex:none;background:#fff;border:1px solid #E1E1EA;border-radius:16px;overflow:hidden}
+.mc .im{height:84px;position:relative}.mc .im svg{width:100%;height:100%;display:block}
+.mc .tx{padding:6px 9px 8px;font-size:11px;color:#5E6782;line-height:1.5}
+.mc .tx b{display:block;color:#12347C;font-size:12px}
+.row-i{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E1E1EA;border-radius:16px;padding:7px;margin-top:6px}
+.row-i .im{width:58px;height:58px;border-radius:12px;overflow:hidden;flex:none}.row-i .im svg{width:100%;height:100%;display:block}
+.row-i .tx{flex:1;font-size:11px;color:#5E6782;line-height:1.5}.row-i .tx b{display:block;color:#12347C;font-size:12.5px}
+.pill2{display:inline-block;font-size:10px;font-weight:800;border-radius:99px;padding:0 7px;background:#F0F2FC;color:#12347C;margin-left:3px}
+.pill2.ok{background:#DDF3E6;color:#16794A}
+.pill2.b{background:#4E5BD1;color:#fff}
+.dk .sc,.sc.dk{background:#12347C;color:#F3F0E8}
+.stp{position:relative;padding-right:34px;margin-top:2px}
+.stp::before{content:"";position:absolute;right:11px;top:8px;bottom:-8px;border-right:2.5px dotted #4E6BD8}
+.stp:last-child::before{display:none}
+.stp .d{position:absolute;right:0;top:4px;width:24px;height:24px;border-radius:50%;background:#12347C;color:#F3F0E8;display:grid;place-items:center;font-weight:900;font-size:12px}
+.stp .cardx{background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:7px 10px;display:flex;gap:9px;align-items:center}
+.stp .cardx .im{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none}.stp .cardx .im svg{width:100%;height:100%;display:block}
+.stp .cardx .tx{flex:1;font-size:10.5px;color:#5E6782;line-height:1.45}.stp .cardx .tx b{color:#12347C;font-size:12px;display:block}
+.stp .walk{font-size:10px;color:#4E5BD1;font-weight:800;padding:4px 2px 6px}
+.shot-cap{display:grid;gap:14px;align-content:center}
+.shot-cap .it{display:flex;gap:12px;align-items:flex-start}
+.shot-cap .it .k{flex:none;width:30px;height:30px;border-radius:50%;background:#12347C;color:#F3F0E8;display:grid;place-items:center;font-weight:900;font-size:15px}
+.shot-cap .it p{margin:0;font-size:16.5px;line-height:1.65}
+.shot-cap .it p b{display:block;font-size:18px}
+.phl{font-size:14px;font-weight:800;color:var(--muted);text-align:center;margin-top:14px}
+.laptop{width:700px;flex:none}
+.laptop .scr{background:#0B1F4D;border-radius:22px 22px 0 0;padding:12px 12px 0}
+.laptop .scr .in{background:#F7F6F2;border-radius:12px 12px 0 0;height:500px;overflow:hidden;display:grid;grid-template-columns:1fr 190px;font-size:12.5px;color:#12347C}
+.laptop .base{height:20px;background:#C9CCD8;border-radius:0 0 22px 22px;margin:0 -30px;position:relative}
+.laptop .base::after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:120px;height:8px;background:#AEB2C2;border-radius:0 0 8px 8px}
+.side{background:#12347C;color:#C9D5F3;padding:16px 14px;font-weight:700;display:grid;align-content:start;gap:4px}
+.side span{padding:6px 10px;border-radius:10px}.side span.on{background:#1F4492;color:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px dashed #E1E1EA}
+.chk i{width:18px;height:18px;border-radius:50%;background:#DDF3E6;color:#16794A;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:11px;flex:none}
+.chk i.w{background:#FFF1D6;color:#9A5B00}
+.sc svg.ill,.laptop svg.ill{width:100%;height:100%;display:block}
+.laptop .scr .in{height:520px}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E5BD1"/><stop offset=".55" stop-color="#B7C6EF"/><stop offset="1" stop-color="#F3F0E8"/></linearGradient>
+    <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1F4D"/><stop offset="1" stop-color="#1F4492"/></linearGradient>
+    <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F0E8" stop-opacity=".85"/><stop offset="1" stop-color="#F3F0E8" stop-opacity="0"/></linearGradient>
+    <symbol id="ill-roof" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="url(#gSky)"/>
+      <circle cx="226" cy="118" r="34" fill="#F3F0E8"/><circle cx="226" cy="118" r="52" fill="#F3F0E8" opacity=".25"/>
+      <path d="M0 132h26v-22h22v14h18v-38h24v30h20v-16h26v26h22v-44h10v-14h8v14h10v44h20v-20h30v18h22v-28h28v30h34v68H0z" fill="#12347C"/>
+      <g fill="#F3F0E8" opacity=".85"><rect x="72" y="96" width="5" height="6"/><rect x="82" y="108" width="5" height="6"/><rect x="186" y="98" width="5" height="6"/><rect x="194" y="112" width="5" height="6"/><rect x="242" y="120" width="5" height="6"/><rect x="30" y="118" width="5" height="6"/><rect x="138" y="116" width="5" height="6"/></g>
+      <path d="M0 168h320v32H0z" fill="#0B1F4D"/>
+      <path d="M0 160 Q 80 176 160 160 T 320 160" fill="none" stroke="#B7C6EF" stroke-width="1.5"/>
+      <g fill="#F3F0E8"><circle cx="20" cy="164" r="3"/><circle cx="60" cy="168" r="3"/><circle cx="100" cy="168" r="3"/><circle cx="140" cy="163" r="3"/><circle cx="180" cy="162" r="3"/><circle cx="220" cy="167" r="3"/><circle cx="260" cy="167" r="3"/><circle cx="300" cy="162" r="3"/></g>
+      <rect x="0" y="176" width="320" height="4" fill="#4E6BD8"/>
+      <g stroke="#4E6BD8" stroke-width="3"><path d="M10 180v20M50 180v20M90 180v20M130 180v20M170 180v20M210 180v20M250 180v20M290 180v20"/></g>
+    </symbol>
+    <symbol id="ill-cafe" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="#F0F2FC"/>
+      <path d="M40 200V70a60 60 0 0 1 120 0v130z" fill="#B7C6EF"/><path d="M52 200V72a48 48 0 0 1 96 0v128z" fill="#DDE5FA"/>
+      <path d="M100 24v176M52 110h96" stroke="#B7C6EF" stroke-width="5"/>
+      <rect x="0" y="150" width="320" height="50" fill="#12347C"/>
+      <rect x="0" y="146" width="320" height="8" fill="#1F4492"/>
+      <path d="M196 106h52v28a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#F3F0E8"/><path d="M248 114h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#F3F0E8" stroke-width="5"/>
+      <path d="M210 96c-6-10 6-14 0-24M224 96c-6-10 6-14 0-24" fill="none" stroke="#4E6BD8" stroke-width="3" stroke-linecap="round"/>
+      <rect x="180" y="150" width="88" height="6" rx="3" fill="#4E5BD1"/>
+      <rect x="262" y="118" width="40" height="32" fill="#4E5BD1"/><rect x="266" y="110" width="40" height="10" fill="#B7C6EF"/>
+      <path d="M286 110c-16-30 8-50 0-80M286 70c14-12 20-6 24-18M286 88c-12-8-18-2-22-14" fill="none" stroke="#2A4FA8" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ill-gallery" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="#F3F0E8"/><rect y="160" width="320" height="40" fill="#DDD9CE"/>
+      <rect x="30" y="40" width="80" height="100" fill="#12347C"/><circle cx="70" cy="80" r="22" fill="#B7C6EF"/><rect x="40" y="110" width="60" height="20" fill="#4E6BD8"/>
+      <rect x="130" y="56" width="70" height="70" fill="#F0F2FC" stroke="#12347C" stroke-width="5"/><path d="M140 116l20-30 14 18 10-12 12 24z" fill="#4E5BD1"/>
+      <rect x="220" y="34" width="70" height="110" fill="#4E5BD1"/><path d="M220 110 Q 255 70 290 100V144H220z" fill="#B7C6EF"/>
+      <rect x="120" y="150" width="90" height="10" rx="4" fill="#12347C"/><rect x="128" y="160" width="6" height="18" fill="#12347C"/><rect x="196" y="160" width="6" height="18" fill="#12347C"/>
+      <circle cx="262" cy="118" r="9" fill="#12347C"/><path d="M250 200v-52a12 12 0 0 1 24 0v52z" fill="#12347C"/>
+    </symbol>
+    <symbol id="ill-dinner" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="url(#gNight)"/>
+      <path d="M160 0v54" stroke="#B7C6EF" stroke-width="2"/><path d="M130 76a30 22 0 0 1 60 0z" fill="#B7C6EF"/>
+      <path d="M110 76 L210 76 L260 170 L60 170z" fill="url(#gCone)" opacity=".35"/>
+      <rect x="40" y="150" width="240" height="12" rx="6" fill="#F3F0E8"/><rect x="70" y="162" width="8" height="38" fill="#F3F0E8"/><rect x="242" y="162" width="8" height="38" fill="#F3F0E8"/>
+      <ellipse cx="120" cy="146" rx="28" ry="6" fill="#F0F2FC"/><ellipse cx="200" cy="146" rx="28" ry="6" fill="#F0F2FC"/>
+      <path d="M156 146v-30h8v30" fill="#4E6BD8"/><path d="M160 104c-5 6-4 10 0 12 4-2 5-6 0-12z" fill="#F3F0E8"/>
+      <path d="M84 146v-26M236 146v-26" stroke="#B7C6EF" stroke-width="3"/>
+    </symbol>
+    <symbol id="ill-theatre" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="#0B1F4D"/>
+      <path d="M20 200V40Q160 -10 300 40V200" fill="#12347C"/>
+      <path d="M20 40Q160 -10 300 40v14Q160 6 20 54z" fill="#4E5BD1"/>
+      <path d="M20 54c30 30 40 90 30 146H20z" fill="#4E5BD1"/><path d="M300 54c-30 30-40 90-30 146h30z" fill="#4E5BD1"/>
+      <path d="M140 30 L180 30 L230 170 L90 170z" fill="url(#gCone)" opacity=".5"/>
+      <ellipse cx="160" cy="172" rx="70" ry="10" fill="#B7C6EF" opacity=".6"/>
+      <circle cx="160" cy="118" r="10" fill="#F3F0E8"/><path d="M148 170l4-40h16l4 40z" fill="#F3F0E8"/>
+      <rect y="180" width="320" height="20" fill="#071533"/>
+    </symbol>
+    <symbol id="ill-park" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="#DDE5FA"/><rect y="130" width="320" height="70" fill="#B7C6EF"/>
+      <path d="M150 200 C 170 170, 120 150, 170 130" stroke="#F3F0E8" stroke-width="22" fill="none"/>
+      <path d="M150 200 C 170 170, 120 150, 170 130" stroke="#4E6BD8" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <circle cx="60" cy="90" r="36" fill="#2A4FA8"/><rect x="56" y="110" width="8" height="40" fill="#12347C"/>
+      <circle cx="250" cy="80" r="44" fill="#12347C"/><circle cx="220" cy="104" r="28" fill="#4E5BD1"/><rect x="246" y="110" width="8" height="42" fill="#0B1F4D"/>
+      <circle cx="110" cy="110" r="20" fill="#4E5BD1"/><rect x="107" y="122" width="6" height="22" fill="#12347C"/>
+      <circle cx="280" cy="30" r="14" fill="#F3F0E8"/>
+    </symbol>
+    <symbol id="ill-books" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="#F3F0E8"/>
+      <g><rect x="0" y="86" width="320" height="8" fill="#12347C"/><rect x="0" y="176" width="320" height="8" fill="#12347C"/></g>
+      <g fill="#12347C"><rect x="20" y="30" width="16" height="56"/><rect x="64" y="40" width="12" height="46"/><rect x="128" y="34" width="18" height="52"/><rect x="200" y="28" width="14" height="58"/><rect x="262" y="44" width="16" height="42"/><rect x="40" y="120" width="16" height="56"/><rect x="110" y="128" width="14" height="48"/><rect x="190" y="118" width="18" height="58"/><rect x="250" y="126" width="12" height="50"/></g>
+      <g fill="#4E5BD1"><rect x="38" y="36" width="12" height="50"/><rect x="96" y="30" width="14" height="56"/><rect x="170" y="40" width="12" height="46"/><rect x="232" y="34" width="16" height="52"/><rect x="72" y="118" width="12" height="58"/><rect x="146" y="124" width="16" height="52"/><rect x="226" y="120" width="14" height="56"/><rect x="290" y="118" width="16" height="58"/></g>
+      <g fill="#B7C6EF"><rect x="50" y="46" width="12" height="40"/><rect x="110" y="44" width="16" height="42"/><rect x="214" y="40" width="16" height="46"/><rect x="280" y="36" width="14" height="50"/><rect x="20" y="132" width="18" height="44"/><rect x="86" y="126" width="20" height="50"/><rect x="164" y="132" width="14" height="44"/><rect x="266" y="130" width="20" height="46"/></g>
+      <rect x="150" y="50" width="16" height="36" fill="#4E6BD8" transform="rotate(-14 158 86)"/>
+    </symbol>
+    <symbol id="ill-bazaar" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" fill="#F3F0E8"/>
+      <g fill="#12347C"><path d="M0 200V90a40 40 0 0 1 80 0v110h-8V90a32 32 0 0 0-64 0v110z"/><path d="M80 200V90a40 40 0 0 1 80 0v110h-8V90a32 32 0 0 0-64 0v110z"/><path d="M160 200V90a40 40 0 0 1 80 0v110h-8V90a32 32 0 0 0-64 0v110z"/><path d="M240 200V90a40 40 0 0 1 80 0v110h-8V90a32 32 0 0 0-64 0v110z"/></g>
+      <rect y="0" width="320" height="56" fill="#12347C"/><g fill="#B7C6EF"><circle cx="40" cy="70" r="5"/><circle cx="120" cy="70" r="5"/><circle cx="200" cy="70" r="5"/><circle cx="280" cy="70" r="5"/></g>
+      <g fill="#4E5BD1"><rect x="20" y="150" width="40" height="30" rx="4"/><rect x="100" y="140" width="40" height="40" rx="4"/><rect x="180" y="156" width="40" height="24" rx="4"/><rect x="260" y="146" width="40" height="34" rx="4"/></g>
+      <rect y="180" width="320" height="20" fill="#DDD9CE"/>
+    </symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sir" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5" fill="currentColor"/><circle cx="19" cy="6" r="2.5" fill="currentColor"/><path d="M6.5 16.5C10 14 9 9 12.5 9S16 7.5 17.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3" stroke-linecap="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4" stroke="currentColor" stroke-width="2"/></symbol>
+
+    <symbol id="logo" viewBox="0 0 240 140">
+      <text x="122" y="74" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="84" fill="currentColor" direction="rtl">ٮرسه</text>
+      <g fill="currentColor"><circle cx="160" cy="90" r="4.4"/><circle cx="150" cy="95" r="4.4"/><circle cx="157" cy="101" r="4.2"/><circle cx="148" cy="106" r="4"/><circle cx="154" cy="112" r="3.6"/></g>
+      <path d="M151 117 C 140 134, 90 134, 34 120" fill="none" stroke="var(--route,#4E6BD8)" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="34" cy="120" r="7" fill="var(--route,#4E6BD8)" opacity=".35"/><circle cx="34" cy="120" r="4" fill="var(--route,#4E6BD8)"/>
+    </symbol>
+    <symbol id="latin" viewBox="0 0 260 140">
+      <text x="130" y="72" text-anchor="middle" font-family="Kaushan" font-size="80" fill="currentColor" direction="ltr">parseh</text>
+      <g fill="currentColor"><circle cx="40" cy="96" r="3.8"/><circle cx="48" cy="102" r="3.8"/><circle cx="41" cy="108" r="3.6"/><circle cx="49" cy="114" r="3.2"/></g>
+      <path d="M48 119 C 60 132, 130 130, 220 110" fill="none" stroke="var(--route,#4E6BD8)" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="220" cy="110" r="7" fill="var(--route,#4E6BD8)" opacity=".35"/><circle cx="220" cy="110" r="4" fill="var(--route,#4E6BD8)"/>
+    </symbol>
+    <symbol id="icon" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="#12347C"/>
+      <text x="52" y="62" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="64" fill="#F3F0E8">ٮ</text>
+      <g fill="#F3F0E8"><circle cx="58" cy="70" r="4"/><circle cx="48" cy="73" r="4"/><circle cx="54" cy="81" r="3.6"/></g>
+    </symbol>
     <symbol id="mark" viewBox="0 0 100 100">
       <path d="M22 78 C 22 48, 50 62, 50 40 S 78 30, 78 20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/>
       <circle cx="22" cy="78" r="10" fill="currentColor"/>
-      <circle cx="50" cy="44" r="8" fill="#C2253D"/>
-      <circle cx="78" cy="20" r="12" fill="#FFC24B"/>
+      <circle cx="50" cy="44" r="8" fill="#4E5BD1"/>
+      <circle cx="78" cy="20" r="12" fill="#B7C6EF"/>
     </symbol>
   </defs>
 </svg>
 
 <!-- 01 COVER -->
-<section class="page divider" style="background:radial-gradient(1200px 700px at 15% 100%,#2C1F4A 0%,#17142B 60%)">
+<section class="page divider" style="background:radial-gradient(1200px 700px at 15% 100%,#1E4494 0%,#12347C 60%)">
   <svg class="route" viewBox="0 0 900 900" style="left:-40px;top:0;width:900px;height:900px;opacity:.95">
-    <path d="M120 820 C 140 620, 380 700, 420 520 S 560 300, 760 260" fill="none" stroke="#3A3360" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
-    <circle cx="120" cy="820" r="22" fill="#F1EFFA"/>
-    <circle cx="420" cy="520" r="18" fill="#C2253D"/>
-    <circle cx="760" cy="260" r="34" fill="#FFC24B"/>
-    <circle cx="760" cy="260" r="70" fill="none" stroke="#FFC24B" stroke-opacity=".25" stroke-width="2"/>
-    <circle cx="760" cy="260" r="110" fill="none" stroke="#FFC24B" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M120 820 C 140 620, 380 700, 420 520 S 560 300, 760 260" fill="none" stroke="#4E6BD8" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+    <circle cx="120" cy="820" r="22" fill="#F7F5F0"/>
+    <circle cx="420" cy="520" r="18" fill="#4E5BD1"/>
+    <circle cx="760" cy="260" r="34" fill="#B7C6EF"/>
+    <circle cx="760" cy="260" r="70" fill="none" stroke="#B7C6EF" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="760" cy="260" r="110" fill="none" stroke="#B7C6EF" stroke-opacity=".12" stroke-width="2"/>
   </svg>
-  <div class="inner" style="max-width:760px">
-    <div style="display:flex;align-items:center;gap:18px;margin-bottom:26px"><svg style="width:64px;height:64px;color:#F1EFFA"><use href="#mark"/></svg><span style="font-family:var(--disp);font-size:44px">پرسه</span><span class="en" style="font-size:22px;color:#A09CBA;font-weight:700">PERSÉ</span></div>
-    <div class="bar"></div>
-    <h1 style="font-size:104px"><span class="en" style="font-family:var(--body);font-weight:900;font-size:96px">PERSÉ</span><br>طراحی جامع محصول</h1>
-    <p class="lead">PERSÉ جواب سؤال «کجا برویم؟» است، نه یک فروشگاه بلیت.</p>
-    <p style="margin-top:44px;color:#A09CBA;font-size:18px"><span class="en">Dec 9, 2026</span> · <span class="en">@omidpasha</span></p>
+  <div class="inner" style="max-width:820px;--route:#B7C6EF">
+    <svg style="width:430px;height:251px;color:#F3F0E8;margin-right:-30px;display:block"><use href="#logo"/></svg>
+    <div class="bar" style="background:#B7C6EF;margin-top:18px"></div>
+    <h1 style="font-size:92px">طراحی جامع محصول</h1>
+    <p class="lead" style="margin-top:14px">PERSÉ جواب سؤال «کجا برویم؟» است، نه یک فروشگاه بلیت.</p>
+    <div style="display:flex;gap:14px;align-items:center;margin-top:34px"><span class="tag" style="background:#F3F0E8;color:#12347C;font-size:17px;padding:4px 16px">گشتی در دلِ شهر</span><span class="en" style="color:#AFC0EA;font-size:17px;font-weight:600;letter-spacing:.04em">Wander the city. Tonight in Tehran.</span></div>
+    <p style="margin-top:30px;color:#AFC0EA;font-size:18px"><span class="en">Dec 9, 2026</span> · <span class="en">@omidpasha</span></p>
   </div>
 </section>
 
 <!-- 02 CONTENTS -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec">فهرست</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec">فهرست</span></div>
   <span class="kick">فهرست</span>
   <h2>سیزده بخش طراحی محصول</h2>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px;margin-top:22px">
@@ -150,14 +337,48 @@ td.c{text-align:center;white-space:nowrap}
     <div class="card" style="display:flex;gap:16px;align-items:center;padding:16px 20px"><span class="num">۱۰</span><div><b>پروفایل و شخصی‌سازی</b><div class="xs muted en">User Profile &amp; Personalization</div></div></div>
     <div class="card" style="display:flex;gap:16px;align-items:center;padding:16px 20px"><span class="num">۱۱</span><div><b>قابلیت‌های اجتماعی آینده</b><div class="xs muted en">Future Social Features</div></div></div>
     <div class="card" style="display:flex;gap:16px;align-items:center;padding:16px 20px"><span class="num">۱۲</span><div><b>انتخاب محدودهٔ شروع در تهران</b></div></div>
-    <div class="card night" style="display:flex;gap:16px;align-items:center;padding:16px 20px;grid-column:span 3"><span class="num" style="color:var(--sun)">۱۳</span><div><b>محدودهٔ <span class="en">MVP</span> و نقشهٔ راه</b></div></div>
+    <div class="card night" style="display:flex;gap:16px;align-items:center;padding:16px 20px;grid-column:span 2"><span class="num" style="color:var(--sun)">۱۳</span><div><b>محدودهٔ <span class="en">MVP</span> و نقشهٔ راه</b></div></div>
+    <div class="card" style="display:flex;gap:16px;align-items:center;padding:16px 20px;background:#B7C6EF;border-color:#B7C6EF"><span class="num" style="color:#12347C;font-size:30px">پیش از همه</span><div><b>رونمایی از اپ پرسه</b><div class="xs" style="color:#33405F">تصویرسازی صفحه‌های اپ</div></div></div>
   </div>
   <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲</span></div>
 </section>
 
+<section class="page divider" style="background:radial-gradient(1100px 760px at 20% 30%,#1E4494 0%,#12347C 55%,#0B1F4D 100%)">
+  <div style="position:absolute;right:110px;top:50%;transform:translateY(-50%);width:520px;--route:#B7C6EF">
+    <span class="tag" style="background:#B7C6EF;color:#12347C;font-size:16px">پیش‌نمایش محصول</span>
+    <h1 style="font-size:84px;color:#fff;margin-top:18px">رونمایی از<br>اپ پرسه</h1>
+    <p class="lead" style="color:#C9D5F3;margin-top:18px">تصویرسازی مفهومی از تجربه‌ای که پرسه رقم می‌زند؛ بر اساس همین سند: صفحهٔ اول زمان‌محور، سیرهای آماده، نقشه و کارت‌هایی که «چرا» دارند.</p>
+    <p style="color:#AFC0EA;font-size:16px;margin-top:22px">همهٔ مکان‌ها و داده‌ها نمونه‌اند و برچسب <span class="en">Demo</span> دارند.</p>
+  </div>
+  <div style="position:absolute;left:70px;top:70px;width:900px;height:760px">
+    <div style="position:absolute;left:0;top:70px;transform:rotate(-6deg) scale(.86);transform-origin:center"><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div style="height:150px;position:relative;margin-top:-44px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg><span class="demo" style="top:54px">DEMO</span><div style="position:absolute;bottom:10px;right:16px;color:#fff"><div style="font-size:11px;color:#B7C6EF;font-weight:800">سیر · دونفره · امشب</div><b style="font-size:19px">عصر دونفره</b></div></div><div class="bd" style="padding-top:8px"><div style="font-size:11.5px;color:#5E6782">«از یک قهوهٔ آرام تا یک شام دیرهنگام؛ همه در یک محله.»</div><div class="n3"><div><b>۴:۳۰</b>زمان کل</div><div><b>~۱٫۲م</b>هزینه</div><div><b>۲۲ دقیقه</b>کل مسیر</div></div><div style="margin-top:10px"><div class="stp"><span class="d">۱</span><div class="cardx"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div class="tx"><b>کافه · ۱۷:۰۰</b>۴۵ دقیقه · نکته: میز کنار پنجره</div></div><div class="walk">۸ دقیقه پیاده</div></div><div class="stp"><span class="d">۲</span><div class="cardx"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-theatre"/></svg></div><div class="tx"><b>تئاتر · ۱۸:۰۰ <span class="pill2">جایگزین دارد</span></b>۹۰ دقیقه · بلیت از منبع</div></div><div class="walk">۱۴ دقیقه مترو</div></div><div class="stp"><span class="d">۳</span><div class="cardx"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg></div><div class="tx"><b>شام · ۲۰:۰۰</b>۷۵ دقیقه · <span dir="ltr">●●●○</span></div></div></div></div><div class="acts" style="margin-top:10px"><span class="go"><svg><use href="#i-heart"/></svg>ذخیرهٔ سیر</span><span><svg><use href="#i-share"/></svg>بفرست برای همراه</span></div><div style="font-size:10px;color:#8A93AE;margin-top:6px;text-align:center">آخرین بازبینی توسط تیم · دادهٔ Demo</div></div></div></div></div>
+    <div style="position:absolute;left:520px;top:90px;transform:rotate(6deg) scale(.86);transform-origin:center"><div class="ph"><div class="sc "><div style="position:absolute;inset:0;background:#E6E4DC"><svg viewBox="0 0 318 682" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 160L330 220"/><path d="M-10 420L330 380"/><path d="M90 -10L130 700"/><path d="M240 -10L220 700"/></g><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 300L330 290"/><path d="M180 -10L175 700"/><path d="M30 -10L60 700"/><path d="M-10 560L330 540"/></g><path d="M250 250q40 20 70 0v70q-50 10-70-30z" fill="#D9E2F8"/><path d="M10 470q50-10 80 20q-10 40-60 40q-30-20-20-60z" fill="#D9E2F8"/><circle cx="165" cy="330" r="120" fill="#B7C6EF" fill-opacity=".25" stroke="#4E5BD1" stroke-width="2" stroke-dasharray="6 6"/><path d="M80 470C110 400 180 420 175 330S250 230 270 190" fill="none" stroke="#4E5BD1" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><g font-family="Vazirmatn" font-weight="900" font-size="15" text-anchor="middle"><circle cx="80" cy="470" r="16" fill="#12347C"/><text x="80" y="476" fill="#fff">۱</text><circle cx="175" cy="330" r="16" fill="#12347C"/><text x="175" y="336" fill="#fff">۲</text><circle cx="270" cy="190" r="16" fill="#4E5BD1"/><text x="270" y="196" fill="#fff">۳</text></g><g stroke="#fff" stroke-width="3"><circle cx="120" cy="270" r="9" fill="#4E6BD8"/><circle cx="230" cy="350" r="9" fill="#12347C"/><circle cx="215" cy="250" r="9" fill="#B7C6EF"/><circle cx="130" cy="390" r="9" fill="#2A4FA8"/><circle cx="50" cy="230" r="9" fill="#4E6BD8"/></g><g><rect x="196" y="262" width="70" height="22" rx="11" fill="#12347C"/><text x="231" y="277" font-family="Vazirmatn" font-weight="800" font-size="10" fill="#fff" text-anchor="middle">الان باز است</text></g></svg></div><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd" style="position:relative"><div class="srch" style="box-shadow:0 6px 18px -8px rgba(0,0,0,.25)"><svg><use href="#i-disc"/></svg>جست‌وجو در نقشه</div><div class="seg" style="margin-top:8px"><span class="on">۵ دقیقه</span><span>۱۰ دقیقه</span><span>۱۵ دقیقه</span><span>رسم محدوده</span></div></div><div style="position:absolute;bottom:80px;left:12px;right:12px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 30px -12px rgba(11,31,77,.4)"><div style="width:36px;height:4px;border-radius:2px;background:#E1E1EA;margin:0 auto 8px"></div><div style="display:flex;gap:10px;align-items:center"><div style="width:62px;height:62px;border-radius:12px;overflow:hidden;flex:none"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div style="flex:1;font-size:11px;color:#5E6782"><b style="color:#12347C;font-size:13px;display:block">مرحلهٔ ۲ از سیر عصر دونفره</b><span class="pill2 ok">الان باز است</span> ۶ دقیقه پیاده</div></div><div class="acts"><span class="go"><svg><use href="#i-go"/></svg>برو</span><span><svg><use href="#i-heart"/></svg>ذخیره</span></div></div><div class="tbar"><div class=""><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class="on"><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div></div>
+    <div style="position:absolute;left:265px;top:30px;z-index:3"><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div class="ahd"><svg class="l" style="color:#12347C"><use href="#logo"/></svg><span class="city"><svg style="width:12px;height:12px"><use href="#i-map"/></svg>تهران · محدودهٔ نمونه</span></div><div class="srch"><svg><use href="#i-disc"/></svg>جست‌وجوی مکان، رویداد یا سیر</div><div class="ttl">الان چیکار کنیم؟<small>جمعه · ۱۷:۰۴</small></div><div class="seg"><span class="on">الان</span><span>امروز</span><span>امشب</span><span>فردا</span><span>آخر هفته</span></div><div class="hero"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-roof"/></svg><span class="demo">DEMO</span><div class="cap"><b>غروب روی پشت‌بام</b>هوا خوب است؛ تا یک ساعت دیگر غروب پشت‌بام‌های شهر...</div></div><div class="why">غروبش بین همه بهتر است و تا ساعت ۲۳ باز است.</div><div class="n3"><div><b>۱۸:۱۰</b>زمان</div><div><b>۱۲ دقیقه</b>فاصله</div><div><b><span dir="ltr">●●○○</span></b>قیمت</div></div><div class="acts"><span class="go"><svg><use href="#i-go"/></svg>برو</span><span><svg><use href="#i-heart"/></svg>ذخیره</span><span class="ghost">یکی دیگر</span></div><div class="ttl" style="margin-top:12px">امروز چه حال‌وهوایی داری؟</div><div class="moods"><span><i></i>غذا</span><span class="on"><i></i>آرامش</span><span><i></i>هیجان</span><span><i></i>هنر</span></div></div><div class="tbar"><div class="on"><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div></div>
+  </div>
+</section>
+<section class="page" style="padding:96px 70px 70px 96px">
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>اپ</i>رونمایی از اپ پرسه</span></div>
+  <div style="display:flex;gap:34px;align-items:center;height:100%"><div style="width:330px;flex:none"><span class="kick">امروز · صفحهٔ اول</span><h2 style="font-size:38px">الان چیکار کنیم؟</h2><p class="sm muted" style="margin-bottom:18px">کاربر بدون جست‌وجو، در ۱۰ ثانیهٔ اول، حداقل یک پیشنهاد کامل می‌بیند.</p><div class="shot-cap"><div class="it"><span class="k">۱</span><p><b>یک پیشنهاد بزرگ</b>با تصویر، جملهٔ «چرا» و سه عدد: زمان، فاصله، قیمت.</p></div><div class="it"><span class="k">۲</span><p><b>یک اقدام</b>«برو» مسیر را باز می‌کند و «ذخیره» بدون ورود جواب می‌دهد.</p></div><div class="it"><span class="k">۳</span><p><b>حال‌وهوا</b>با یک ضربه چند پیشنهاد می‌آید؛ تنوع دسته‌ها حفظ می‌شود.</p></div></div></div><div style="flex:1;display:flex;gap:26px;justify-content:center;align-items:center"><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div class="ahd"><svg class="l" style="color:#12347C"><use href="#logo"/></svg><span class="city"><svg style="width:12px;height:12px"><use href="#i-map"/></svg>تهران · محدودهٔ نمونه</span></div><div class="srch"><svg><use href="#i-disc"/></svg>جست‌وجوی مکان، رویداد یا سیر</div><div class="ttl">الان چیکار کنیم؟<small>جمعه · ۱۷:۰۴</small></div><div class="seg"><span class="on">الان</span><span>امروز</span><span>امشب</span><span>فردا</span><span>آخر هفته</span></div><div class="hero"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-roof"/></svg><span class="demo">DEMO</span><div class="cap"><b>غروب روی پشت‌بام</b>هوا خوب است؛ تا یک ساعت دیگر غروب پشت‌بام‌های شهر...</div></div><div class="why">غروبش بین همه بهتر است و تا ساعت ۲۳ باز است.</div><div class="n3"><div><b>۱۸:۱۰</b>زمان</div><div><b>۱۲ دقیقه</b>فاصله</div><div><b><span dir="ltr">●●○○</span></b>قیمت</div></div><div class="acts"><span class="go"><svg><use href="#i-go"/></svg>برو</span><span><svg><use href="#i-heart"/></svg>ذخیره</span><span class="ghost">یکی دیگر</span></div><div class="ttl" style="margin-top:12px">امروز چه حال‌وهوایی داری؟</div><div class="moods"><span><i></i>غذا</span><span class="on"><i></i>آرامش</span><span><i></i>هیجان</span><span><i></i>هنر</span></div></div><div class="tbar"><div class="on"><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div class="ttl" style="margin-top:4px">برای تو انتخاب کردیم<small>همه</small></div><div class="hs"><div class="mc"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg><span class="demo">DEMO</span></div><div class="tx"><b>کافهٔ کتاب</b>دو دقیقه از موزه</div></div><div class="mc"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-gallery"/></svg><span class="demo">DEMO</span></div><div class="tx"><b>گالری نمونه</b>نمایشگاه تا جمعه</div></div><div class="mc"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-books"/></svg></div><div class="tx"><b>کتاب‌فروشی</b>آرام و دنج</div></div></div><div class="ttl">نزدیک تو<small>روی نقشه</small></div><div class="row-i"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-park"/></svg></div><div class="tx"><b>پیاده‌روی پارک نمونه</b><span class="pill2 ok">الان باز است</span> ۸ دقیقه پیاده</div></div><div class="row-i"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-bazaar"/></svg></div><div class="tx"><b>بازارچهٔ نمونه</b><span class="pill2">تا ۲۰</span> ۱۵ دقیقه با مترو</div></div><div class="ttl">سیرهای آماده<small>دونفره · عصر</small></div><div class="row-i" style="background:#12347C;color:#F3F0E8;border-color:#12347C"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg></div><div class="tx" style="color:#C9D5F3"><b style="color:#fff">عصر دونفره</b>کافه ← گالری ← شام · ۴ تا ۵ ساعت</div></div><div class="ttl">این روزها در شهر<small>زمان باقی‌مانده</small></div><div class="row-i"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-theatre"/></svg></div><div class="tx"><b>نمایش نمونه</b><span class="pill2 b">امشب ۲۰:۳۰</span> ۳ روز مانده</div></div></div><div class="tbar"><div class="on"><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div class="ttl" style="margin-top:4px">حال‌وهوای امروز</div><div class="moods" style="grid-template-columns:repeat(4,1fr)"><span><i></i>غذا</span><span class="on"><i></i>آرامش</span><span><i></i>هیجان</span><span><i></i>خرید</span><span><i></i>گردش</span><span><i></i>تجربهٔ جدید</span><span><i></i>هنر</span><span style="border-style:dashed;color:#8A93AE">+ همراه</span></div><div class="seg" style="margin-top:10px"><span class="on">تنها</span><span>دونفره</span><span>خانواده</span><span>بودجه ●●</span></div><div class="ttl">۳ پیشنهاد برای آرامش<small>مرتب: تناسب زمان</small></div><div class="row-i"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div class="tx"><b>کافهٔ دنج <span class="pill2">Demo</span></b>«نزدیک توست و تا ساعت ۲۳ باز است»<br><span class="pill2 ok">باز</span> ۶ دقیقه · <span dir="ltr">●○○○</span></div></div><div class="row-i"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-park"/></svg></div><div class="tx"><b>باغ نمونه <span class="pill2">Demo</span></b>«غروب، خلوت‌ترین ساعت باغ»<br><span class="pill2 ok">باز</span> ۱۴ دقیقه · رایگان</div></div><div class="row-i"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-books"/></svg></div><div class="tx"><b>کتاب‌فروشی نمونه <span class="pill2">Demo</span></b>«بیرون از حباب سلیقه‌ات»<br><span class="pill2 ok">باز</span> ۹ دقیقه · <span dir="ltr">●●○○</span></div></div><div class="why" style="margin-top:10px">در ۶ پیشنهاد اول بیش از دو مورد از یک دسته نمی‌آید.</div></div><div class="tbar"><div class="on"><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div></div></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۴</span></div>
+</section>
+<section class="page" style="padding:96px 70px 70px 96px">
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>اپ</i>رونمایی از اپ پرسه</span></div>
+  <div style="display:flex;gap:34px;align-items:center;height:100%"><div style="width:330px;flex:none"><span class="kick">سیر · مزیت رقابتی</span><h2 style="font-size:38px">سیر: یک برنامهٔ کامل</h2><p class="sm muted" style="margin-bottom:18px">کاربر به‌جای چیدن چند مکان در ذهنش، یک برنامهٔ کامل تحویل می‌گیرد.</p><div class="shot-cap"><div class="it"><span class="k">۱</span><p><b>سه سیر برای امشب</b>هر کدام با زمان کل، هزینهٔ تقریبی و فاصله‌ها.</p></div><div class="it"><span class="k">۲</span><p><b>مراحل مرتب</b>ساعت پیشنهادی، مدت ماندن و فاصله تا مرحلهٔ بعد.</p></div><div class="it"><span class="k">۳</span><p><b>بفرست برای همراه</b>لینک اشتراکی با نقشه و ساعت‌ها، بدون نیاز به حساب.</p></div></div></div><div style="flex:1;display:flex;gap:26px;justify-content:center;align-items:center"><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div class="ttl" style="margin-top:4px">امشب با هم چه کنیم؟</div><div class="seg"><span class="on">امشب</span><span class="on">دونفره</span><span class="on">بودجهٔ متوسط</span></div><div class="ttl">۳ سیر برای شما<small>همه</small></div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:18px;overflow:hidden;margin-top:8px"><div style="height:74px;position:relative"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg><span class="demo">DEMO</span></div><div style="padding:7px 11px"><b style="font-size:13px">عصر دونفره</b><div style="font-size:11px;color:#5E6782">کافه ← تئاتر ← شام</div><div style="display:flex;gap:4px;margin-top:4px"><span class="pill2">۴ ساعت و ۳۰</span><span class="pill2">حدود ۱٫۲ میلیون</span><span class="pill2">فاصله‌ها زیر ۱۵ دقیقه</span></div></div></div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:18px;overflow:hidden;margin-top:8px"><div style="height:74px;position:relative"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-gallery"/></svg><span class="demo">DEMO</span></div><div style="padding:7px 11px"><b style="font-size:13px">هنر و شام</b><div style="font-size:11px;color:#5E6782">گالری ← کافه ← شام</div><div style="display:flex;gap:4px;margin-top:4px"><span class="pill2">۴ ساعت</span><span class="pill2">حدود ۹۰۰ هزار</span><span class="pill2">پیاده</span></div></div></div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:18px;overflow:hidden;margin-top:8px"><div style="height:74px;position:relative"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-roof"/></svg><span class="demo">DEMO</span></div><div style="padding:7px 11px"><b style="font-size:13px">غروب تا شب</b><div style="font-size:11px;color:#5E6782">پشت‌بام ← قدم‌زدن ← شام</div><div style="display:flex;gap:4px;margin-top:4px"><span class="pill2">۳ ساعت و ۳۰</span><span class="pill2">حدود ۱ میلیون</span><span class="pill2">مترو</span></div></div></div></div><div class="tbar"><div class=""><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class="on"><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div style="height:150px;position:relative;margin-top:-44px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg><span class="demo" style="top:54px">DEMO</span><div style="position:absolute;bottom:10px;right:16px;color:#fff"><div style="font-size:11px;color:#B7C6EF;font-weight:800">سیر · دونفره · امشب</div><b style="font-size:19px">عصر دونفره</b></div></div><div class="bd" style="padding-top:8px"><div style="font-size:11.5px;color:#5E6782">«از یک قهوهٔ آرام تا یک شام دیرهنگام؛ همه در یک محله.»</div><div class="n3"><div><b>۴:۳۰</b>زمان کل</div><div><b>~۱٫۲م</b>هزینه</div><div><b>۲۲ دقیقه</b>کل مسیر</div></div><div style="margin-top:10px"><div class="stp"><span class="d">۱</span><div class="cardx"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div class="tx"><b>کافه · ۱۷:۰۰</b>۴۵ دقیقه · نکته: میز کنار پنجره</div></div><div class="walk">۸ دقیقه پیاده</div></div><div class="stp"><span class="d">۲</span><div class="cardx"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-theatre"/></svg></div><div class="tx"><b>تئاتر · ۱۸:۰۰ <span class="pill2">جایگزین دارد</span></b>۹۰ دقیقه · بلیت از منبع</div></div><div class="walk">۱۴ دقیقه مترو</div></div><div class="stp"><span class="d">۳</span><div class="cardx"><div class="im"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg></div><div class="tx"><b>شام · ۲۰:۰۰</b>۷۵ دقیقه · <span dir="ltr">●●●○</span></div></div></div></div><div class="acts" style="margin-top:10px"><span class="go"><svg><use href="#i-heart"/></svg>ذخیرهٔ سیر</span><span><svg><use href="#i-share"/></svg>بفرست برای همراه</span></div><div style="font-size:10px;color:#8A93AE;margin-top:6px;text-align:center">آخرین بازبینی توسط تیم · دادهٔ Demo</div></div></div></div><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div style="background:#F0F2FC;border-radius:16px;padding:10px 12px;margin-top:4px;font-size:11.5px"><b>مریم یک سیر برایت فرستاده</b><br>لینک بدون نیاز به حساب کامل باز می‌شود.</div><div style="position:relative;height:250px;border-radius:20px;overflow:hidden;margin-top:10px;background:#E6E4DC"><svg viewBox="0 0 300 250" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#fff" stroke-width="10" fill="none"><path d="M-10 60L310 90"/><path d="M-10 190L310 170"/><path d="M90 -10L110 260"/><path d="M220 -10L200 260"/></g><path d="M40 200C80 150 120 180 150 120S240 70 260 50" fill="none" stroke="#4E5BD1" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g font-family="Vazirmatn" font-weight="900" font-size="13" text-anchor="middle"><circle cx="40" cy="200" r="13" fill="#12347C"/><text x="40" y="205" fill="#fff">۱</text><circle cx="150" cy="120" r="13" fill="#12347C"/><text x="150" y="125" fill="#fff">۲</text><circle cx="260" cy="50" r="13" fill="#4E5BD1"/><text x="260" y="55" fill="#fff">۳</text></g></svg></div><div class="ttl">عصر دونفره · امشب</div><div class="row-i"><div class="tx"><b>۱ · کافه — ۱۷:۰۰</b>۸ دقیقه تا مرحلهٔ بعد</div></div><div class="row-i"><div class="tx"><b>۲ · تئاتر — ۱۸:۰۰</b>۱۴ دقیقه تا مرحلهٔ بعد</div></div><div class="row-i"><div class="tx"><b>۳ · شام — ۲۰:۰۰</b>پایان سیر</div></div><div class="acts" style="margin-top:10px"><span class="go">قبول، بریم!</span><span>یک مرحله را عوض کن</span></div></div></div></div></div></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۵</span></div>
+</section>
+<section class="page" style="padding:96px 70px 70px 96px">
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>اپ</i>رونمایی از اپ پرسه</span></div>
+  <div style="display:flex;gap:34px;align-items:center;height:100%"><div style="width:330px;flex:none"><span class="kick">نقشه · جزئیات · شروع</span><h2 style="font-size:38px">نقشه و کارت مکان</h2><p class="sm muted" style="margin-bottom:18px">نقشه نمایی از همان محتواست و فیلترها بین نقشه و کارت‌ها مشترک‌اند.</p><div class="shot-cap"><div class="it"><span class="k">۱</span><p><b>سیر روی نقشه</b>مسیر مراحل با خط و شماره؛ شعاع پیاده‌روی ۵، ۱۰، ۱۵ دقیقه.</p></div><div class="it"><span class="k">۲</span><p><b>صفحهٔ مکان</b>«چرا پرسه پیشنهاد می‌دهد»، ساعات کار ساخت‌یافته و تاریخ آخرین بازبینی.</p></div><div class="it"><span class="k">۳</span><p><b>چهار پرسش سریع</b>قابل رد کردن؛ بدون جواب هم پیشنهاد کار می‌کند.</p></div></div></div><div style="flex:1;display:flex;gap:26px;justify-content:center;align-items:center"><div class="ph"><div class="sc "><div style="position:absolute;inset:0;background:#E6E4DC"><svg viewBox="0 0 318 682" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 160L330 220"/><path d="M-10 420L330 380"/><path d="M90 -10L130 700"/><path d="M240 -10L220 700"/></g><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 300L330 290"/><path d="M180 -10L175 700"/><path d="M30 -10L60 700"/><path d="M-10 560L330 540"/></g><path d="M250 250q40 20 70 0v70q-50 10-70-30z" fill="#D9E2F8"/><path d="M10 470q50-10 80 20q-10 40-60 40q-30-20-20-60z" fill="#D9E2F8"/><circle cx="165" cy="330" r="120" fill="#B7C6EF" fill-opacity=".25" stroke="#4E5BD1" stroke-width="2" stroke-dasharray="6 6"/><path d="M80 470C110 400 180 420 175 330S250 230 270 190" fill="none" stroke="#4E5BD1" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><g font-family="Vazirmatn" font-weight="900" font-size="15" text-anchor="middle"><circle cx="80" cy="470" r="16" fill="#12347C"/><text x="80" y="476" fill="#fff">۱</text><circle cx="175" cy="330" r="16" fill="#12347C"/><text x="175" y="336" fill="#fff">۲</text><circle cx="270" cy="190" r="16" fill="#4E5BD1"/><text x="270" y="196" fill="#fff">۳</text></g><g stroke="#fff" stroke-width="3"><circle cx="120" cy="270" r="9" fill="#4E6BD8"/><circle cx="230" cy="350" r="9" fill="#12347C"/><circle cx="215" cy="250" r="9" fill="#B7C6EF"/><circle cx="130" cy="390" r="9" fill="#2A4FA8"/><circle cx="50" cy="230" r="9" fill="#4E6BD8"/></g><g><rect x="196" y="262" width="70" height="22" rx="11" fill="#12347C"/><text x="231" y="277" font-family="Vazirmatn" font-weight="800" font-size="10" fill="#fff" text-anchor="middle">الان باز است</text></g></svg></div><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd" style="position:relative"><div class="srch" style="box-shadow:0 6px 18px -8px rgba(0,0,0,.25)"><svg><use href="#i-disc"/></svg>جست‌وجو در نقشه</div><div class="seg" style="margin-top:8px"><span class="on">۵ دقیقه</span><span>۱۰ دقیقه</span><span>۱۵ دقیقه</span><span>رسم محدوده</span></div></div><div style="position:absolute;bottom:80px;left:12px;right:12px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 30px -12px rgba(11,31,77,.4)"><div style="width:36px;height:4px;border-radius:2px;background:#E1E1EA;margin:0 auto 8px"></div><div style="display:flex;gap:10px;align-items:center"><div style="width:62px;height:62px;border-radius:12px;overflow:hidden;flex:none"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div style="flex:1;font-size:11px;color:#5E6782"><b style="color:#12347C;font-size:13px;display:block">مرحلهٔ ۲ از سیر عصر دونفره</b><span class="pill2 ok">الان باز است</span> ۶ دقیقه پیاده</div></div><div class="acts"><span class="go"><svg><use href="#i-go"/></svg>برو</span><span><svg><use href="#i-heart"/></svg>ذخیره</span></div></div><div class="tbar"><div class=""><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class="on"><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div style="height:210px;position:relative;margin-top:-44px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg><span class="demo" style="top:54px">DEMO</span></div><div class="bd" style="background:#F7F6F2;border-radius:24px 24px 0 0;margin-top:-22px;position:relative;padding-top:14px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><b style="font-size:18px">کافهٔ کتاب</b><div style="font-size:11px;color:#5E6782">کافه · کافهٔ کتاب · محلهٔ نمونه</div></div><span style="width:34px;height:34px;border-radius:50%;border:1.5px solid #12347C;display:grid;place-items:center"><svg style="width:16px;height:16px"><use href="#i-heart"/></svg></span></div><div style="background:#12347C;color:#F3F0E8;border-radius:14px;padding:9px 12px;margin-top:10px;font-size:11.5px"><b style="color:#B7C6EF;display:block;font-size:11px">چرا پرسه پیشنهاد می‌دهد</b>دو دقیقه از موزه؛ آرام‌ترین میزهای کتاب‌خوانی محله.</div><div class="n3"><div><b class="" style="color:#16794A">باز</b>تا ۲۳:۰۰</div><div><b>۶ دقیقه</b>پیاده</div><div><b><span dir="ltr">●●○○</span></b>قیمت</div></div><div style="margin-top:10px;font-size:11.5px"><b>ساعات کار</b><div style="display:grid;grid-template-columns:1fr auto;gap:2px 10px;color:#5E6782;margin-top:4px"><span>شنبه تا چهارشنبه</span><span>۹:۰۰ – ۲۳:۰۰</span><span>پنج‌شنبه و جمعه</span><span>۱۰:۰۰ – ۲۴:۰۰</span></div></div><div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap"><span class="pill2">آرام</span><span class="pill2">تنها</span><span class="pill2">دونفره</span><span class="pill2">فضای باز</span></div><div style="margin-top:8px;font-size:11px"><b>رویدادهای این مکان</b><div class="row-i" style="margin-top:4px;padding:5px"><div class="tx"><b style="font-size:11.5px">شب شعرخوانی · پنج‌شنبه ۱۹:۰۰</b>رایگان</div></div></div><div class="acts"><span class="go"><svg><use href="#i-go"/></svg>برو</span><span><svg><use href="#i-share"/></svg>اشتراک</span></div><div style="font-size:10px;color:#8A93AE;margin-top:6px;text-align:center">آخرین بازبینی: اسفند · منبع: بازدید تیم</div></div></div></div><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd" style="padding-top:10px"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#8A93AE"><span>پرسش ۱ از ۴</span><span>رد کردن</span></div><div style="height:5px;border-radius:3px;background:#E1E1EA;margin-top:6px"><div style="width:25%;height:100%;background:#4E5BD1;border-radius:3px"></div></div><div style="display:grid;place-items:center;margin:26px 0 8px"><svg style="width:170px;height:99px;color:#12347C"><use href="#logo"/></svg></div><div style="font-weight:900;font-size:21px;text-align:center;line-height:1.4">دوست داری بیشتر<br>چه کار کنی؟</div><div style="font-size:11.5px;color:#5E6782;text-align:center;margin-top:4px">هر چند تا که دوست داری. بدون جواب هم پیشنهاد کار می‌کند.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px"><div style="border-radius:16px;overflow:hidden;border:2.5px solid #4E5BD1;background:#fff"><div style="height:58px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div style="padding:4px 8px;font-weight:800;font-size:12px;display:flex;justify-content:space-between">کافه<span style="color:#4E5BD1">✓</span></div></div><div style="border-radius:16px;overflow:hidden;border:2.5px solid #4E5BD1;background:#fff"><div style="height:58px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-theatre"/></svg></div><div style="padding:4px 8px;font-weight:800;font-size:12px;display:flex;justify-content:space-between">رویداد و نمایش<span style="color:#4E5BD1">✓</span></div></div><div style="border-radius:16px;overflow:hidden;border:1px solid #E1E1EA;background:#fff"><div style="height:58px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-gallery"/></svg></div><div style="padding:4px 8px;font-weight:800;font-size:12px;display:flex;justify-content:space-between">هنر و فرهنگ<span style="color:#4E5BD1"></span></div></div><div style="border-radius:16px;overflow:hidden;border:2.5px solid #4E5BD1;background:#fff"><div style="height:58px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-park"/></svg></div><div style="padding:4px 8px;font-weight:800;font-size:12px;display:flex;justify-content:space-between">گردش<span style="color:#4E5BD1">✓</span></div></div><div style="border-radius:16px;overflow:hidden;border:1px solid #E1E1EA;background:#fff"><div style="height:58px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg></div><div style="padding:4px 8px;font-weight:800;font-size:12px;display:flex;justify-content:space-between">غذا و نوشیدنی<span style="color:#4E5BD1"></span></div></div><div style="border-radius:16px;overflow:hidden;border:1px solid #E1E1EA;background:#fff"><div style="height:58px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-bazaar"/></svg></div><div style="padding:4px 8px;font-weight:800;font-size:12px;display:flex;justify-content:space-between">خرید<span style="color:#4E5BD1"></span></div></div></div><div class="acts" style="margin-top:14px"><span class="go">ادامه</span></div></div></div></div></div></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۶</span></div>
+</section>
+<section class="page" style="padding:96px 70px 70px 96px">
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>اپ</i>رونمایی از اپ پرسه</span></div>
+  <div style="display:flex;gap:34px;align-items:center;height:100%"><div style="width:330px;flex:none"><span class="kick">پروفایل · پنل مدیریت</span><h2 style="font-size:38px">من، و پشت صحنه</h2><p class="sm muted" style="margin-bottom:18px">کاربر می‌بیند پرسه چه می‌داند؛ تیم محتوا بدون کدنویسی سیر می‌سازد و بازبینی می‌کند.</p><div class="shot-cap"><div class="it"><span class="k">۱</span><p><b>شخصی‌سازی شفاف</b>سلیقه، بودجه، همراه و محدوده؛ قابل تغییر و پاک کردن.</p></div><div class="it"><span class="k">۲</span><p><b>ساخت سیر در پنل</b>کشیدن مراحل و بررسی خودکار شرط‌های انتشار.</p></div><div class="it"><span class="k">۳</span><p><b>جریان انتشار</b>پیش‌نویس، بازبینی، منتشرشده، بایگانی.</p></div></div></div><div style="flex:1;display:flex;gap:26px;justify-content:center;align-items:center"><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div style="display:flex;gap:12px;align-items:center;margin-top:4px"><span style="width:52px;height:52px;border-radius:50%;background:#12347C;color:#F3F0E8;display:grid;place-items:center;font-weight:900;font-size:20px">م</span><div><b style="font-size:16px">من</b><div style="font-size:11px;color:#5E6782">مهمان · ذخیره‌ها روی همین دستگاه</div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;text-align:center"><div style="background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:6px 0;font-size:10px;color:#5E6782"><b style="display:block;font-size:16px;color:#12347C">۱۲</b>ذخیره‌شده</div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:6px 0;font-size:10px;color:#5E6782"><b style="display:block;font-size:16px;color:#12347C">۵</b>می‌خوام برم</div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:6px 0;font-size:10px;color:#5E6782"><b style="display:block;font-size:16px;color:#12347C">۸</b>رفته‌ام</div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:6px 0;font-size:10px;color:#5E6782"><b style="display:block;font-size:16px;color:#12347C">۲</b>سیرهای من</div></div><div class="ttl">پرسه از من چه می‌داند؟</div><div style="background:#fff;border:1px solid #E1E1EA;border-radius:16px;padding:8px 12px;font-size:11.5px;display:grid;gap:7px"><div><b>سلیقه</b><div style="margin-top:3px"><span class="pill2 b">کافه</span><span class="pill2 b">تئاتر</span><span class="pill2 b">گردش</span><span class="pill2">آرامش</span></div></div><div style="display:flex;justify-content:space-between"><b>بودجه</b><span><span dir="ltr">●●○○</span></span></div><div style="display:flex;justify-content:space-between"><b>همراه معمول</b><span>دونفره</span></div><div style="display:flex;justify-content:space-between"><b>محدوده</b><span>محلهٔ نمونه · ۱۵ دقیقه</span></div><div style="display:flex;justify-content:space-between"><b>زمان‌های آزاد</b><span>شب‌ها، آخر هفته</span></div></div><div class="ttl">کنترل در دست تو</div><div style="display:grid;gap:6px;font-size:12px;font-weight:800"><div class="row-i" style="margin:0;padding:8px 12px">«این نوع را کمتر ببین»</div><div class="row-i" style="margin:0;padding:8px 12px">«دیگر نشان نده»</div><div class="row-i" style="margin:0;padding:8px 12px;color:#B3261E">پاک کردن سلیقه</div></div></div><div class="tbar"><div class=""><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class="on"><svg><use href="#i-me"/></svg>من</div></div></div></div><div class="laptop"><div class="scr"><div class="in"><div style="padding:16px 18px;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;color:#5E6782">سیرها / ساخت سیر</div><b style="font-size:18px">عصر دونفره</b> <span class="pill2">در انتظار بازبینی</span></div><div class="acts" style="margin:0;width:260px"><span class="ghost">پیش‌نمایش</span><span class="go">انتشار</span></div></div><div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:12px"><div><b style="font-size:12px">مراحل (با کشیدن مرتب کنید)</b><div class="row-i" style="padding:6px 8px"><span style="color:#AEB2C2;font-weight:900">⋮⋮</span><div class="im" style="width:42px;height:42px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-cafe"/></svg></div><div class="tx"><b>۱. کافه · ۱۷:۰۰</b>۴۵ دقیقه · ۸ دقیقه تا بعدی</div><span class="pill2">جایگزین: ۲</span></div><div class="row-i" style="padding:6px 8px"><span style="color:#AEB2C2;font-weight:900">⋮⋮</span><div class="im" style="width:42px;height:42px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-theatre"/></svg></div><div class="tx"><b>۲. تئاتر · ۱۸:۰۰</b>۹۰ دقیقه · ۱۴ دقیقه تا بعدی</div><span class="pill2">جایگزین: ۱</span></div><div class="row-i" style="padding:6px 8px"><span style="color:#AEB2C2;font-weight:900">⋮⋮</span><div class="im" style="width:42px;height:42px"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-dinner"/></svg></div><div class="tx"><b>۳. شام · ۲۰:۰۰</b>۷۵ دقیقه</div><span class="pill2">جایگزین: ۲</span></div><div style="border:1.5px dashed #B7C6EF;border-radius:14px;text-align:center;padding:7px;margin-top:6px;color:#4E5BD1;font-weight:800">+ افزودن مرحله</div></div><div><b style="font-size:12px">بررسی خودکار شرط‌های بخش ۷</b><div style="background:#fff;border:1px solid #E1E1EA;border-radius:14px;padding:6px 12px;margin-top:6px"><div class="chk"><i>✓</i>همهٔ مراحل در ساعت پیشنهادی باز هستند.</div><div class="chk"><i>✓</i>فاصلهٔ مراحل حداکثر ۲۰ دقیقه</div><div class="chk"><i>✓</i>هزینهٔ کل با بازهٔ بودجه می‌خواند.</div><div class="chk"><i>✓</i>مجموع زمان در بازهٔ قالب (۴ تا ۵ ساعت)</div><div class="chk" style="border:0"><i class="w">!</i>مرحلهٔ ۲ فقط یک جایگزین دارد.</div></div><div style="background:#F0F2FC;border-radius:14px;padding:8px 12px;margin-top:8px;font-size:11.5px"><b>اعتبار</b><br>آخرین بازبینی: ۱۸ آذر · دادهٔ <span class="en">Demo</span> (قابل انتشار عمومی نیست)</div></div></div></div><div class="side"><svg style="width:84px;height:49px;color:#F3F0E8;margin-bottom:8px;--route:#B7C6EF"><use href="#logo"/></svg><span>مکان‌ها</span><span>رویدادها</span><span class="on">سیرها</span><span>چیدمان صفحهٔ اول</span><span>دسته‌ها و برچسب‌ها</span><span>وزن‌های پیشنهاد</span><span>عملکرد</span><span style="opacity:.6">تبلیغات (بعداً)</span></div></div></div><div class="base"></div></div></div></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۷</span></div>
+</section>
 <!-- 03 §1 -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱</i>تصمیم‌های بنیادین</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱</i>تصمیم‌های بنیادین</span></div>
   <span class="kick">۱. تصمیم‌های بنیادین</span>
   <h2>جواب سؤال «کجا برویم؟»</h2>
   <p class="lead">PERSÉ جواب سؤال «کجا برویم؟» است، نه یک فروشگاه بلیت. هر تصمیم طراحی با یک معیار سنجیده می‌شود: کاربر در کمتر از ۱۰ ثانیه و بدون جست‌وجو به چند پیشنهاد واقعاً جذاب برسد.</p>
@@ -168,15 +389,15 @@ td.c{text-align:center;white-space:nowrap}
     <div class="card sun"><span class="tag n">عامل رشد</span><h3 style="margin-top:12px"><span class="en">Social Discovery</span></h3><p class="sm" style="margin:0">کاربران تجربه و پیشنهادشان را به اشتراک می‌گذارند و دیگران از آن ایده می‌گیرند</p></div>
   </div>
   <div class="card soft mt" style="display:flex;gap:28px;align-items:center">
-    <div style="display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:34px;white-space:nowrap"><span>کشف</span><span style="color:var(--red)">←</span><span>تصمیم</span><span style="color:var(--red)">←</span><span>تجربه</span></div>
+    <div style="display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:34px;white-space:nowrap"><span>کشف</span><span style="color:var(--red)">←</span><span>تصمیم</span><span style="color:var(--red)">←</span><span>تجربه</span></div>
     <p class="sm" style="margin:0">در مسیر کاربر این سه لایه به‌صورت «کشف، تصمیم، تجربه» دیده می‌شوند: کاربر ایده می‌گیرد، پرسه با توجه به زمان، موقعیت، بودجه و سلیقه انتخاب را ساده می‌کند، و کاربر می‌رود، ذخیره می‌کند و به اشتراک می‌گذارد.</p>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۳</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۸</span></div>
 </section>
 
 <!-- 04 §1 decisions -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱</i>تصمیم‌های بنیادین</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱</i>تصمیم‌های بنیادین</span></div>
   <span class="kick">۱. تصمیم‌های بنیادین</span>
   <h2>تصمیم‌ها</h2>
   <div class="row" style="gap:30px">
@@ -198,43 +419,43 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۴</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۹</span></div>
 </section>
 
 <!-- 05 §2 -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۲</i>معماری محصول</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۲</i>معماری محصول</span></div>
   <span class="kick">۲. معماری محصول (<span class="en">Product Architecture</span>)</span>
   <h2>چهار لایه، حول مفهوم «شهر»</h2>
   <p class="lead">پرسه چهار لایه دارد و همه حول مفهوم «شهر» ساخته می‌شوند، تا رفتن به شهر دوم فقط افزودن داده باشد، نه بازنویسی.</p>
   <div style="display:grid;gap:12px;margin-top:24px">
     <div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)">
-      <div style="background:var(--sun);padding:18px 22px;font-family:var(--disp);font-size:28px;display:flex;align-items:center">کلاینت</div>
+      <div style="background:var(--sun);padding:18px 22px;font-family:var(--disp);font-weight:900;font-size:28px;display:flex;align-items:center">کلاینت</div>
       <div style="padding:16px 22px" class="sm"><h4>اجزا</h4>وب‌اپ واکنش‌گرای نصب‌پذیر (<span class="en">PWA</span>)، بعداً اپ موبایل</div>
-      <div style="padding:16px 22px;background:#FDFBF6" class="sm"><h4>نکتهٔ طراحی</h4>همه چیز از طریق <span class="en">API</span>؛ فارسی و راست‌به‌چپ پیش‌فرض، چندزبانه‌شدنی</div>
+      <div style="padding:16px 22px;background:#FAFAFD" class="sm"><h4>نکتهٔ طراحی</h4>همه چیز از طریق <span class="en">API</span>؛ فارسی و راست‌به‌چپ پیش‌فرض، چندزبانه‌شدنی</div>
     </div>
     <div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)">
-      <div style="background:var(--red);color:#fff;padding:18px 22px;font-family:var(--disp);font-size:28px;display:flex;align-items:center">موتورهای محصول</div>
+      <div style="background:var(--red);color:#fff;padding:18px 22px;font-family:var(--disp);font-weight:900;font-size:28px;display:flex;align-items:center">موتورهای محصول</div>
       <div style="padding:16px 22px" class="sm"><h4>اجزا</h4>کشف و جست‌وجو، پیشنهاددهی، سازندهٔ سیر، نقشه</div>
-      <div style="padding:16px 22px;background:#FDFBF6" class="sm"><h4>نکتهٔ طراحی</h4>هر موتور سرویس مستقل با ورودی و خروجی مشخص، تا بعداً بدون بازنویسی جایگزین یا هوشمندتر شود</div>
+      <div style="padding:16px 22px;background:#FAFAFD" class="sm"><h4>نکتهٔ طراحی</h4>هر موتور سرویس مستقل با ورودی و خروجی مشخص، تا بعداً بدون بازنویسی جایگزین یا هوشمندتر شود</div>
     </div>
     <div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)">
-      <div style="background:#3A3360;color:#fff;padding:18px 22px;font-family:var(--disp);font-size:28px;display:flex;align-items:center">داده و محتوا</div>
+      <div style="background:#2A4FA8;color:#fff;padding:18px 22px;font-family:var(--disp);font-weight:900;font-size:28px;display:flex;align-items:center">داده و محتوا</div>
       <div style="padding:16px 22px" class="sm"><h4>اجزا</h4>مکان، رویداد، سیر، دسته، برچسب، کاربر، رفتار کاربر</div>
-      <div style="padding:16px 22px;background:#FDFBF6" class="sm"><h4>نکتهٔ طراحی</h4>پایگاه دادهٔ رابطه‌ای با پشتیبانی جغرافیایی؛ تصاویر در فضای ذخیره‌سازی جدا با <span class="en">CDN</span></div>
+      <div style="padding:16px 22px;background:#FAFAFD" class="sm"><h4>نکتهٔ طراحی</h4>پایگاه دادهٔ رابطه‌ای با پشتیبانی جغرافیایی؛ تصاویر در فضای ذخیره‌سازی جدا با <span class="en">CDN</span></div>
     </div>
     <div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)">
-      <div style="background:var(--night);color:#fff;padding:18px 22px;font-family:var(--disp);font-size:28px;display:flex;align-items:center">مدیریت</div>
+      <div style="background:var(--night);color:#fff;padding:18px 22px;font-family:var(--disp);font-weight:900;font-size:28px;display:flex;align-items:center">مدیریت</div>
       <div style="padding:16px 22px" class="sm"><h4>اجزا</h4>پنل محتوا، صف بازبینی، ورود دادهٔ گروهی، آمار</div>
-      <div style="padding:16px 22px;background:#FDFBF6" class="sm"><h4>نکتهٔ طراحی</h4>مدیر بدون کدنویسی هر چیز را تغییر می‌دهد</div>
+      <div style="padding:16px 22px;background:#FAFAFD" class="sm"><h4>نکتهٔ طراحی</h4>مدیر بدون کدنویسی هر چیز را تغییر می‌دهد</div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۵</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۰</span></div>
 </section>
 
 <!-- 06 §2 decisions -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۲</i>معماری محصول</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۲</i>معماری محصول</span></div>
   <span class="kick">۲. معماری محصول</span>
   <h2>پنج تصمیم معماری که آینده را تعیین می‌کنند</h2>
   <div class="row" style="gap:28px;margin-top:8px">
@@ -251,25 +472,25 @@ td.c{text-align:center;white-space:nowrap}
       <div class="card night" style="padding:28px">
         <span class="tag y">فناوری پیشنهادی (قابل بحث)</span>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px" class="en">
-          <span class="tag" style="background:#2D2947;color:#F1EFFA">PostgreSQL + PostGIS</span>
-          <span class="tag" style="background:#2D2947;color:#F1EFFA">React / Next.js</span>
-          <span class="tag" style="background:#2D2947;color:#F1EFFA">PWA</span>
-          <span class="tag" style="background:#2D2947;color:#F1EFFA">Directus</span>
-          <span class="tag" style="background:#2D2947;color:#F1EFFA">CDN</span>
+          <span class="tag" style="background:#1F4492;color:#F7F5F0">PostgreSQL + PostGIS</span>
+          <span class="tag" style="background:#1F4492;color:#F7F5F0">React / Next.js</span>
+          <span class="tag" style="background:#1F4492;color:#F7F5F0">PWA</span>
+          <span class="tag" style="background:#1F4492;color:#F7F5F0">Directus</span>
+          <span class="tag" style="background:#1F4492;color:#F7F5F0">CDN</span>
         </div>
-        <p class="sm" style="margin:0;color:#DAD6EC">پایگاه داده <span class="en">PostgreSQL</span> با <span class="en">PostGIS</span> برای مکان و فاصله، یک وب‌اپ <span class="en">React/Next.js</span> با <span class="en">PWA</span>، یک پنل مدیریت روی همان <span class="en">API</span> (یا یک <span class="en">CMS</span> بدون‌سر مثل <span class="en">Directus</span>)، و ذخیرهٔ تصاویر روی فضای ابری با <span class="en">CDN</span>. این انتخاب‌ها سرور لازم دارند و از مرحلهٔ ۲ نقشهٔ راه (بخش ۱۳) وارد می‌شوند. نسخهٔ نمایشی فعلی همان رابط را با دادهٔ ثابت نشان می‌دهد.</p>
+        <p class="sm" style="margin:0;color:#D5DEF6">پایگاه داده <span class="en">PostgreSQL</span> با <span class="en">PostGIS</span> برای مکان و فاصله، یک وب‌اپ <span class="en">React/Next.js</span> با <span class="en">PWA</span>، یک پنل مدیریت روی همان <span class="en">API</span> (یا یک <span class="en">CMS</span> بدون‌سر مثل <span class="en">Directus</span>)، و ذخیرهٔ تصاویر روی فضای ابری با <span class="en">CDN</span>. این انتخاب‌ها سرور لازم دارند و از مرحلهٔ ۲ نقشهٔ راه (بخش ۱۳) وارد می‌شوند. نسخهٔ نمایشی فعلی همان رابط را با دادهٔ ثابت نشان می‌دهد.</p>
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۶</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۱</span></div>
 </section>
 
 <!-- 07 §3 entities -->
 <section class="page big" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۳</i>معماری اطلاعات</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۳</i>معماری اطلاعات</span></div>
   <span class="kick">۳. معماری اطلاعات (<span class="en">Information Architecture</span>)</span>
   <h2 style="font-size:40px;margin-bottom:6px">هفت موجودیت</h2>
-  <p class="sm" style="max-width:1300px;color:#3a3650">محتوای پرسه هفت موجودیت دارد و همه با شناسهٔ شهر، وضعیت انتشار و برچسب <span class="en">Demo</span>/واقعی ساخته می‌شوند. «مکان»، «رویداد» و «سیر» سه نوع کارتی هستند که کاربر می‌بیند؛ بقیه آن‌ها را سازمان می‌دهند.</p>
+  <p class="sm" style="max-width:1300px;color:#33405F">محتوای پرسه هفت موجودیت دارد و همه با شناسهٔ شهر، وضعیت انتشار و برچسب <span class="en">Demo</span>/واقعی ساخته می‌شوند. «مکان»، «رویداد» و «سیر» سه نوع کارتی هستند که کاربر می‌بیند؛ بقیه آن‌ها را سازمان می‌دهند.</p>
   <table style="font-size:15.5px;line-height:1.5;margin-top:8px">
     <tr><th style="width:170px">موجودیت</th><th style="width:330px">چیست</th><th>فیلدهای کلیدی</th></tr>
     <tr><td class="k"><span style="color:var(--red)">●</span> مکان (<span class="en">Place</span>)</td><td>جای ثابت: کافه، رستوران، گالری، بازارچه، پارک</td><td>نام، دسته، زیردسته، آدرس، مختصات، محله، ساعات کار هفتگی، بازهٔ قیمت (۱ تا ۴)، تصاویر، توضیح کوتاه، «چرا پرسه پیشنهاد می‌دهد»، شناسهٔ اینستاگرام و تلفن، وضعیت</td></tr>
@@ -280,12 +501,12 @@ td.c{text-align:center;white-space:nowrap}
     <tr><td class="k">کاربر (<span class="en">User</span>)</td><td>مهمان یا ثبت‌نام‌شده</td><td>علاقه‌ها، بودجه، محدودهٔ جغرافیایی، همراهان معمول، زمان‌های آزاد</td></tr>
     <tr><td class="k">رفتار (<span class="en">Signal</span>)</td><td>ثبت هر تعامل</td><td>کاربر، موجودیت، نوع (دیدن، ذخیره، رد کردن، کلیک، اشتراک)، زمان، زمینه (ساعت، محل)</td></tr>
   </table>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۷</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۲</span></div>
 </section>
 
 <!-- 08 §3 relations/menu -->
 <section class="page big">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۳</i>معماری اطلاعات</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۳</i>معماری اطلاعات</span></div>
   <span class="kick">۳. معماری اطلاعات</span>
   <div class="row" style="gap:30px">
     <div style="flex:1.15">
@@ -305,28 +526,28 @@ td.c{text-align:center;white-space:nowrap}
         <h3 style="color:var(--sun)">منوی اپ</h3>
         <div style="display:grid;gap:10px;margin-top:10px">
           <div style="display:flex;gap:14px;align-items:baseline"><span class="tag y" style="min-width:76px;text-align:center">امروز</span><span class="sm">صفحهٔ اول زمان‌محور.</span></div>
-          <div style="display:flex;gap:14px;align-items:baseline"><span class="tag" style="min-width:76px;text-align:center;background:#2D2947;color:#fff">کشف</span><span class="sm">جست‌وجو، فیلتر و دسته‌ها.</span></div>
+          <div style="display:flex;gap:14px;align-items:baseline"><span class="tag" style="min-width:76px;text-align:center;background:#1F4492;color:#fff">کشف</span><span class="sm">جست‌وجو، فیلتر و دسته‌ها.</span></div>
           <div style="display:flex;gap:14px;align-items:baseline"><span class="tag r" style="min-width:76px;text-align:center">سیر</span><span class="sm">برنامه‌های آماده و ساخت برنامهٔ شخصی.</span></div>
-          <div style="display:flex;gap:14px;align-items:baseline"><span class="tag" style="min-width:76px;text-align:center;background:#2D2947;color:#fff">نقشه</span><span class="sm">مکان‌ها و رویدادها روی نقشه.</span></div>
-          <div style="display:flex;gap:14px;align-items:baseline"><span class="tag" style="min-width:76px;text-align:center;background:#2D2947;color:#fff">من</span><span class="sm">ذخیره‌ها، علاقه‌ها و سیرهای من.</span></div>
+          <div style="display:flex;gap:14px;align-items:baseline"><span class="tag" style="min-width:76px;text-align:center;background:#1F4492;color:#fff">نقشه</span><span class="sm">مکان‌ها و رویدادها روی نقشه.</span></div>
+          <div style="display:flex;gap:14px;align-items:baseline"><span class="tag" style="min-width:76px;text-align:center;background:#1F4492;color:#fff">من</span><span class="sm">ذخیره‌ها، علاقه‌ها و سیرهای من.</span></div>
         </div>
         <!-- tab bar mock -->
-        <div style="margin-top:22px;background:#F1EFFA;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 6px;color:var(--night);font-size:15px;font-weight:800;text-align:center">
+        <div style="margin-top:22px;background:#F7F5F0;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 6px;color:var(--night);font-size:15px;font-weight:800;text-align:center">
           <span style="color:var(--red)">● <br>امروز</span><span>○<br>کشف</span><span>○<br>سیر</span><span>○<br>نقشه</span><span>○<br>من</span>
         </div>
-        <p class="xs" style="margin:14px 0 0;color:#B9B5D0">جست‌وجو در همه‌جا از بالای صفحه در دسترس است.</p>
+        <p class="xs" style="margin:14px 0 0;color:#B7C6EF">جست‌وجو در همه‌جا از بالای صفحه در دسترس است.</p>
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۸</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۳</span></div>
 </section>
 
 <!-- 09 §4 journeys -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۴</i>سفر کاربر</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۴</i>سفر کاربر</span></div>
   <span class="kick">۴. سفر کاربر (<span class="en">User Journey</span>)</span>
   <h2 style="font-size:40px;margin-bottom:4px">سه سفر اصلی</h2>
-  <p class="sm" style="color:#3a3650">سه سفر اصلی همهٔ تصمیم‌های رابط را تعیین می‌کنند. در هر سه، هدف رسیدن به یک انتخاب قابل اقدام در کمتر از ۱۰ ثانیه است.</p>
+  <p class="sm" style="color:#33405F">سه سفر اصلی همهٔ تصمیم‌های رابط را تعیین می‌کنند. در هر سه، هدف رسیدن به یک انتخاب قابل اقدام در کمتر از ۱۰ ثانیه است.</p>
   <div class="g3" style="gap:18px;margin-top:10px">
     <div class="card" style="padding:18px 20px;border-top:6px solid var(--sun)">
       <span class="tag y">سفر ۱</span><h3 style="font-size:19px;margin-top:8px">«برنامه‌ای نداشتم» (وسوسهٔ بیرون رفتن)</h3>
@@ -362,17 +583,17 @@ td.c{text-align:center;white-space:nowrap}
     <span class="tag y" style="white-space:nowrap">نقطه‌های ورود</span>
     <p class="xs" style="margin:0">کاربر از چهار جا وارد می‌شود: خود اپ، لینک اشتراک‌شدهٔ یک سیر، اعلان زمان‌محور («امشب»)، و جست‌وجوی مستقیم یک مکان. هر چهار باید به همان کارت‌ها برسند، و صفحهٔ سیر اشتراکی برای بازدیدکنندهٔ بدون حساب هم کامل کار کند.</p>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۹</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۴</span></div>
 </section>
 
 <!-- 10 §5 home -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۵</i>تجربهٔ صفحهٔ اول</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۵</i>تجربهٔ صفحهٔ اول</span></div>
   <div class="row" style="gap:40px">
     <div style="flex:1">
       <span class="kick">۵. تجربهٔ صفحهٔ اول (<span class="en">Homepage Experience</span>)</span>
       <h2 style="font-size:40px;margin-bottom:4px">یک پیشنهاد زنده برای «همین الان»</h2>
-      <p class="sm" style="color:#3a3650">صفحهٔ اول کاتالوگ نیست؛ یک پیشنهاد زنده برای «همین الان» است که با ساعت، هوا، محل و سلیقه عوض می‌شود. کاربر باید بدون هیچ جست‌وجویی، در ۱۰ ثانیهٔ اول، حداقل یک پیشنهاد کامل را ببیند.</p>
+      <p class="sm" style="color:#33405F">صفحهٔ اول کاتالوگ نیست؛ یک پیشنهاد زنده برای «همین الان» است که با ساعت، هوا، محل و سلیقه عوض می‌شود. کاربر باید بدون هیچ جست‌وجویی، در ۱۰ ثانیهٔ اول، حداقل یک پیشنهاد کامل را ببیند.</p>
       <h3 style="font-size:19px;margin:6px 0 8px">ترتیب بخش‌ها (از بالا به پایین)</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px" class="xs">
         <div class="card" style="padding:10px 14px;border-right:5px solid var(--sun)"><b>۱ · الان چیکار کنیم؟</b><br>نوار زمان (الان، امروز، امشب، فردا، آخر هفته) و یک پیشنهاد بزرگ با تصویر، ساعت و فاصله، همراه دو گزینهٔ جایگزین</div>
@@ -386,42 +607,23 @@ td.c{text-align:center;white-space:nowrap}
       </div>
       <p class="xs muted" style="margin-top:10px">بخش‌های ۳ و ۸ در نسخهٔ اول با دادهٔ گزینش‌شده کار می‌کنند؛ وقتی رفتار واقعی جمع شد، همان جا با دادهٔ واقعی پر می‌شوند و نیاز به طراحی مجدد نیست.</p>
     </div>
-    <!-- phone mock -->
-    <div style="width:330px;flex:none;padding-top:6px">
-      <div style="width:330px;height:670px;border:10px solid var(--night);border-radius:44px;background:#fff;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(23,20,43,.45)">
-        <div style="padding:18px 16px 0">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)"><span style="display:flex;align-items:center;gap:6px;color:var(--ink);font-family:var(--disp);font-size:22px"><svg style="width:24px;height:24px"><use href="#mark"/></svg>پرسه</span><span>تهران</span></div>
-          <div style="font-family:var(--disp);font-size:22px;margin-top:10px">الان چیکار کنیم؟</div>
-          <div style="display:flex;gap:5px;font-size:11.5px;font-weight:800;margin:6px 0 10px"><span class="tag n" style="font-size:11.5px;padding:1px 9px">الان</span><span class="tag" style="font-size:11.5px;padding:1px 9px">امروز</span><span class="tag" style="font-size:11.5px;padding:1px 9px">امشب</span><span class="tag" style="font-size:11.5px;padding:1px 9px">فردا</span><span class="tag" style="font-size:11.5px;padding:1px 9px">آخر هفته</span></div>
-          <div style="height:200px;border-radius:20px;background:linear-gradient(160deg,#FFC24B 0%,#F08A4B 45%,#C2253D 75%,#17142B 100%);position:relative;overflow:hidden">
-            <svg viewBox="0 0 300 200" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="210" cy="120" r="34" fill="#FFE3A3" opacity=".9"/><path d="M0 150 L40 150 L40 120 L70 120 L70 140 L110 140 L110 100 L140 100 L140 135 L180 135 L180 115 L215 115 L215 145 L260 145 L260 125 L300 125 L300 200 L0 200Z" fill="#17142B"/></svg>
-            <span style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);color:var(--night);font-size:11px;font-weight:800;border-radius:99px;padding:1px 9px" class="en">Demo</span>
-          </div>
-          <div style="font-size:12.5px;line-height:1.6;margin-top:8px;color:#3a3650">«هوا خوب است؛ تا یک ساعت دیگر غروب پشت‌بام‌های شهر...»</div>
-          <div style="display:flex;gap:6px;margin-top:8px;font-size:11.5px;font-weight:800"><span class="tag" style="font-size:11.5px;padding:1px 9px">زمان</span><span class="tag" style="font-size:11.5px;padding:1px 9px">فاصله</span><span class="tag" style="font-size:11.5px;padding:1px 9px">قیمت</span></div>
-          <div style="display:flex;gap:8px;margin-top:10px"><span style="flex:1;text-align:center;background:var(--red);color:#fff;border-radius:12px;padding:6px;font-weight:800;font-size:14px">برو</span><span style="flex:1;text-align:center;border:1.5px solid var(--night);border-radius:12px;padding:5px;font-weight:800;font-size:14px">ذخیره</span><span style="flex:1;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:5px;font-weight:700;font-size:13px">یکی دیگر</span></div>
-          <div style="font-family:var(--disp);font-size:18px;margin-top:14px">امروز چه حال‌وهوایی داری؟</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px"><span class="tag y" style="font-size:11px;padding:0 8px">غذا</span><span class="tag" style="font-size:11px;padding:0 8px">هیجان</span><span class="tag" style="font-size:11px;padding:0 8px">آرامش</span><span class="tag" style="font-size:11px;padding:0 8px">خرید</span><span class="tag" style="font-size:11px;padding:0 8px">گردش</span><span class="tag" style="font-size:11px;padding:0 8px">تجربهٔ جدید</span><span class="tag" style="font-size:11px;padding:0 8px">هنر</span></div>
-        </div>
-        <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:11.5px;font-weight:800;padding:8px 0 12px"><span style="color:var(--red)">امروز</span><span>کشف</span><span>سیر</span><span>نقشه</span><span>من</span></div>
-      </div>
-      <p class="xs muted" style="text-align:center;margin-top:8px">طرح مفهومی صفحهٔ اول</p>
-    </div>
+    <div style="width:336px;flex:none;margin-top:-30px;transform:scale(.93);transform-origin:top center"><div class="ph"><div class="sc "><div class="stb"><span>17:04</span><span style="display:flex;gap:5px;align-items:center">5G <i></i></span></div><div class="bd"><div class="ahd"><svg class="l" style="color:#12347C"><use href="#logo"/></svg><span class="city"><svg style="width:12px;height:12px"><use href="#i-map"/></svg>تهران · محدودهٔ نمونه</span></div><div class="srch"><svg><use href="#i-disc"/></svg>جست‌وجوی مکان، رویداد یا سیر</div><div class="ttl">الان چیکار کنیم؟<small>جمعه · ۱۷:۰۴</small></div><div class="seg"><span class="on">الان</span><span>امروز</span><span>امشب</span><span>فردا</span><span>آخر هفته</span></div><div class="hero"><svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><use href="#ill-roof"/></svg><span class="demo">DEMO</span><div class="cap"><b>غروب روی پشت‌بام</b>هوا خوب است؛ تا یک ساعت دیگر غروب پشت‌بام‌های شهر...</div></div><div class="why">غروبش بین همه بهتر است و تا ساعت ۲۳ باز است.</div><div class="n3"><div><b>۱۸:۱۰</b>زمان</div><div><b>۱۲ دقیقه</b>فاصله</div><div><b><span dir="ltr">●●○○</span></b>قیمت</div></div><div class="acts"><span class="go"><svg><use href="#i-go"/></svg>برو</span><span><svg><use href="#i-heart"/></svg>ذخیره</span><span class="ghost">یکی دیگر</span></div><div class="ttl" style="margin-top:12px">امروز چه حال‌وهوایی داری؟</div><div class="moods"><span><i></i>غذا</span><span class="on"><i></i>آرامش</span><span><i></i>هیجان</span><span><i></i>هنر</span></div></div><div class="tbar"><div class="on"><svg><use href="#i-today"/></svg>امروز</div><div class=""><svg><use href="#i-disc"/></svg>کشف</div><div class=""><svg><use href="#i-sir"/></svg>سیر</div><div class=""><svg><use href="#i-map"/></svg>نقشه</div><div class=""><svg><use href="#i-me"/></svg>من</div></div></div></div></div>
+
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۰</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۵</span></div>
 </section>
 
 <!-- 11 §5 time + rules -->
 <section class="page big">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۵</i>تجربهٔ صفحهٔ اول</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۵</i>تجربهٔ صفحهٔ اول</span></div>
   <span class="kick">۵. تجربهٔ صفحهٔ اول</span>
   <h2>رفتار زمان‌محور</h2>
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:22px;overflow:hidden;margin-top:6px">
-    <div style="background:#FFE6A8;padding:20px 22px"><div class="xs" style="font-weight:800;color:#8A5A00">صبح (۷ تا ۱۱)</div><div class="sm" style="margin-top:6px">صبحانه، کافه‌های آرام، پیاده‌روی</div></div>
-    <div style="background:var(--sun);padding:20px 22px"><div class="xs" style="font-weight:800;color:#6B4300">ظهر و عصر (۱۱ تا ۱۷)</div><div class="sm" style="margin-top:6px">ناهار، نمایشگاه، خرید، بازارچه</div></div>
-    <div style="background:#E8593F;color:#fff;padding:20px 22px"><div class="xs" style="font-weight:800">غروب (۱۷ تا ۲۰)</div><div class="sm" style="margin-top:6px">سیرهای عصرانه، شام، رویدادهای امشب</div></div>
-    <div style="background:var(--night2);color:#F1EFFA;padding:20px 22px"><div class="xs" style="font-weight:800;color:var(--sun)">شب (بعد از ۲۰)</div><div class="sm" style="margin-top:6px">بازها، دورهمی‌ها، قیمت از فردا</div></div>
-    <div style="background:var(--night);color:#F1EFFA;padding:20px 22px"><div class="xs" style="font-weight:800;color:var(--red2)">پنج‌شنبه و جمعه</div><div class="sm" style="margin-top:6px">یک بلوک بزرگ «آخر هفته چه کنیم؟»</div></div>
+    <div style="background:#F0F2FC;padding:20px 22px"><div class="xs" style="font-weight:800;color:#12347C">صبح (۷ تا ۱۱)</div><div class="sm" style="margin-top:6px">صبحانه، کافه‌های آرام، پیاده‌روی</div></div>
+    <div style="background:var(--sun);padding:20px 22px"><div class="xs" style="font-weight:800;color:#12347C">ظهر و عصر (۱۱ تا ۱۷)</div><div class="sm" style="margin-top:6px">ناهار، نمایشگاه، خرید، بازارچه</div></div>
+    <div style="background:#4E6BD8;color:#fff;padding:20px 22px"><div class="xs" style="font-weight:800">غروب (۱۷ تا ۲۰)</div><div class="sm" style="margin-top:6px">سیرهای عصرانه، شام، رویدادهای امشب</div></div>
+    <div style="background:var(--night2);color:#F7F5F0;padding:20px 22px"><div class="xs" style="font-weight:800;color:var(--sun)">شب (بعد از ۲۰)</div><div class="sm" style="margin-top:6px">بازها، دورهمی‌ها، قیمت از فردا</div></div>
+    <div style="background:var(--night);color:#F7F5F0;padding:20px 22px"><div class="xs" style="font-weight:800;color:var(--red2)">پنج‌شنبه و جمعه</div><div class="sm" style="margin-top:6px">یک بلوک بزرگ «آخر هفته چه کنیم؟»</div></div>
   </div>
   <h3 class="mt" style="margin-bottom:12px">قانون‌های تجربه</h3>
   <div class="g3" style="gap:14px">
@@ -431,15 +633,15 @@ td.c{text-align:center;white-space:nowrap}
     <div class="card" style="padding:16px 20px"><h3 style="font-size:19px">یک اقدام به جای چند کلیک:</h3><p class="sm" style="margin:0">«برو» مسیر را باز می‌کند، «ذخیره» بدون ورود جواب می‌دهد.</p></div>
     <div class="card sun" style="padding:16px 20px;grid-column:span 2"><h3 style="font-size:19px">یک وسوسهٔ واقعی:</h3><p class="sm" style="margin:0">هر روز یک اتفاق کوچک و حسی بالای صفحه می‌آید («امروز لاله‌های فلان خیابان شکفته‌اند»)، که همان وسوسه بیرون رفتن است. این جمله‌ها از پنل نوشته می‌شوند و دادهٔ نمایشی نیستند.</p></div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۱</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۶</span></div>
 </section>
 
 <!-- 12 §6 engine -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۶</i>موتور کشف و پیشنهاد</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۶</i>موتور کشف و پیشنهاد</span></div>
   <span class="kick">۶. موتور کشف و پیشنهاد (<span class="en">Discovery &amp; Recommendation Engine</span>)</span>
   <h2 style="font-size:40px;margin-bottom:4px">اول فیلتر، بعد امتیاز</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px">موتور پیشنهاد در دو مرحله کار می‌کند: اول فیلترهای سخت گزینه‌های غیرممکن را حذف می‌کنند، بعد امتیازدهی بقیه را مرتب می‌کند. نسخهٔ اول بر قاعده و کیفیت دست‌چین‌شده تکیه دارد و با جمع شدن رفتار واقعی کاربران یاد می‌گیرد، بدون اینکه ساختارش عوض شود.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px">موتور پیشنهاد در دو مرحله کار می‌کند: اول فیلترهای سخت گزینه‌های غیرممکن را حذف می‌کنند، بعد امتیازدهی بقیه را مرتب می‌کند. نسخهٔ اول بر قاعده و کیفیت دست‌چین‌شده تکیه دارد و با جمع شدن رفتار واقعی کاربران یاد می‌گیرد، بدون اینکه ساختارش عوض شود.</p>
   <div class="row" style="gap:24px;margin-top:6px">
     <div style="flex:.8">
       <div class="card night" style="padding:20px 22px;height:100%">
@@ -469,12 +671,12 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۲</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۷</span></div>
 </section>
 
 <!-- 13 §6 more -->
 <section class="page big">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۶</i>موتور کشف و پیشنهاد</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۶</i>موتور کشف و پیشنهاد</span></div>
   <span class="kick">۶. موتور کشف و پیشنهاد</span>
   <h2 style="margin-bottom:18px">سه نسخهٔ موتور</h2>
   <div style="display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:stretch">
@@ -490,15 +692,15 @@ td.c{text-align:center;white-space:nowrap}
     <div class="card soft" style="padding:18px 20px"><h4>کاربر جدید</h4><p class="xs" style="margin:0">چهار پرسش سریع و قابل رد کردن: دوست داری بیشتر چه کار کنی؟ معمولاً با چه کسی؟ بودجه؟ کدام محدوده؟ بدون جواب هم پیشنهاد کار می‌کند.</p></div>
     <div class="card night" style="padding:18px 20px"><h4 style="color:var(--sun)">سنجش</h4><p class="xs" style="margin:0">سه عدد اصلی: زمان تا اولین پیشنهاد دیدنی (هدف: زیر ۱۰ ثانیه)، درصد جلسه‌هایی که به ذخیره یا «برو» ختم می‌شوند، و درصد پیشنهادهایی که رد می‌شوند.</p></div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۳</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۸</span></div>
 </section>
 
 <!-- 14 §7 divider-ish sir -->
 <section class="page mid" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۷</i>سیر</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۷</i>سیر</span></div>
   <span class="kick">۷. سیر (<span class="en">Curated Experience &amp; Itinerary</span>)</span>
   <h2 style="font-size:40px;margin-bottom:4px">مزیت رقابتی پرسه</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px">سیر یعنی یک برنامهٔ آماده و مرتب با چند مرحله و یک داستان کوتاه. سیر مزیت رقابتی پرسه است؛ کاربر به‌جای چیدن چند مکان در ذهنش، یک برنامهٔ کامل تحویل می‌گیرد.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px">سیر یعنی یک برنامهٔ آماده و مرتب با چند مرحله و یک داستان کوتاه. سیر مزیت رقابتی پرسه است؛ کاربر به‌جای چیدن چند مکان در ذهنش، یک برنامهٔ کامل تحویل می‌گیرد.</p>
   <div class="row" style="gap:24px;margin-top:4px">
     <div style="flex:1">
       <h3 style="font-size:19px">ساختار یک سیر</h3>
@@ -525,17 +727,17 @@ td.c{text-align:center;white-space:nowrap}
       <p class="xs muted" style="margin-top:8px">قالب‌ها فهرست باز هستند؛ مدیر قالب جدید می‌سازد. این نمونه‌ها شکل ساختارند؛ نام مکان واقعی تا وقتی داده تأیید نشده نمی‌آید.</p>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۴</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۹</span></div>
 </section>
 
 <!-- 15 §7 logic -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۷</i>سیر</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۷</i>سیر</span></div>
   <span class="kick">۷. سیر</span>
   <div class="row" style="gap:34px">
     <div style="flex:1">
       <h2>منطق ساخت</h2>
-      <p class="sm" style="color:#3a3650">هر سیر باید این شرط‌ها را داشته باشد تا منتشر شود:</p>
+      <p class="sm" style="color:#33405F">هر سیر باید این شرط‌ها را داشته باشد تا منتشر شود:</p>
       <ol class="nl red sm" style="gap:12px">
         <li>همهٔ مراحل در ساعت پیشنهادی باز هستند.</li>
         <li>فاصلهٔ هر دو مرحلهٔ پشت‌سرهم حداکثر ۲۰ دقیقه مسیر است (قابل تنظیم برای قالب‌های گردش).</li>
@@ -547,24 +749,24 @@ td.c{text-align:center;white-space:nowrap}
     <div style="flex:1.05">
       <h2>سه مرحلهٔ رشد سیر</h2>
       <div style="position:relative;display:grid;gap:14px;margin-top:6px">
-        <div class="card" style="display:flex;gap:18px;align-items:flex-start"><span class="num" style="color:var(--sun);-webkit-text-stroke:1px #C79317">۱</span><div><h3 style="margin-bottom:2px">دست‌چین</h3><p class="sm" style="margin:0">تیم خودش سیر می‌چیند و منتشر می‌کند (۲۰ تا ۴۰ سیر کافی است)</p></div></div>
+        <div class="card" style="display:flex;gap:18px;align-items:flex-start"><span class="num" style="color:var(--sun);-webkit-text-stroke:1px #4E5BD1">۱</span><div><h3 style="margin-bottom:2px">دست‌چین</h3><p class="sm" style="margin:0">تیم خودش سیر می‌چیند و منتشر می‌کند (۲۰ تا ۴۰ سیر کافی است)</p></div></div>
         <div class="card" style="display:flex;gap:18px;align-items:flex-start"><span class="num">۲</span><div><h3 style="margin-bottom:2px">قالب‌محور</h3><p class="sm" style="margin:0">موتور بر اساس قالب، زمان و محل کاربر، سیر را خودکار پر می‌کند و تیم بازبینی می‌کند</p></div></div>
         <div class="card" style="display:flex;gap:18px;align-items:flex-start"><span class="num" style="color:var(--night)">۳</span><div><h3 style="margin-bottom:2px">شخصی</h3><p class="sm" style="margin:0">کاربر سیر خودش را می‌سازد، مراحل را می‌کشد و با دیگران هم‌سازی می‌کند</p></div></div>
       </div>
       <div class="card night mts" style="padding:16px 22px"><p class="sm" style="margin:0">مرحلهٔ ۱ همان چیزی است که از نسخهٔ اول لازم داریم؛ همان‌طور که برای محتوای ماندگار، همین سیرهای دست‌چین دارایی انحصاری پرسه‌اند.</p></div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۵</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۰</span></div>
 </section>
 
 <!-- 16 §8 map -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۸</i>نقشه و کشف مکانی</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۸</i>نقشه و کشف مکانی</span></div>
   <div class="row" style="gap:32px">
     <div style="flex:1.25">
       <span class="kick">۸. نقشه و کشف مکانی (<span class="en">Map &amp; Location Discovery</span>)</span>
       <h2 style="font-size:40px;margin-bottom:4px">نقشه، نمایی از همان محتوا</h2>
-      <p class="sm" style="color:#3a3650">نقشه یک نما از همان محتواست، نه بخش جداگانه. هر چیزی که در کارت‌ها می‌بینیم روی نقشه هم هست و فیلترها بین هر دو مشترک‌اند.</p>
+      <p class="sm" style="color:#33405F">نقشه یک نما از همان محتواست، نه بخش جداگانه. هر چیزی که در کارت‌ها می‌بینیم روی نقشه هم هست و فیلترها بین هر دو مشترک‌اند.</p>
       <h3 style="font-size:19px;margin-bottom:6px">قابلیت‌ها</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 18px" class="xs">
         <p style="margin:0"><b>نمایش زنده:</b> نشانگر با رنگ و آیکن دسته؛ نشانهٔ «الان باز است» و «تا ۱ ساعت دیگر شروع می‌شود».</p>
@@ -582,20 +784,20 @@ td.c{text-align:center;white-space:nowrap}
     </div>
     <!-- map illustration -->
     <div style="width:420px;flex:none">
-      <div style="width:420px;height:690px;border-radius:28px;background:#EDE6D6;position:relative;overflow:hidden;border:1px solid var(--line)">
+      <div style="width:420px;height:690px;border-radius:28px;background:#E6E4DC;position:relative;overflow:hidden;border:1px solid var(--line)">
         <svg viewBox="0 0 420 690" style="position:absolute;inset:0;width:100%;height:100%">
           <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 140 L430 200"/><path d="M-10 420 L430 360"/><path d="M120 -10 L160 700"/><path d="M300 -10 L280 700"/><path d="M-10 600 L430 560"/></g>
           <g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 280 L430 270"/><path d="M220 -10 L215 700"/><path d="M40 -10 L70 700"/></g>
-          <path d="M310 240 q40 20 70 0 q20 40 -10 70 q-50 10 -60 -30z" fill="#CFE0B8"/>
-          <path d="M20 470 q50 -10 80 20 q-10 40 -60 40 q-30 -20 -20 -60z" fill="#CFE0B8"/>
-          <path d="M90 590 C 120 500, 200 520, 215 420 S 300 300, 330 180" fill="none" stroke="#C2253D" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
-          <circle cx="215" cy="300" r="120" fill="#FFC24B" fill-opacity=".14" stroke="#FFC24B" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M310 240 q40 20 70 0 q20 40 -10 70 q-50 10 -60 -30z" fill="#D9E2F8"/>
+          <path d="M20 470 q50 -10 80 20 q-10 40 -60 40 q-30 -20 -20 -60z" fill="#D9E2F8"/>
+          <path d="M90 590 C 120 500, 200 520, 215 420 S 300 300, 330 180" fill="none" stroke="#4E5BD1" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <circle cx="215" cy="300" r="120" fill="#B7C6EF" fill-opacity=".14" stroke="#B7C6EF" stroke-width="2" stroke-dasharray="6 6"/>
           <g font-family="Vazirmatn" font-weight="800" font-size="18" text-anchor="middle">
-            <circle cx="90" cy="590" r="20" fill="#17142B"/><text x="90" y="597" fill="#FFC24B">۱</text>
-            <circle cx="215" cy="420" r="20" fill="#17142B"/><text x="215" y="427" fill="#FFC24B">۲</text>
-            <circle cx="330" cy="180" r="20" fill="#C2253D"/><text x="330" y="187" fill="#fff">۳</text>
+            <circle cx="90" cy="590" r="20" fill="#12347C"/><text x="90" y="597" fill="#B7C6EF">۱</text>
+            <circle cx="215" cy="420" r="20" fill="#12347C"/><text x="215" y="427" fill="#B7C6EF">۲</text>
+            <circle cx="330" cy="180" r="20" fill="#4E5BD1"/><text x="330" y="187" fill="#fff">۳</text>
           </g>
-          <g><circle cx="160" cy="250" r="9" fill="#C2253D" stroke="#fff" stroke-width="3"/><circle cx="260" cy="330" r="9" fill="#17142B" stroke="#fff" stroke-width="3"/><circle cx="250" cy="230" r="9" fill="#FFC24B" stroke="#fff" stroke-width="3"/><circle cx="180" cy="360" r="9" fill="#3A3360" stroke="#fff" stroke-width="3"/><circle cx="60" cy="200" r="9" fill="#C2253D" stroke="#fff" stroke-width="3"/><circle cx="360" cy="450" r="9" fill="#FFC24B" stroke="#fff" stroke-width="3"/></g>
+          <g><circle cx="160" cy="250" r="9" fill="#4E5BD1" stroke="#fff" stroke-width="3"/><circle cx="260" cy="330" r="9" fill="#12347C" stroke="#fff" stroke-width="3"/><circle cx="250" cy="230" r="9" fill="#B7C6EF" stroke="#fff" stroke-width="3"/><circle cx="180" cy="360" r="9" fill="#2A4FA8" stroke="#fff" stroke-width="3"/><circle cx="60" cy="200" r="9" fill="#4E5BD1" stroke="#fff" stroke-width="3"/><circle cx="360" cy="450" r="9" fill="#B7C6EF" stroke="#fff" stroke-width="3"/></g>
         </svg>
         <div style="position:absolute;top:16px;right:16px;left:16px;display:flex;gap:6px"><span class="tag n">۵ دقیقه</span><span class="tag y">۱۰ دقیقه</span><span class="tag" style="background:#fff">۱۵ دقیقه</span></div>
         <div style="position:absolute;bottom:16px;right:16px;left:16px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.25)">
@@ -606,15 +808,15 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۶</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۱</span></div>
 </section>
 
 <!-- 17 §9 CMS -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۹</i>مدیریت محتوا</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۹</i>مدیریت محتوا</span></div>
   <span class="kick">۹. مدیریت محتوا (<span class="en">Content Management</span>)</span>
   <h2 style="font-size:40px;margin-bottom:4px">کارخانهٔ کیفیت محتوا</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px">پنل مدیریت تنها یک فرم برای ثبت مکان نیست؛ کارخانهٔ کیفیت محتواست. ارزش پرسه به دقت و اعتماد داده وابسته است، پس پنل باید انتشار بدون بازبینی را سخت و بازبینی را آسان کند.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px">پنل مدیریت تنها یک فرم برای ثبت مکان نیست؛ کارخانهٔ کیفیت محتواست. ارزش پرسه به دقت و اعتماد داده وابسته است، پس پنل باید انتشار بدون بازبینی را سخت و بازبینی را آسان کند.</p>
   <div class="row" style="gap:24px;margin-top:4px">
     <div style="flex:1.15">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" class="xs">
@@ -631,8 +833,8 @@ td.c{text-align:center;white-space:nowrap}
     <div style="flex:1;display:grid;gap:10px;align-content:start">
       <div class="card night" style="padding:14px 18px">
         <h4 style="color:var(--sun)">جریان انتشار</h4>
-        <div style="display:flex;gap:6px;align-items:center;margin:6px 0 8px;font-size:14px;font-weight:800;flex-wrap:nowrap"><span class="tag" style="background:#2D2947;color:#fff">پیش‌نویس</span>←<span class="tag" style="background:#2D2947;color:#fff">در انتظار بازبینی</span>←<span class="tag y">منتشرشده</span>←<span class="tag" style="background:#2D2947;color:#fff">بایگانی‌شده</span></div>
-        <p class="xs" style="margin:0;color:#DAD6EC">هر محتوا چهار وضعیت دارد: پیش‌نویس، در انتظار بازبینی، منتشرشده، بایگانی‌شده. فقط «منتشرشده» در اپ دیده می‌شود. می‌تواند زمان انتشار و پایان مشخص بشود.</p>
+        <div style="display:flex;gap:6px;align-items:center;margin:6px 0 8px;font-size:14px;font-weight:800;flex-wrap:nowrap"><span class="tag" style="background:#1F4492;color:#fff">پیش‌نویس</span>←<span class="tag" style="background:#1F4492;color:#fff">در انتظار بازبینی</span>←<span class="tag y">منتشرشده</span>←<span class="tag" style="background:#1F4492;color:#fff">بایگانی‌شده</span></div>
+        <p class="xs" style="margin:0;color:#D5DEF6">هر محتوا چهار وضعیت دارد: پیش‌نویس، در انتظار بازبینی، منتشرشده، بایگانی‌شده. فقط «منتشرشده» در اپ دیده می‌شود. می‌تواند زمان انتشار و پایان مشخص بشود.</p>
       </div>
       <div class="card soft" style="padding:12px 18px"><h4>کیفیت داده</h4><p class="xs" style="margin:0">هر مکان تاریخ آخرین بازبینی، منبع اطلاعات و وضعیت داده دارد. این سه مورد به کاربر هم نشان داده می‌شوند («آخرین بازبینی: اسفند»). مکانی که بیش از مدت تعیین‌شده بازبینی نشده باشد در صف بازبینی می‌آید. ورود دادهٔ گروهی از فایل اکسل ممکن است؛ همهٔ ورودی‌ها قبل انتشار بررسی می‌شوند.</p></div>
       <div class="g2" style="gap:10px">
@@ -641,15 +843,15 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۷</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۲</span></div>
 </section>
 
 <!-- 18 §10 profile -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱۰</i>پروفایل و شخصی‌سازی</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱۰</i>پروفایل و شخصی‌سازی</span></div>
   <span class="kick">۱۰. پروفایل و شخصی‌سازی (<span class="en">User Profile &amp; Personalization</span>)</span>
   <h2 style="font-size:40px;margin-bottom:4px">شخصی‌سازی دیدنی و قابل اصلاح</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px">شخصی‌سازی باید سریع شروع شود، قابل دیدن و قابل اصلاح باشد و بدون حساب هم کار کند. کاربر همیشه می‌بیند پرسه چه چیزی از او می‌داند و می‌تواند آن را تغییر یا پاک کند.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px">شخصی‌سازی باید سریع شروع شود، قابل دیدن و قابل اصلاح باشد و بدون حساب هم کار کند. کاربر همیشه می‌بیند پرسه چه چیزی از او می‌داند و می‌تواند آن را تغییر یا پاک کند.</p>
   <div class="row" style="gap:24px;margin-top:4px">
     <div style="flex:1.1">
       <table style="font-size:15px;line-height:1.5">
@@ -676,15 +878,15 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۸</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۳</span></div>
 </section>
 
 <!-- 19 §11 social -->
 <section class="page big">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱۱</i>قابلیت‌های اجتماعی آینده</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱۱</i>قابلیت‌های اجتماعی آینده</span></div>
   <span class="kick">۱۱. قابلیت‌های اجتماعی آینده (<span class="en">Future Social Features</span>)</span>
   <h2 style="margin-bottom:6px">عامل رشد، نه نقطهٔ شروع</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px">لایهٔ اجتماعی عامل رشد است، نه نقطهٔ شروع. اما شناسه‌ها، حریم خصوصی و روابط لازم برای آن از مرحلهٔ ۱ در مدل داده جا دارند، تا فعال‌سازی‌شان نیاز به تغییر ساختار نداشته باشد.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px">لایهٔ اجتماعی عامل رشد است، نه نقطهٔ شروع. اما شناسه‌ها، حریم خصوصی و روابط لازم برای آن از مرحلهٔ ۱ در مدل داده جا دارند، تا فعال‌سازی‌شان نیاز به تغییر ساختار نداشته باشد.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:10px">
     <div><div class="tag y" style="font-size:16px;margin-bottom:10px">مرحلهٔ ۲</div>
       <div class="card" style="padding:12px 16px;margin-bottom:8px"><b>ذخیره و لیست</b><div class="xs muted">لیست‌های شخصی و قابل اشتراک</div></div>
@@ -705,15 +907,15 @@ td.c{text-align:center;white-space:nowrap}
       <li>امتیاز مکان همچنان با قضاوت تیم ترکیب می‌شود؛ نظرهای کاربران تنها منبع امتیاز نیستند.</li>
     </ul>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۱۹</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۴</span></div>
 </section>
 
 <!-- 20 §12 -->
 <section class="page" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱۲</i>انتخاب محدودهٔ شروع</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱۲</i>انتخاب محدودهٔ شروع</span></div>
   <span class="kick">۱۲. انتخاب محدودهٔ شروع در تهران</span>
   <h2 style="font-size:40px;margin-bottom:4px">اول داده، بعد انتخاب</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px">محلهٔ شروع همین الان انتخاب نمی‌شود. اول دادهٔ واقعی چند محدودهٔ نامزد جمع و با یک معیار ثابت امتیازدهی می‌شود؛ بعد محدوده‌ای که بهترین نمره را گرفت برنده می‌شود.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px">محلهٔ شروع همین الان انتخاب نمی‌شود. اول دادهٔ واقعی چند محدودهٔ نامزد جمع و با یک معیار ثابت امتیازدهی می‌شود؛ بعد محدوده‌ای که بهترین نمره را گرفت برنده می‌شود.</p>
   <div class="row" style="gap:22px;margin-top:4px">
     <div style="flex:1.35">
       <h3 style="font-size:19px">معیارها</h3>
@@ -748,15 +950,15 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۰</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۵</span></div>
 </section>
 
 <!-- 21 §13 MVP -->
 <section class="page big">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱۳</i>محدودهٔ MVP و نقشهٔ راه</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱۳</i>محدودهٔ MVP و نقشهٔ راه</span></div>
   <span class="kick">۱۳. محدودهٔ <span class="en">MVP</span> و نقشهٔ راه</span>
   <h2 style="margin-bottom:6px">در نسخهٔ اول هست و نیست</h2>
-  <p class="sm" style="color:#3a3650;max-width:1380px"><span class="en">MVP</span> همهٔ هستهٔ محصول را دارد (کشف زمان‌محور، سیر، نقشه، ذخیره، مدیریت محتوا) اما با محتوای کم و دقیق در یک محدوده. از موتور یادگیری و لایهٔ اجتماعی فقط ساختارشان در نسخهٔ اول هست، نه عملکردشان.</p>
+  <p class="sm" style="color:#33405F;max-width:1380px"><span class="en">MVP</span> همهٔ هستهٔ محصول را دارد (کشف زمان‌محور، سیر، نقشه، ذخیره، مدیریت محتوا) اما با محتوای کم و دقیق در یک محدوده. از موتور یادگیری و لایهٔ اجتماعی فقط ساختارشان در نسخهٔ اول هست، نه عملکردشان.</p>
   <div class="g2" style="margin-top:12px">
     <div class="card" style="border-top:6px solid var(--sun);padding:20px 24px">
       <h3><span class="tag y" style="font-size:17px">هست</span></h3>
@@ -770,7 +972,7 @@ td.c{text-align:center;white-space:nowrap}
         <li>پنل مدیریت محتوا و ثبت رفتار</li>
       </ul>
     </div>
-    <div class="card" style="border-top:6px solid var(--night);padding:20px 24px;background:#F6F3EC">
+    <div class="card" style="border-top:6px solid var(--night);padding:20px 24px;background:#ECEEF7">
       <h3><span class="tag n" style="font-size:17px">نیست</span> <span class="xs muted" style="font-weight:600">(فعلاً فقط ساختار داده‌اش آماده است)</span></h3>
       <ul class="dl sm" style="gap:7px">
         <li>موتور یادگیری شخصی و وزن‌دهی از رفتار</li>
@@ -783,34 +985,34 @@ td.c{text-align:center;white-space:nowrap}
       </ul>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۱</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۶</span></div>
 </section>
 
 <!-- 22 §13 phases -->
 <section class="page big" style="padding-top:96px">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱۳</i>محدودهٔ MVP و نقشهٔ راه</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱۳</i>محدودهٔ MVP و نقشهٔ راه</span></div>
   <span class="kick">۱۳. محدودهٔ <span class="en">MVP</span> و نقشهٔ راه</span>
   <h2 style="font-size:40px;margin-bottom:14px">فازها و درهای عبور</h2>
   <div style="position:relative">
     <div style="position:absolute;right:0;left:0;top:27px;height:4px;background:repeating-linear-gradient(to left,var(--night) 0 10px,transparent 10px 20px)"></div>
     <div class="g4" style="gap:16px;position:relative">
-      <div><div style="width:58px;height:58px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:var(--disp);font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۱</div>
+      <div><div style="width:58px;height:58px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۱</div>
         <div class="card" style="padding:14px 16px"><h3 style="font-size:19px">پایهٔ محصول</h3><p class="xs" style="margin-bottom:8px">این سند، مدل داده، هویت بصری، طراحی صفحهٔ اول و سیر با دادهٔ <span class="en">Demo</span></p><p class="xs muted" style="margin:0;border-top:1px dashed var(--line);padding-top:8px"><b>شرط رفتن به فاز بعد:</b> انتخاب سرویس نقشه، فناوری و محدودهٔ شروع؛ تأیید مدل داده توسط شما</p></div></div>
-      <div><div style="width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۲</div>
+      <div><div style="width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۲</div>
         <div class="card" style="padding:14px 16px"><h3 style="font-size:19px"><span class="en">MVP</span> کارکننده</h3><p class="xs" style="margin-bottom:8px">بک‌اند، پنل، حساب مهمان و ثبت‌نام‌شده، جست‌وجو، نقشه، ذخیره، دادهٔ واقعی در محدودهٔ انتخابی</p><p class="xs muted" style="margin:0;border-top:1px dashed var(--line);padding-top:8px"><b>شرط رفتن به فاز بعد:</b> ۶۰ تا ۸۰ مکان تاییدشده، ۲۰ سیر، و نشان دادن به ۲۰ کاربر آزمایشی که به اولین پیشنهاد مناسب در کمتر از ۱۰ ثانیه می‌رسند</p></div></div>
-      <div><div style="width:58px;height:58px;border-radius:50%;background:#3A3360;color:#fff;display:grid;place-items:center;font-family:var(--disp);font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۳</div>
+      <div><div style="width:58px;height:58px;border-radius:50%;background:#2A4FA8;color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۳</div>
         <div class="card" style="padding:14px 16px"><h3 style="font-size:19px">شخصی‌سازی</h3><p class="xs" style="margin-bottom:8px">پروفایل، یادگیری از ذخیره و رد، تنظیم وزن‌ها، شهر دوم به‌صورت آزمایشی</p><p class="xs muted" style="margin:0;border-top:1px dashed var(--line);padding-top:8px"><b>شرط رفتن به فاز بعد:</b> چند صد کاربر بازگشته‌شده، نرخ ذخیره یا «برو» بالای اهداف مشخص</p></div></div>
-      <div><div style="width:58px;height:58px;border-radius:50%;background:var(--night);color:var(--sun);display:grid;place-items:center;font-family:var(--disp);font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۴</div>
+      <div><div style="width:58px;height:58px;border-radius:50%;background:var(--night);color:var(--sun);display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:30px;margin-bottom:12px;border:5px solid var(--paper)">۴</div>
         <div class="card" style="padding:14px 16px"><h3 style="font-size:19px">اجتماعی و رشد</h3><p class="xs" style="margin-bottom:8px">اشتراک‌گذاری، برنامهٔ گروهی، تعامل کاربران، ماژول‌های تجاری</p><p class="xs muted" style="margin:0;border-top:1px dashed var(--line);padding-top:8px"><b>شرط رفتن به فاز بعد:</b> محتوای کاربران به زمانی که تیم بتواند بازبینی کند</p></div></div>
     </div>
   </div>
   <p class="xs muted" style="margin-top:12px">شرط‌ها هدف‌های پیشنهادی و قابل تنظیم‌اند. مدت هر فاز بعد از تعیین تیم و منابع مشخص می‌شود؛ از حدس زدن زمان خودداری می‌کنیم.</p>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۲</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۷</span></div>
 </section>
 
 <!-- 23 open decisions + next -->
 <section class="page">
-  <div class="hd"><span class="brand"><svg><use href="#mark"/></svg>پرسه · <span class="en">PERSÉ</span></span><span class="sec"><i>۱۳</i>محدودهٔ MVP و نقشهٔ راه</span></div>
+  <div class="hd"><span class="brand"><svg class="lg"><use href="#logo"/></svg></span><span class="sec"><i>۱۳</i>محدودهٔ MVP و نقشهٔ راه</span></div>
   <span class="kick">۱۳. محدودهٔ <span class="en">MVP</span> و نقشهٔ راه</span>
   <div class="row" style="gap:30px">
     <div style="flex:1">
@@ -830,22 +1032,22 @@ td.c{text-align:center;white-space:nowrap}
       </div>
     </div>
   </div>
-  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۳</span></div>
+  <div class="ft"><span>PERSÉ · طراحی جامع محصول</span><span class="pn">۲۸</span></div>
 </section>
 
 <!-- 24 closing -->
-<section class="page divider" style="background:radial-gradient(1000px 700px at 85% 0%,#2C1F4A 0%,#17142B 60%)">
+<section class="page divider" style="background:radial-gradient(1000px 700px at 85% 0%,#1E4494 0%,#12347C 60%)">
   <svg class="route" viewBox="0 0 1600 900" style="inset:0;width:1600px;height:900px">
-    <path d="M120 800 C 500 860, 900 880, 1150 780 S 1420 520, 1440 220" fill="none" stroke="#3A3360" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
-    <circle cx="120" cy="800" r="20" fill="#F1EFFA"/><circle cx="1150" cy="780" r="18" fill="#C2253D"/><circle cx="1440" cy="220" r="34" fill="#FFC24B"/>
+    <path d="M120 800 C 500 860, 900 880, 1150 780 S 1420 520, 1440 220" fill="none" stroke="#4E6BD8" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+    <circle cx="120" cy="800" r="20" fill="#F7F5F0"/><circle cx="1150" cy="780" r="18" fill="#4E5BD1"/><circle cx="1440" cy="220" r="34" fill="#B7C6EF"/>
   </svg>
   <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center">
     <div>
-      <svg style="width:110px;height:110px;color:#F1EFFA"><use href="#mark"/></svg>
-      <div style="font-family:var(--disp);font-size:120px;line-height:1.1;margin-top:10px">پرسه</div>
-      <div class="en" style="font-size:30px;font-weight:800;color:var(--sun);letter-spacing:.2em">PERSÉ</div>
-      <p style="font-size:26px;color:#CFCBE3;margin-top:28px">جواب سؤال «کجا برویم؟»</p>
-      <p style="margin-top:36px;color:#A09CBA;font-size:18px"><span class="en">@omidpasha</span> · <span class="en">Dec 9, 2026</span></p>
+      <div style="--route:#B7C6EF"><svg style="width:520px;height:303px;color:#F3F0E8"><use href="#logo"/></svg></div>
+      <div style="--route:#B7C6EF;margin-top:-10px"><svg style="width:300px;height:162px;color:#B7C6EF"><use href="#latin"/></svg></div>
+      <p style="font-size:30px;color:#F3F0E8;margin-top:10px;font-weight:800">گشتی در دلِ شهر</p>
+      <p class="en" style="font-size:18px;color:#AFC0EA;margin-top:6px;letter-spacing:.3em;font-weight:600">WANDER THE CITY. TONIGHT IN TEHRAN.</p>
+      <p style="margin-top:30px;color:#AFC0EA;font-size:17px"><span class="en">@omidpasha</span> · <span class="en">Dec 9, 2026</span></p>
     </div>
   </div>
 </section>
