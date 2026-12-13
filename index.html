@@ -141,7 +141,7 @@ h2{font-size:20px}
 <div class="row" id="sirF" style="margin-bottom:6px"></div>
 <div class="row" id="sirW" style="margin-bottom:14px"></div>
 <div id="sirList"></div>
-<p class="note">سیرها دست‌چین‌اند و مکان‌ها دادهٔ نمونه.</p>
+<p class="note">سیرها پیش‌نویس پرسه‌اند؛ ساعت اجرا و قیمت را پیش از رفتن چک کنید.</p>
 </section>
 
 <!-- ============ نقشه ============ -->
@@ -151,6 +151,10 @@ h2{font-size:20px}
 #map{width:100%;height:100%;display:block}
 .pin{cursor:pointer}
 .mtop,.mcard{z-index:1000}
+.mlinks{background:var(--card);border-radius:16px;padding:8px 10px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;box-shadow:0 8px 24px #12347C33;max-height:150px;overflow:auto}
+.mlinks b{font-size:12px;color:var(--sub);width:100%}
+.ptip{background:#12347C;color:#fff;border:0;border-radius:8px;font:700 11px Vazirmatn;padding:2px 6px;box-shadow:none}.ptip::before{display:none}
+#smap{height:220px;border-radius:16px;overflow:hidden;margin-top:12px;background:var(--soft);position:relative;z-index:0}
 .mtop{position:absolute;top:10px;inset-inline:12px;display:flex;flex-direction:column;gap:8px}
 .mcard{position:absolute;inset-inline:12px;bottom:12px}
 .mcard .item{margin:0;box-shadow:0 8px 24px #12347C33}
@@ -192,7 +196,7 @@ h2{font-size:20px}
 
 <!-- ============ صفحهٔ جزئیات (برگه) ============ -->
 <style>
-#sheet{position:fixed;inset:0;z-index:20;display:none;background:#0B1433aa}
+#sheet{position:fixed;inset:0;z-index:3000;display:none;background:#0B1433aa}
 #sheet.on{display:block}
 #sheet .pane{position:absolute;inset:0;max-width:440px;margin:0 auto;background:var(--bg);overflow-y:auto;animation:up .28s ease}
 @keyframes up{from{transform:translateY(30px);opacity:.3}}
@@ -212,7 +216,7 @@ h2{font-size:20px}
 .hop{font-size:12px;font-weight:700;color:var(--acc);margin:-2px 42px 8px 0}
 .hours{font-size:14px}.hours div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
 .ok{font-size:13px;padding:8px 0}.ok b{color:#1E7A45}
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
+.toast{z-index:3100!important;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
 .toast.on{opacity:1}
 .share{background:var(--soft);border-radius:16px;padding:12px;margin-top:12px;font-size:13px}
 </style>
@@ -221,7 +225,7 @@ h2{font-size:20px}
 
 <!-- ============ منوی پایین ============ -->
 <style>
-nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav{z-index:2000!important;position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--sub);text-decoration:none;padding:6px 0;min-height:52px;border-radius:12px}
 nav a svg{width:23px;height:23px}
 nav a.on{color:var(--ink)}
@@ -287,7 +291,7 @@ const CFG=window.PARSEH_CONFIG||{};
 
 /* ---------- ابزارها ---------- */
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const tm=h=>{const hh=Math.floor(h)%24,mm=Math.round((h%1)*60);return fa(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))};
+const tm=h=>{const hh=h===24?24:Math.floor(h)%24,mm=Math.round((h%1)*60);return fa(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))};
 const $=id=>document.getElementById(id);
 const ME={x:210,y:260};
 const mins=o=>Math.max(3,Math.round(Math.hypot(o.x-ME.x,o.y-ME.y)/9));
@@ -334,7 +338,7 @@ const isFree=o=>o.price===0;
 const dots=n=>n==null?'قیمت؟':`<bdi dir="ltr">${BUD[n]}</bdi>`;const price=o=>isFree(o)?'رایگان':dots(o.price);
 const badge=o=>{const h=atH();if(o.times){const s=startH(o);return s!=null?`<span class="tag gold">امشب ${tm(s)}</span>`:''}if(!o.h)return '<span class="tag dim">ساعت نامعلوم</span>';return openAt(o,h)?'<span class="tag">الان باز است</span>':'<span class="tag dim">بسته</span>'};
 const item=o=>`<button class="item" data-open="${o.id}"><div class="th">${art(o.art,'')}</div><div style="flex:1"><h4>${o.name} ${o.demo?'<span class="dm">Demo</span>':''}</h4><p>«${whyOf(o)}»</p><div class="meta">${badge(o)} ${how(mins(o))} · ${isFree(o)?'<span class="tag gold">رایگان</span>':dots(o.price)}</div></div></button>`;
-const sirCard=s=>`<button class="sir" data-sir="${s.id}">${art(s.art)}<span class="demo">DEMO</span><div class="b"><h4>${s.name}</h4><p>${s.stops.map(x=>byId(x[0]).sub).join(' ← ')}</p><div class="pills"><span>${sirLen(s)}</span><span>${s.cost}</span><span>فاصله‌ها زیر ${fa(Math.max(...s.stops.map(x=>x[4])))} دقیقه</span></div></div></button>`;
+const sirCard=s=>`<button class="sir" data-sir="${s.id}">${art(s.art)}${s.demo?'<span class="demo">DEMO</span>':''}<div class="b"><h4>${s.name}</h4><p>${s.stops.map(x=>byId(x[0]).sub).join(' ← ')}</p><div class="pills"><span>${sirLen(s)}</span><span>${s.cost}</span><span>فاصله‌ها زیر ${fa(Math.max(...s.stops.map(x=>x[4])))} دقیقه</span></div></div></button>`;
 const sirLen=s=>{const m=s.stops.reduce((a,x)=>a+x[2]+x[4],0);const h=Math.floor(m/60),r=m%60;return `${fa(h)} ساعت${r?' و '+fa(r)+' دقیقه':''}`};
 
 /* ---------- امروز ---------- */
@@ -378,26 +382,55 @@ function renderSir(){
 /* ---------- نقشه ---------- */
 let RAD=15,SEL=null;
 let NMAP=null,NLAYER=null;
+/* فاصلهٔ پیاده بین دو مکان (دقیقه) */
+const walk=(a,b)=>Math.max(1,Math.round(Math.hypot((a.lat-b.lat)*111,(a.lng-b.lng)*90.5)*13));
+/* اتصال‌های یک مکان: سیرهایی که در آن هست + سه جای بازِ نزدیک از دسته‌های دیگر */
+function links(id){
+ const o=byId(id);if(!o)return{sirs:[],near:[]};
+ const sirs=SIRS.filter(s=>s.stops.some(x=>x[0]===id));
+ const inS=new Set(sirs.flatMap(s=>s.stops.map(x=>x[0])));
+ const near=PLACES.filter(p=>p.id!==id&&!inS.has(p.id)&&p.cat!==o.cat&&p.lat&&(!p.demo||o.demo)&&openAt(p,NOWH)).map(p=>[p,walk(o,p)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ return{sirs,near}}
+const numIcon=n=>L.divIcon({className:'',html:`<div style="width:26px;height:26px;border-radius:50%;background:#12347C;color:#fff;display:grid;place-items:center;font:800 13px Vazirmatn;border:3px solid #fff;box-shadow:0 2px 6px #0004">${fa(n)}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
+function drawRoute(layer,stops){
+ const pts=stops.map(x=>byId(x[0])).filter(Boolean).map(p=>[p.lat,p.lng]);
+ L.polyline(pts,{color:'#12347C',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(layer);
+ pts.forEach((p,i)=>L.marker(p,{icon:numIcon(i+1),interactive:false}).addTo(layer));
+ return pts}
 function neshan(vis){
  if(!(window.L&&CFG.neshanKey))return false;
  const el=$('nmap');el.style.display='block';$('map').style.display='none';
- if(!NMAP){NMAP=new L.Map('nmap',{key:CFG.neshanKey,maptype:CFG.mapType||'dreamy',poi:false,traffic:false,center:[CFG.center[0],CFG.center[1]],zoom:15,zoomControl:false});NLAYER=L.layerGroup().addTo(NMAP)}
+ if(!NMAP){NMAP=new L.Map('nmap',{key:CFG.neshanKey,maptype:CFG.mapType||'dreamy',poi:false,traffic:false,center:[CFG.center[0],CFG.center[1]],zoom:15,zoomControl:false});NLAYER=L.layerGroup().addTo(NMAP);NMAP.on('click',()=>{if(SEL){SEL=null;renderMap()}})}
  setTimeout(()=>NMAP.invalidateSize(),50);
  NLAYER.clearLayers();
- L.circle([CFG.center[0],CFG.center[1]],{radius:RAD*80,color:'#4E6BD8',weight:2,dashArray:'6 6',fillOpacity:.08}).addTo(NLAYER);
+ L.circle([CFG.center[0],CFG.center[1]],{radius:RAD*80,color:'#4E6BD8',weight:2,dashArray:'6 6',fillOpacity:.06,interactive:false}).addTo(NLAYER);
+ let fit=null;
+ if(SEL){const o=byId(SEL),k=links(SEL);fit=[[o.lat,o.lng]];
+  k.near.forEach(([p,m])=>{L.polyline([[o.lat,o.lng],[p.lat,p.lng]],{color:'#4E6BD8',weight:3,opacity:.7,dashArray:'6 6'}).bindTooltip(`${fa(m)} دقیقه پیاده`,{permanent:true,direction:'center',className:'ptip'}).addTo(NLAYER);fit.push([p.lat,p.lng])});
+  k.sirs.forEach(s=>fit.push(...drawRoute(NLAYER,s.stops)))}
  vis.forEach(o=>{const c=o.times?'#F5C451':openAt(o,NOWH)?'#4E6BD8':'#9AA3C2';
-  L.circleMarker([o.lat,o.lng],{radius:SEL===o.id?13:9,color:'#fff',weight:3,fillColor:c,fillOpacity:1}).on('click',()=>{SEL=o.id;renderMap()}).addTo(NLAYER)});
+  L.circleMarker([o.lat,o.lng],{radius:SEL===o.id?14:9,color:SEL===o.id?'#F5C451':'#fff',weight:SEL===o.id?4:3,fillColor:c,fillOpacity:1}).on('click',ev=>{L.DomEvent.stopPropagation(ev);SEL=o.id;renderMap()}).addTo(NLAYER)});
+ if(fit&&fit.length>1)NMAP.fitBounds(fit,{padding:[40,40],paddingBottomRight:[40,170],maxZoom:16});
  return true}
+function mapCard(o){
+ if(!o)return'';
+ if(!SEL)return item(o);
+ const k=links(o.id);
+ return item(o)+`<div class="mlinks">${k.sirs.length?`<b>در سیرهای</b>${k.sirs.map(s=>`<button class="chip" data-sir="${s.id}">${ic('sir')}${s.name}</button>`).join('')}`:''}${k.near.length?`<b>از اینجا بعدی</b>${k.near.map(([p,m])=>`<button class="chip" data-pin="${p.id}">${p.name} · ${fa(m)} دقیقه</button>`).join('')}`:''}</div>`}
 function renderMap(){
  $('radius').innerHTML=[5,10,15].map(r=>`<button class="chip ${RAD===r?'on':''}" data-r="${r}">${fa(r)} دقیقه</button>`).join('');
  const g=[];for(let i=0;i<9;i++)g.push(`<path d="M${i*52-20} 0 L${i*52+30} 520" style="stroke:var(--card)" stroke-width="${i%3?7:14}"/>`);
  for(let i=0;i<11;i++)g.push(`<path d="M0 ${i*55} L400 ${i*55-25}" style="stroke:var(--card)" stroke-width="${i%4?7:14}"/>`);
- const vis=ALL.filter(o=>mins(o)<=RAD+5);
- if(neshan(vis)){const o=SEL?byId(SEL):vis.sort((a,b)=>mins(a)-mins(b))[0];$('mcard').innerHTML=o?item(o):'';return}
- const pins=vis.map(o=>{const on=openAt(o,NOWH),c=o.times?'#F5C451':on?'#4E6BD8':'#9AA3C2';return `<g class="pin" data-pin="${o.id}" tabindex="0" role="button" aria-label="${o.name}"><circle cx="${o.x}" cy="${o.y}" r="${SEL===o.id?14:10}" fill="${c}" stroke="#fff" stroke-width="3"/>${o.times?`<circle cx="${o.x}" cy="${o.y}" r="3.5" fill="#12347C"/>`:''}</g>`}).join('');
- $('map').innerHTML=`<path d="M300 0 C280 120 380 200 330 320 S360 480 400 520 L400 0z" style="fill:light-dark(#C9D4F2,#263159)"/>${g.join('')}<circle cx="${ME.x}" cy="${ME.y}" r="${RAD*9}" fill="#4E6BD81a" stroke="#4E6BD8" stroke-width="2" stroke-dasharray="6 6"/>${pins}<circle cx="${ME.x}" cy="${ME.y}" r="9" fill="#12347C" stroke="#fff" stroke-width="4"/>`;
- const o=SEL?byId(SEL):vis.sort((a,b)=>mins(a)-mins(b))[0];
- $('mcard').innerHTML=o?item(o):''}
+ const vis=ALL.filter(o=>mins(o)<=RAD+5||o.id===SEL);
+ const o=SEL?byId(SEL):vis.slice().sort((a,b)=>mins(a)-mins(b))[0];
+ if(neshan(vis)){$('mcard').innerHTML=mapCard(o);return}
+ let lines='';
+ if(SEL){const s=byId(SEL),k=links(SEL);
+  lines=k.near.map(([p])=>`<line x1="${s.x}" y1="${s.y}" x2="${p.x}" y2="${p.y}" stroke="#4E6BD8" stroke-width="3" stroke-dasharray="6 6"/>`).join('')+
+   k.sirs.map(r=>`<polyline points="${r.stops.map(x=>byId(x[0])).filter(Boolean).map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#12347C" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`).join('')}
+ const pins=vis.map(o=>{const on=openAt(o,NOWH),c=o.times?'#F5C451':on?'#4E6BD8':'#9AA3C2';return `<g class="pin" data-pin="${o.id}" tabindex="0" role="button" aria-label="${o.name}"><circle cx="${o.x}" cy="${o.y}" r="${SEL===o.id?14:10}" fill="${c}" stroke="${SEL===o.id?'#F5C451':'#fff'}" stroke-width="3"/>${o.times?`<circle cx="${o.x}" cy="${o.y}" r="3.5" fill="#12347C"/>`:''}</g>`}).join('');
+ $('map').innerHTML=`<path d="M300 0 C280 120 380 200 330 320 S360 480 400 520 L400 0z" style="fill:light-dark(#C9D4F2,#263159)"/>${g.join('')}<circle cx="${ME.x}" cy="${ME.y}" r="${RAD*9}" fill="#4E6BD81a" stroke="#4E6BD8" stroke-width="2" stroke-dasharray="6 6"/>${lines}${pins}<circle cx="${ME.x}" cy="${ME.y}" r="9" fill="#12347C" stroke="#fff" stroke-width="4"/>`;
+ $('mcard').innerHTML=mapCard(o)}
 
 /* ---------- من ---------- */
 function renderMe(){
@@ -425,16 +458,29 @@ function openSir(id,shared){
  const s=SIRS.find(x=>x.id===id);if(!s)return;const sv=st.saved.includes(id);
  const steps=s.stops.map((x,i)=>{const o=byId(x[0]);return `<div class="step"><div class="n"><b>${fa(i+1)}</b>${i<s.stops.length-1?'<i></i>':''}</div><button class="item" data-open="${o.id}"><div class="th">${art(o.art,'')}</div><div style="flex:1"><h4>${o.sub} · ${tm(x[1])}</h4><p>${o.name}</p><div class="meta">${fa(x[2])} دقیقه${x[3]?' · '+x[3]:''}${o.times?' · <span class="tag gold">امشب</span>':''}</div></div></button></div>${x[4]?`<div class="hop">↓ ${fa(x[4])} دقیقه ${x[5]}</div>`:''}`}).join('');
  const tot=s.stops.reduce((a,x)=>a+x[4],0);
- $('pane').innerHTML=`<div class="phd">${art(s.art)}<button class="back" data-close aria-label="بازگشت">${ic('back',2.5)}</button><div class="t"><span class="demo" style="position:static">DEMO</span><small style="display:block">سیر · ${s.with.map(w=>WITH.find(x=>x[0]===w)[1]).join('، ')} · ${s.slot==='day'?'روز':'امشب'}</small><h1>${s.name}</h1></div></div>
+ $('pane').innerHTML=`<div class="phd">${art(s.art)}<button class="back" data-close aria-label="بازگشت">${ic('back',2.5)}</button><div class="t">${s.demo?'<span class="demo" style="position:static">DEMO</span>':''}<small style="display:block">سیر · ${s.with.map(w=>WITH.find(x=>x[0]===w)[1]).join('، ')} · ${s.slot==='day'?'روز':'امشب'}</small><h1>${s.name}</h1></div></div>
  <div class="pb">${shared?'<div class="share"><b>یک سیر برایت فرستاده‌اند.</b><br>بدون حساب کاربری هم کامل باز می‌شود.</div>':''}
  <p style="margin:12px 0 0;font-size:14px">«${s.story}»</p>
  <div class="stats" style="margin-top:12px"><div><b>${sirLen(s)}</b><span>زمان کل</span></div><div><b>${s.cost.replace('حدود ','~')}</b><span>هزینه</span></div><div><b>${fa(tot)} دقیقه</b><span>کل مسیر</span></div></div>
+ <div id="smap"></div>
  <div class="tl">${steps}</div>
  <div class="acts" style="grid-template-columns:1fr 1fr">${shared?`<button class="btn pri" data-save="${s.id}">قبول، بریم!</button><button class="btn" data-tab="sir">یک سیر دیگر</button>`:`<button class="btn pri sv ${sv?'on':''}" data-save="${s.id}">${ic('heart')}${sv?'ذخیره شد':'ذخیرهٔ سیر'}</button><button class="btn" data-sharesir="${s.id}">${ic('share')}بفرست برای همراه</button>`}</div>
  <div id="shareBox"></div>
  <div class="ok">✓ همهٔ مراحل در ساعت پیشنهادی باز هستند · ✓ فاصلهٔ مراحل زیر ۲۰ دقیقه</div>
- <p class="note">آخرین بازبینی توسط تیم · دادهٔ Demo</p></div>`;
- show()}
+ <p class="note">${s.demo?'آخرین بازبینی توسط تیم · دادهٔ Demo':'پیش‌نویس پرسه از روی مکان‌های OpenStreetMap · ساعت‌ها و قیمت‌ها هنوز بازبینی نشده'}</p></div>`;
+ show();setTimeout(()=>sirMap(s),60)}
+let SMAP=null;
+function sirMap(s){
+ const box=$('smap');if(!box)return;
+ const ps=s.stops.map(x=>byId(x[0])).filter(Boolean);
+ if(window.L&&CFG.neshanKey){
+  if(SMAP){SMAP.remove();SMAP=null}
+  SMAP=new L.Map('smap',{key:CFG.neshanKey,maptype:CFG.mapType||'dreamy',poi:false,traffic:false,center:[ps[0].lat,ps[0].lng],zoom:15,zoomControl:false,attributionControl:true});
+  const g=L.layerGroup().addTo(SMAP);const pts=drawRoute(g,s.stops);
+  SMAP.fitBounds(pts,{padding:[30,30],maxZoom:16});return}
+ /* بدون نقشهٔ نشان: طرح ساده از روی مختصات */
+ const xs=ps.map(p=>p.x),ys=ps.map(p=>p.y),x0=Math.min(...xs)-30,y0=Math.min(...ys)-30,w=Math.max(...xs)-x0+30,hh=Math.max(...ys)-y0+30;
+ box.innerHTML=`<svg viewBox="${x0} ${y0} ${w} ${hh}" style="width:100%;height:100%"><polyline points="${ps.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#12347C" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>${ps.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="12" fill="#12347C" stroke="#fff" stroke-width="3"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${fa(i+1)}</text>`).join('')}</svg>`}
 const show=()=>{$('sheet').classList.add('on');$('pane').scrollTop=0;document.body.style.overflow='hidden'};
 const hide=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
 
