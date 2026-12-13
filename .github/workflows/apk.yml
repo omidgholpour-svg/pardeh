@@ -1,0 +1,45 @@
+name: ساخت APK اندروید
+on:
+  workflow_dispatch:
+  push:
+    branches: [parseh-v1]
+    paths: ["android-app/**", ".github/workflows/apk.yml"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21"}
+      - name: Capacitor Android project
+        working-directory: android-app
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+      - name: App icon
+        working-directory: android-app/android/app/src/main/res
+        run: |
+          rm -rf mipmap-anydpi-v26
+          for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${p%%:*}; s=${p##*:}
+            convert ../../../../../icon.png -resize ${s}x${s} mipmap-$d/ic_launcher.png
+            cp mipmap-$d/ic_launcher.png mipmap-$d/ic_launcher_round.png
+            rm -f mipmap-$d/ic_launcher_foreground.png
+          done
+      - name: Build debug APK
+        working-directory: android-app/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Publish APK
+        run: |
+          cp android-app/android/app/build/outputs/apk/debug/app-debug.apk parseh.apk
+          git config user.name "parseh-bot"; git config user.email "parseh-bot@users.noreply.github.com"
+          git checkout --orphan apk-build
+          git rm -rfq --cached .
+          git add -f parseh.apk
+          git commit -qm "APK $(date -u +%F)"
+          git push -f origin apk-build

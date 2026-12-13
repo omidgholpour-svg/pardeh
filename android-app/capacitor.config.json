@@ -1,0 +1,7 @@
+{
+  "appId": "city.parseh.app",
+  "appName": "پرسه",
+  "webDir": "www",
+  "server": { "url": "https://omidgholpour-svg.github.io/pardeh/", "cleartext": false },
+  "android": { "backgroundColor": "#F3F0E8" }
+}
