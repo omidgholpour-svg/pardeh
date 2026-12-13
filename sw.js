@@ -1,4 +1,4 @@
-const C='parseh-v2';
+const C='parseh-v3';
 const FILES=['./','index.html','config.js','manifest.webmanifest','data/places.json','data/events.json','data/sirs.json','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));

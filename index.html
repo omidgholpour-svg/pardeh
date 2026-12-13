@@ -148,8 +148,9 @@ h2{font-size:20px}
 <section class="view" id="v-map">
 <style>
 .mapw{position:relative;margin:0 -16px;height:calc(100vh - 230px);min-height:380px;background:light-dark(#E6E3DA,#1D2236);overflow:hidden}
-.mapw svg{width:100%;height:100%;display:block}
+#map{width:100%;height:100%;display:block}
 .pin{cursor:pointer}
+.mtop,.mcard{z-index:1000}
 .mtop{position:absolute;top:10px;inset-inline:12px;display:flex;flex-direction:column;gap:8px}
 .mcard{position:absolute;inset-inline:12px;bottom:12px}
 .mcard .item{margin:0;box-shadow:0 8px 24px #12347C33}
