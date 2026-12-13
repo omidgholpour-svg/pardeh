@@ -37,3 +37,9 @@
 - `h`: ساعت باز و بسته (۲۵ یعنی ۱ بامداد) · `price`: ۰ رایگان تا ۴ گران
 - `cat`: cafe, food, event, art, walk, shop, family, night
 - `moods`: food, calm, thrill, art, shop, walk, new · `with`: solo, duo, friends, family
+
+## داده از گوگل‌شیت
+
+داده‌ها در [این گوگل‌شیت](https://docs.google.com/spreadsheets/d/1w4GQ1wtraVDP0DXnK-CF6p9cHkk2Le9n2dIxN1l-EEU/edit) وارد می‌شوند (برگهٔ «راهنما» را ببینید).
+اکشن `sync-sheet` هر ساعت شیت را می‌خواند و `data/*.json` را به‌روز می‌کند؛ برای اجرای فوری: Actions → همگام‌سازی داده از گوگل‌شیت → Run workflow.
+فقط ردیف‌های `published` منتشر می‌شوند. شیت باید «هر کس با لینک: مشاهده» باشد.
