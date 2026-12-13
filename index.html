@@ -105,7 +105,7 @@ h2{font-size:20px}
 <div class="sec"><h2>این روزها در شهر</h2><small>زمان باقی‌مانده</small></div>
 <div id="city"></div>
 
-<p class="note">همهٔ مکان‌ها و رویدادها دادهٔ نمونه‌اند و برچسب Demo دارند.</p>
+<p class="note">مکان‌های بدون برچسب Demo از OpenStreetMap آمده‌اند (© OpenStreetMap contributors) و هنوز بازبینی نشده‌اند. رویدادها و سیرها نمونه‌اند.</p>
 </section>
 
 <!-- shared list styles -->
@@ -305,8 +305,8 @@ let T='now',MOOD=null,WITHV=st.prefs.with||null,SKIP=0;
 const atH=()=>TIMES.find(t=>t[0]===T)[2];
 
 /* ---------- موتور پیشنهاد: اول فیلتر، بعد امتیاز ---------- */
-const openAt=(o,h)=>o.h?(h>=o.h[0]&&h<o.h[1])||(o.h[1]>24&&h+24<o.h[1]):o.times.some(t=>t>=h-.25&&t<=h+3);
-const startH=o=>o.h?null:o.times.find(t=>t>=atH()-.25);
+const openAt=(o,h)=>o.times?o.times.some(t=>t>=h-.25&&t<=h+3):!o.h?true:(h>=o.h[0]&&h<o.h[1])||(o.h[1]>24&&h+24<o.h[1]);
+const startH=o=>!o.times?null:o.times.find(t=>t>=atH()-.25);
 function score(o){
  const h=atH();
  let T1=0;if(o.best)T1=(h>=o.best[0]&&h<=o.best[1])?1:.5;else{const s=startH(o);T1=s==null?0:1-Math.min(1,(s-h)/3)}
@@ -327,12 +327,12 @@ function rank(list){
 function whyOf(o){
  if(MOOD&&o.moods.includes(MOOD)&&!o.best)return o.why;
  const m=mins(o);if(o.h&&m<=10&&openAt(o,atH()))return `نزدیک توست و تا ساعت ${tm(o.h[1])} باز است.`;
- return o.why}
+ return o.why||'هنوز یادداشت پرسه ندارد.'}
 
 /* ---------- کارت‌ها ---------- */
 const isFree=o=>o.price===0;
-const dots=n=>`<bdi dir="ltr">${BUD[n]}</bdi>`;const price=o=>isFree(o)?'رایگان':dots(o.price);
-const badge=o=>{const h=atH();if(o.times){const s=startH(o);return s!=null?`<span class="tag gold">امشب ${tm(s)}</span>`:''}return openAt(o,h)?'<span class="tag">الان باز است</span>':'<span class="tag dim">بسته</span>'};
+const dots=n=>n==null?'قیمت؟':`<bdi dir="ltr">${BUD[n]}</bdi>`;const price=o=>isFree(o)?'رایگان':dots(o.price);
+const badge=o=>{const h=atH();if(o.times){const s=startH(o);return s!=null?`<span class="tag gold">امشب ${tm(s)}</span>`:''}if(!o.h)return '<span class="tag dim">ساعت نامعلوم</span>';return openAt(o,h)?'<span class="tag">الان باز است</span>':'<span class="tag dim">بسته</span>'};
 const item=o=>`<button class="item" data-open="${o.id}"><div class="th">${art(o.art,'')}</div><div style="flex:1"><h4>${o.name} <span class="dm">Demo</span></h4><p>«${whyOf(o)}»</p><div class="meta">${badge(o)} ${how(mins(o))} · ${isFree(o)?'<span class="tag gold">رایگان</span>':dots(o.price)}</div></div></button>`;
 const sirCard=s=>`<button class="sir" data-sir="${s.id}">${art(s.art)}<span class="demo">DEMO</span><div class="b"><h4>${s.name}</h4><p>${s.stops.map(x=>byId(x[0]).sub).join(' ← ')}</p><div class="pills"><span>${sirLen(s)}</span><span>${s.cost}</span><span>فاصله‌ها زیر ${fa(Math.max(...s.stops.map(x=>x[4])))} دقیقه</span></div></div></button>`;
 const sirLen=s=>{const m=s.stops.reduce((a,x)=>a+x[2]+x[4],0);const h=Math.floor(m/60),r=m%60;return `${fa(h)} ساعت${r?' و '+fa(r)+' دقیقه':''}`};
@@ -346,7 +346,7 @@ function renderToday(){
  else{const sv=st.saved.includes(o.id);const s=startH(o);
  $('pick').innerHTML=`<div class="hero" data-open="${o.id}" role="button" tabindex="0">${art(o.art)}<span class="demo">DEMO</span><div class="cap"><h3>${o.name}</h3><p>${o.teaser||o.sub+' · '+(o.times?'اجرا':'محلهٔ نمونه')}</p></div></div>
  <div class="why"><b>چرا؟</b> ${whyOf(o)}</div>
- <div class="stats"><div><b>${tm(s??Math.max(atH(),o.h[0]))}</b><span>زمان</span></div><div><b>${fa(mins(o))} دقیقه</b><span>فاصله</span></div><div><b>${price(o)}</b><span>قیمت</span></div></div>
+ <div class="stats"><div><b>${s!=null?tm(s):o.h?tm(Math.max(atH(),o.h[0])):'؟'}</b><span>زمان</span></div><div><b>${fa(mins(o))} دقیقه</b><span>فاصله</span></div><div><b>${price(o)}</b><span>قیمت</span></div></div>
  <div class="acts"><button class="btn pri" data-go="${o.id}">${ic('go')}برو</button><button class="btn sv ${sv?'on':''}" data-save="${o.id}">${ic('heart')}${sv?'ذخیره شد':'ذخیره'}</button><button class="btn" id="other">${ic('again')}یکی دیگر</button></div>`}
  $('moods').innerHTML=MOODS.map(m=>`<button class="mood ${MOOD===m[0]?'on':''}" data-m="${m[0]}"><i>${ic(m[2])}</i>${m[1]}</button>`).join('')+`<button class="mood" data-m="${MOOD?'clear':''}" style="border-style:dashed"><i style="background:transparent">${ic(MOOD?'again':'newx')}</i>${MOOD?'همه':'هر چه شد'}</button>`;
  $('withs').innerHTML=WITH.map(w=>`<button class="chip ${WITHV===w[0]?'on':''}" data-w="${w[0]}">${w[1]}</button>`).join('');
@@ -413,9 +413,9 @@ function openPlace(id){
  const DN=['شنبه تا چهارشنبه','پنج‌شنبه و جمعه'];
  $('pane').innerHTML=`<div class="phd">${art(o.art)}<button class="back" data-close aria-label="بازگشت">${ic('back',2.5)}</button><div class="t"><span class="demo" style="position:static">DEMO</span><h1>${o.name}</h1><small>${o.sub} · محلهٔ نمونه</small></div></div>
  <div class="pb"><div class="why"><b>چرا پرسه پیشنهاد می‌دهد؟</b><br>${o.why}</div>
- <div class="stats"><div><b>${o.h?(openAt(o,NOWH)?'باز':'بسته'):tm(o.times[0])}</b><span>${o.h?'تا '+tm(o.h[1]):'شروع اجرا'}</span></div><div><b>${fa(mins(o))} دقیقه</b><span>${mins(o)<=15?'پیاده':'تا اینجا'}</span></div><div><b>${price(o)}</b><span>قیمت</span></div></div>
+ <div class="stats"><div><b>${o.times?tm(o.times[0]):!o.h?'؟':(openAt(o,NOWH)?'باز':'بسته')}</b><span>${o.times?'شروع اجرا':o.h?'تا '+tm(o.h[1]):'ساعت نامعلوم'}</span></div><div><b>${fa(mins(o))} دقیقه</b><span>${mins(o)<=15?'پیاده':'تا اینجا'}</span></div><div><b>${price(o)}</b><span>قیمت</span></div></div>
  <div class="acts"><button class="btn pri" data-go="${o.id}">${ic('go')}برو</button><button class="btn sv ${sv?'on':''}" data-save="${o.id}">${ic('heart')}${sv?'ذخیره شد':'ذخیره'}</button><button class="btn" data-shareone="${o.id}">${ic('share')}اشتراک</button></div>
- ${o.h?`<div class="sec"><h2 style="font-size:17px">ساعات کار</h2></div><div class="hours">${DN.map(d=>`<div><span>${d}</span><b>${tm(o.h[0])} – ${tm(o.h[1])}</b></div>`).join('')}</div>`:`<div class="sec"><h2 style="font-size:17px">اجراها</h2></div><div class="hours">${o.times.map(t=>`<div><span>امشب</span><b>${tm(t)}</b></div>`).join('')}<div><span>مکان</span><b>${byId(o.place).name}</b></div></div><p style="font-size:13px;color:var(--sub)">بلیت از منبع برگزارکننده؛ پرسه بلیت نمی‌فروشد.</p>`}
+ ${!o.times?`<div class="sec"><h2 style="font-size:17px">ساعات کار</h2></div><div class="hours">${!o.h?'<div><span>ساعت کار هنوز ثبت نشده</span><b>؟</b></div>':DN.map(d=>`<div><span>${d}</span><b>${tm(o.h[0])} – ${tm(o.h[1])}</b></div>`).join('')}</div>`:`<div class="sec"><h2 style="font-size:17px">اجراها</h2></div><div class="hours">${o.times.map(t=>`<div><span>امشب</span><b>${tm(t)}</b></div>`).join('')}<div><span>مکان</span><b>${byId(o.place).name}</b></div></div><p style="font-size:13px;color:var(--sub)">بلیت از منبع برگزارکننده؛ پرسه بلیت نمی‌فروشد.</p>`}
  <div class="pills" style="margin-top:14px">${o.moods.map(m=>`<span>${MOODS.find(x=>x[0]===m)[1]}</span>`).join('')}${o.with.map(w=>`<span>${WITH.find(x=>x[0]===w)[1]}</span>`).join('')}</div>
  ${evs.length?`<div class="sec"><h2 style="font-size:17px">رویدادهای این مکان</h2></div>${evs.map(item).join('')}`:''}
  <div style="display:flex;gap:8px;margin-top:14px"><button class="chip" data-went="${o.id}">${st.went.includes(id)?'رفته‌ام ✓':'رفته‌ام'}</button><button class="chip" data-no="${o.id}">دیگر نشان نده</button></div>

@@ -38,8 +38,10 @@ def main(local=None):
     for d in filter(pub, rows("places", local)):
         p = {"id": d["id"], "name": d["name"], "cat": d["cat"], "sub": d["sub"],
              "lat": num(d["lat"], None), "lng": num(d["lng"], None),
-             "h": [num(d["open"]), num(d["close"])], "best": [num(d["best_from"]), num(d["best_to"])],
-             "price": num(d["price"]), "moods": lst(d["moods"]), "with": lst(d["with"]),
+             "h": [num(d["open"]), num(d["close"])] if d.get("open") and d.get("close") else None,
+             "best": [num(d["best_from"]), num(d["best_to"])] if d.get("best_from") and d.get("best_to")
+                     else ([num(d["open"]), num(d["close"])] if d.get("open") and d.get("close") else [0, 24]),
+             "price": num(d["price"], None) if d.get("price", "") != "" else None, "moods": lst(d["moods"]), "with": lst(d["with"]),
              "why": d["why"], "art": d.get("art") or "roof", "demo": truth(d.get("demo"))}
         if d.get("teaser"): p["teaser"] = d["teaser"]
         if p["lat"] is None or p["lng"] is None: errors.append(f"مکان {p['id']}: مختصات ندارد")
@@ -51,7 +53,7 @@ def main(local=None):
         pl = next(p for p in places if p["id"] == d["place"])
         e = {"id": d["id"], "name": d["name"], "cat": d.get("cat") or "event", "sub": d["sub"], "place": d["place"],
              "lat": pl["lat"], "lng": pl["lng"], "times": [num(t) for t in lst(d["times"])], "days": num(d["days"], 1),
-             "price": num(d["price"]), "moods": lst(d["moods"]), "with": lst(d["with"]), "why": d["why"],
+             "price": num(d["price"], None) if d.get("price", "") != "" else None, "moods": lst(d["moods"]), "with": lst(d["with"]), "why": d["why"],
              "art": d.get("art") or "theatre", "demo": truth(d.get("demo"))}
         if d.get("source_url"): e["source_url"] = d["source_url"]
         events.append(e)
