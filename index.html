@@ -326,7 +326,7 @@ function rank(list){
  return out.concat(rest)}
 function whyOf(o){
  if(MOOD&&o.moods.includes(MOOD)&&!o.best)return o.why;
- const m=mins(o);if(o.h&&m<=10)return `نزدیک توست و تا ساعت ${tm(o.h[1])} باز است.`;
+ const m=mins(o);if(o.h&&m<=10&&openAt(o,atH()))return `نزدیک توست و تا ساعت ${tm(o.h[1])} باز است.`;
  return o.why}
 
 /* ---------- کارت‌ها ---------- */
