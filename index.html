@@ -490,7 +490,10 @@ async function boot(){
  try{[PLACES,EVENTS,SIRS]=await Promise.all(['places','events','sirs'].map(get))}
  catch(e){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="empty" style="margin-top:20px">داده‌ها بارگذاری نشد. اپ را از طریق سرور (GitHub Pages) باز کنید، نه مستقیم از فایل.</div>');return}
  SIRS.forEach(s=>s.stops=s.stops.map(x=>[x.ref,x.at,x.stay,x.note,x.next_min,x.next_by]));
- ALL=[...PLACES,...EVENTS];route()}
+ ALL=[...PLACES,...EVENTS];
+ /* نقشهٔ طرح‌وار از روی مختصات واقعی جای هر نقطه را حساب می‌کند */
+ ALL.forEach(o=>{if(o.x==null&&o.lat){o.x=Math.round((o.lng-51.392)/0.00007);o.y=Math.round((35.712-o.lat)/0.00006)}});
+ route()}
 boot();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
