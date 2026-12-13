@@ -1,0 +1,233 @@
+[
+ {
+  "id": "s1",
+  "name": "عصر دونفره",
+  "art": "dinner",
+  "with": [
+   "duo"
+  ],
+  "slot": "evening",
+  "story": "از یک قهوهٔ آرام تا یک شام دیرهنگام؛ همه در یک محله.",
+  "stops": [
+   {
+    "ref": "p2",
+    "at": 17,
+    "stay": 45,
+    "note": "میز کنار پنجره",
+    "next_min": 8,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "e1",
+    "at": 18,
+    "stay": 90,
+    "note": "بلیت از منبع",
+    "next_min": 14,
+    "next_by": "مترو"
+   },
+   {
+    "ref": "p6",
+    "at": 20,
+    "stay": 75,
+    "note": "",
+    "next_min": 0,
+    "next_by": ""
+   }
+  ],
+  "cost": "حدود ۱٫۲ میلیون تومان",
+  "demo": true
+ },
+ {
+  "id": "s2",
+  "name": "هنر و شام",
+  "art": "gallery",
+  "with": [
+   "duo",
+   "friends"
+  ],
+  "slot": "evening",
+  "story": "یک نمایشگاه، یک قهوه و شامی که درباره‌اش حرف بزنید.",
+  "stops": [
+   {
+    "ref": "p3",
+    "at": 16,
+    "stay": 60,
+    "note": "ورود رایگان",
+    "next_min": 9,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "p2",
+    "at": 17.5,
+    "stay": 45,
+    "note": "",
+    "next_min": 12,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "p6",
+    "at": 19,
+    "stay": 75,
+    "note": "",
+    "next_min": 0,
+    "next_by": ""
+   }
+  ],
+  "cost": "حدود ۹۰۰ هزار تومان",
+  "demo": true
+ },
+ {
+  "id": "s3",
+  "name": "غروب تا شب",
+  "art": "roof",
+  "with": [
+   "duo",
+   "friends",
+   "solo"
+  ],
+  "slot": "evening",
+  "story": "غروب روی پشت‌بام، قدم‌زدن و یک شام ساده.",
+  "stops": [
+   {
+    "ref": "p1",
+    "at": 17,
+    "stay": 60,
+    "note": "زودتر برسید",
+    "next_min": 15,
+    "next_by": "مترو"
+   },
+   {
+    "ref": "p4",
+    "at": 18.5,
+    "stay": 45,
+    "note": "",
+    "next_min": 10,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "p9",
+    "at": 20,
+    "stay": 60,
+    "note": "",
+    "next_min": 0,
+    "next_by": ""
+   }
+  ],
+  "cost": "حدود ۱ میلیون تومان",
+  "demo": true
+ },
+ {
+  "id": "s4",
+  "name": "روز کامل تنها",
+  "art": "books",
+  "with": [
+   "solo"
+  ],
+  "slot": "day",
+  "story": "صبحانه، پیاده‌روی، کتاب‌فروشی و یک کافهٔ آرام.",
+  "stops": [
+   {
+    "ref": "p4",
+    "at": 10,
+    "stay": 60,
+    "note": "",
+    "next_min": 12,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "p7",
+    "at": 11.5,
+    "stay": 60,
+    "note": "",
+    "next_min": 10,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "p2",
+    "at": 13,
+    "stay": 60,
+    "note": "",
+    "next_min": 0,
+    "next_by": ""
+   }
+  ],
+  "cost": "حدود ۴۰۰ هزار تومان",
+  "demo": true
+ },
+ {
+  "id": "s5",
+  "name": "آخر هفتهٔ خانوادگی",
+  "art": "kids",
+  "with": [
+   "family"
+  ],
+  "slot": "day",
+  "story": "بازی سربسته برای بچه‌ها، ناهار و قدم‌زدن در باغ.",
+  "stops": [
+   {
+    "ref": "p8",
+    "at": 10,
+    "stay": 120,
+    "note": "",
+    "next_min": 15,
+    "next_by": "ماشین"
+   },
+   {
+    "ref": "p6",
+    "at": 12.5,
+    "stay": 75,
+    "note": "",
+    "next_min": 12,
+    "next_by": "ماشین"
+   },
+   {
+    "ref": "p4",
+    "at": 14.5,
+    "stay": 60,
+    "note": "",
+    "next_min": 0,
+    "next_by": ""
+   }
+  ],
+  "cost": "حدود ۲ میلیون تومان",
+  "demo": true
+ },
+ {
+  "id": "s6",
+  "name": "شب دورهمی",
+  "art": "music",
+  "with": [
+   "friends"
+  ],
+  "slot": "evening",
+  "story": "اتاق فرار، کنسرت و یک کافهٔ دیرهنگام.",
+  "stops": [
+   {
+    "ref": "p10",
+    "at": 18,
+    "stay": 75,
+    "note": "رزرو از قبل",
+    "next_min": 10,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "e2",
+    "at": 21,
+    "stay": 90,
+    "note": "",
+    "next_min": 8,
+    "next_by": "پیاده"
+   },
+   {
+    "ref": "p9",
+    "at": 23,
+    "stay": 60,
+    "note": "",
+    "next_min": 0,
+    "next_by": ""
+   }
+  ],
+  "cost": "حدود ۲٫۵ میلیون تومان",
+  "demo": true
+ }
+]
