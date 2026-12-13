@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: "20"}
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: "21"}
       - name: Capacitor Android project
         working-directory: android-app
@@ -26,9 +26,9 @@ jobs:
         run: |
           rm -rf mipmap-anydpi-v26
           for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            d=${p%%:*}; s=${p##*:}
-            convert ../../../../../icon.png -resize ${s}x${s} mipmap-$d/ic_launcher.png
-            cp mipmap-$d/ic_launcher.png mipmap-$d/ic_launcher_round.png
+            d=${p%%:*}
+            cp ../../../../../res/ic_$d.png mipmap-$d/ic_launcher.png
+            cp ../../../../../res/ic_$d.png mipmap-$d/ic_launcher_round.png
             rm -f mipmap-$d/ic_launcher_foreground.png
           done
       - name: Build debug APK
