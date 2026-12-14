@@ -1,0 +1,148 @@
+--- z272/tapesh/app.html	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/app.html	2026-12-15 00:35:10.000000000 +0330
+@@ -34,6 +34,7 @@
+   <script src="vendor/xlsx.mini.min.js"></script>
+   <script src="vendor/neshan/neshan-leaflet.js"></script>
+   <script src="vendor/neshan/alias.js"></script>
++  <script src="mapfix.js"></script>
+   <script src="takhfifan-polys.js"></script>
+   <script src="tehran-areas.js"></script>
+   <script src="tehran-hoods.js"></script>
+--- z272/tapesh/build.js	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/build.js	2026-12-15 00:35:10.000000000 +0330
+@@ -1,3 +1,3 @@
+ // تپش — build.js: شناسهٔ ساخت. هر نسخه‌ای که تحویل می‌شود شناسهٔ خودش را دارد تا معلوم باشد Chrome واقعاً کدام فایل‌ها را اجرا می‌کند.
+-window.TAPESH_BUILD = { version: '2.7.2', build: '20261214-1123' };
++window.TAPESH_BUILD = { version: '2.8.0', build: '20261215-0050' };
+ try { console.info('[تپش] نسخه', window.TAPESH_BUILD.version, 'ساخت', window.TAPESH_BUILD.build, 'از پوشهٔ افزونه با شناسهٔ', (window.chrome && chrome.runtime && chrome.runtime.id) || '?'); } catch (e) { /* */ }
+--- z272/tapesh/dashboard.css	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/dashboard.css	2026-12-15 00:35:10.000000000 +0330
+@@ -3721,3 +3721,7 @@
+ .fm-menu button:hover{background:#f1f4f9}
+ .fm-a{min-height:0}
+ .fm-a .fm-seg{margin-top:8px}
++
++/* ۲.۸.۰: راهنمای زوم نقشه بالای نقشه می‌آید تا زیر «نمای کلی» و «راهنمای رنگ‌ها» پنهان نشود */
++#view-map .mp-zhint { top: 10px !important; bottom: auto !important; right: 10px !important; left: auto !important; max-width: min(560px, calc(100% - 140px)); line-height: 1.7; }
++#view-map .mp-legend { right: 76px !important; }
+--- z272/tapesh/dashboard.html	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/dashboard.html	2026-12-15 00:35:10.000000000 +0330
+@@ -9,6 +9,7 @@
+   <link rel="stylesheet" href="liquid.css" />
+   <link rel="stylesheet" href="board.css" />
+   <link rel="stylesheet" href="room-theme.css" />
++  <link rel="stylesheet" href="cards.css" />
+ </head>
+ <body class="glass">
+   <header class="top nv tp">
+@@ -45,6 +46,7 @@
+   <div class="shell">
+   <aside class="side" role="tablist" aria-label="بخش‌ها">
+     <button class="tab" data-tab="room" role="tab">اتاق بررسی</button>
++    <button class="tab" data-tab="cards" role="tab">کارت‌ها</button>
+     <button class="tab tab-home is-active" data-tab="home" role="tab">خانهٔ قبلی</button>
+     <div class="side-h">تیکت‌های جیرا</div>
+     <button class="tab" data-tab="overview" role="tab">نمای کلی</button>
+@@ -86,6 +88,7 @@
+ 
+     <!-- ============ اتاق بررسی (صفحهٔ اول) ============ -->
+     <section class="view" id="view-room"><div id="room-root"></div></section>
++    <section class="view" id="view-cards"><div id="cards-root"></div></section>
+ 
+     <!-- ============ خانه ============ -->
+     <section class="view is-active" id="view-home">
+@@ -534,6 +537,7 @@
+   <script src="vendor/neshan/neshan-leaflet.js"></script>
+   <script src="vendor/neshan/alias.js"></script>
+   <script src="vendor/leaflet/leaflet.js"></script>
++  <script src="mapfix.js"></script>
+   <script src="takhfifan-polys.js"></script>
+   <script src="tehran-areas.js"></script>
+   <script src="tehran-hoods.js"></script>
+@@ -587,6 +591,7 @@
+ <script src="sfi.js"></script>
+ <script src="board.js"></script>
+ <script src="room.js"></script>
++<script src="cardsx.js"></script>
+ <script src="nav.js"></script>
+ <script src="build.js"></script>
+ <script src="header-room.js"></script>
+--- z272/tapesh/dashboard.js	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/dashboard.js	2026-12-15 00:35:10.000000000 +0330
+@@ -550,6 +550,7 @@
+ function renderActive() {
+   if (window.OPS && window.OPS.mountBar) { try { window.OPS.mountBar(state.tab); } catch (e) { /* */ } }
+   if (state.tab === 'room' && window.ROOM) return window.ROOM.render();
++  if (state.tab === 'cards' && window.CARDSX) return window.CARDSX.render();
+   if (state.tab === 'home' && window.VIEWS9) return window.VIEWS9.home();
+   if (state.tab === 'ops' && window.OPS) return window.OPS.render();
+   if (state.tab === 'hire' && window.HIRE) return window.HIRE.render();
+@@ -625,7 +626,7 @@
+   }
+ });
+ // v2.7.1: کلیدهای پرتکرار (پیشرفت دریافت فروشگاه‌ها، جز در تب نقشه که هم‌زمان پر می‌شود؛ چیدمان تخته) صفحه را از نو نمی‌سازند؛ بقیه با ۱٫۵ ثانیه مکث و «بی‌مزاحمت»
+-const RX_IGN = new Set(['storesPartial', 'storesProgress', 'boardLayout', 'boardNotes']);
++const RX_IGN = new Set(['storesPartial', 'storesProgress', 'boardLayout', 'boardNotes', 'cardTips']);
+ chrome.storage.onChanged.addListener((c, area) => { if (area !== 'local') return; if (Object.keys(c).every((k) => RX_IGN.has(k) && !(state.tab === 'map' && /^stores/.test(k)))) return; clearTimeout(rxQ); rxQ = setTimeout(() => load(true), 1500); });
+ let rz;
+ window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderActive, 150); });
+@@ -635,7 +636,7 @@
+ if (/store=\d+/.test(location.hash)) setTimeout(hashStore, 600);
+ if (/ticket=/.test(location.hash)) setTimeout(hashTicket, 600);
+ { const vm = location.hash.match(/vendor=(\d+)/); if (vm) setTimeout(() => hashVendor(0, vm[1]), 800); const cm = location.hash.match(/crm=(\d+)/); if (cm) setTimeout(() => hashCrm(0, cm[1]), 800); }
+-const ALL_TABS = ['room', 'home', 'overview', 'board', 'contracts', 'team', 'flow', 'all', 'merch', 'ops', 'hire', 'sfi', 'stages', 'churn', 'bi', 'map', 'pay', 'orders', 'follow', 'timeline', 'ana', 'growth', 'process', 'org', 'reqs', 'chart', 'mkt', 'wallet', 'revive', 'visit', 'crm', 'health', 'activate'];
++const ALL_TABS = ['room', 'cards', 'home', 'overview', 'board', 'contracts', 'team', 'flow', 'all', 'merch', 'ops', 'hire', 'sfi', 'stages', 'churn', 'bi', 'map', 'pay', 'orders', 'follow', 'timeline', 'ana', 'growth', 'process', 'org', 'reqs', 'chart', 'mkt', 'wallet', 'revive', 'visit', 'crm', 'health', 'activate'];
+ // views2.js بعد از این فایل لود می‌شود؛ تب اولیه را آنجا تنظیم می‌کنیم
+ if (initial === 'chart') setTimeout(function openChartWhenReady(n) { n = n || 0; const O = state.orders && state.orders.data; if (O && O.cbDays && window.VIEWS9 && window.VIEWS9.openChart) window.VIEWS9.openChart(); else if (n < 40) setTimeout(() => openChartWhenReady(n + 1), 500); }, 800);
+ let lastTab = ''; try { lastTab = localStorage.getItem('tapesh-last-tab') || ''; } catch (e) { /* */ }
+--- z272/tapesh/manifest.json	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/manifest.json	2026-12-15 00:35:10.000000000 +0330
+@@ -1,8 +1,8 @@
+ {
+   "manifest_version": 3,
+   "name": "تپش · عملیات مرچند تخفیفان",
+-  "version": "2.7.2",
+-  "version_name": "2.7.2 · build 20261214-1123",
++  "version": "2.8.0",
++  "version_name": "2.8.0 · build 20261215-0050",
+   "description": "پایش جیرا، شیت‌ها و گزارش‌های BI عملیات مرچند تخفیفان: قیف جذب، پس از فعال‌سازی، ریزش، فرایندها و تیم",
+   "permissions": [
+     "alarms",
+--- z272/tapesh/nav.js	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/nav.js	2026-12-15 00:35:10.000000000 +0330
+@@ -39,6 +39,7 @@
+   const G = [
+     ['home', 'امروز', 'today', [
+       ['room', 'اتاق بررسی', ['تختهٔ پرونده‌ها', 'نخ ارتباط‌ها', 'نکته‌های مهم', 'اکشن‌های تیم']],
++      ['cards', 'کارت‌ها', ['کتگوری، PSP و پلیگان', 'بیشترین مشکل و بیشترین فرصت', 'نکتهٔ طلایی']],
+       ['home', 'خانهٔ قبلی', ['کارهای امروز', 'نبض دیروز', 'دسترسی سریع', 'تازگی داده‌ها']],
+     ]],
+     ['files', 'پرونده‌ها', 'folder', [
+@@ -79,7 +80,7 @@
+     ]],
+   ];
+   window.NAV_G = G;
+-  const QUICK_ICON = { room: 'today', health: 'churn', revive: 'churn', visit: 'map', crm: 'me', wallet: 'pay', mkt: 'ana', follow: 'me', timeline: 'me', orders: 'ana', growth: 'growth', ana: 'ana', merch: 'merch', overview: 'jira', team: 'org', flow: 'jira', contracts: 'jira', process: 'org', org: 'org', reqs: 'me', chart: 'me' };
++  const QUICK_ICON = { room: 'today', cards: 'board', health: 'churn', revive: 'churn', visit: 'map', crm: 'me', wallet: 'pay', mkt: 'ana', follow: 'me', timeline: 'me', orders: 'ana', growth: 'growth', ana: 'ana', merch: 'merch', overview: 'jira', team: 'org', flow: 'jira', contracts: 'jira', process: 'org', org: 'org', reqs: 'me', chart: 'me' };
+   const quick = () => (window.PREFS ? window.PREFS.pinned() : ['home']).map((t) => [t, window.PREFS.label(t), P[t] ? t : QUICK_ICON[t] || 'menu']);
+   const groupOf = (tab) => (G.find((g) => g[3].some((t) => t[0] === tab)) || G[0])[0];
+ 
+--- z272/tapesh/prefs.js	2026-12-14 11:24:12.000000000 +0330
++++ zip280/tapesh/prefs.js	2026-12-15 00:35:10.000000000 +0330
+@@ -3,7 +3,7 @@
+ /* global state, h, $ */
+ (() => {
+   const TABS = [
+-    ['room', 'اتاق بررسی', 'home'], ['home', 'خانهٔ قبلی', 'home'], ['stages', 'فرایند عملیاتی پذیرندگان', 'stages'], ['bi', 'پایش BI', 'bi'], ['map', 'نقشهٔ فروشگاه‌ها', 'map'],
++    ['room', 'اتاق بررسی', 'home'], ['cards', 'کارت‌ها', 'board'], ['home', 'خانهٔ قبلی', 'home'], ['stages', 'فرایند عملیاتی پذیرندگان', 'stages'], ['bi', 'پایش BI', 'bi'], ['map', 'نقشهٔ فروشگاه‌ها', 'map'],
+     ['pay', 'پرداخت و کمیسیون', 'pay'], ['orders', 'سفارشات', 'pay'], ['follow', 'پیگیری‌ها', 'me'], ['timeline', 'تایم‌لاین', 'me'], ['ana', 'تحلیل و داده', 'ana'], ['churn', 'ریزش', 'churn'],
+     ['all', 'همهٔ تیکت‌ها', 'all'], ['merch', 'قیف جذب تا فعال', 'merch'], ['overview', 'نمای کلی تیکت‌ها', 'jira'], ['team', 'تیم و مسئولین', 'org'],
+     ['flow', 'جریان تیکت‌ها', 'jira'], ['contracts', 'قراردادها', 'jira'], ['board', 'بورد باز', 'board'], ['process', 'فرایندها', 'org'],
+@@ -18,6 +18,7 @@
+     const o = Object.assign({}, DEF, p || {});
+     o.order = (o.order || []).filter((id) => TABS.some((t) => t[0] === id)); TABS.forEach((t) => { if (!o.order.includes(t[0])) o.order.push(t[0]); });
+     o.pinned = (o.pinned || []).filter((id) => o.order.includes(id)); if (!o.pinned.includes('home')) o.pinned.unshift('home');
++    if (!o.mig280) { o.order = (o.order || []).filter((t) => t !== 'cards'); const i = o.order.indexOf('room'); o.order.splice(i >= 0 ? i + 1 : 0, 0, 'cards'); o.pinned = (o.pinned || []).filter((t) => t !== 'cards'); const j = o.pinned.indexOf('room'); o.pinned.splice(j >= 0 ? j + 1 : 0, 0, 'cards'); o.mig280 = true; }
+     if (!o.mig260) { o.order = ['room'].concat((o.order || []).filter((t) => t !== 'room')); o.pinned = ['room'].concat((o.pinned || []).filter((t) => t !== 'room')); o.mig260 = true; }
+     if (!o.mig147) { if (!o.order.includes('revive')) o.order.push('revive'); if (!o.pinned.includes('revive')) o.pinned.push('revive'); o.mig147 = true; }
+     if (!o.mig151) { if (!o.order.includes('visit')) o.order.push('visit'); if (!o.pinned.includes('visit')) o.pinned.push('visit'); o.mig151 = true; }
