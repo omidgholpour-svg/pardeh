@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تپش · چهار پیش‌نمایش طراحی (نسخهٔ اصلاح‌شده)</title>
+<title>تپش · پیش‌نمایش‌های طراحی · نسخهٔ v4</title>
 <meta name="claude:search" content="گالری بررسی چهار پیش‌نمایش طراحی افزونهٔ تپش: داشبورد مدیریتی، پروندهٔ وندور، اتاق عملیات میدانی و صفحهٔ کارت‌ها. هر پیش‌نمایش لینک باز شدن، تصویر سه اندازه و فهرست بخش‌های تعاملی و نمایشی دارد. ظاهر کاغذ شطرنجی با برگه‌ها و سنجاق، مثل تختهٔ تحقیقات.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap">
 <style>
@@ -19,7 +19,7 @@ header p{margin:10px 0 0;color:#d7d0c2;max-width:760px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .nav a{background:#fffdf7;color:#24221f;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
 </style>
-<header><div><h1>تپش · چهار پیش‌نمایش طراحی</h1>
+<header><div><h1>تپش · پیش‌نمایش‌های طراحی <span style="background:#D94B4B;border-radius:8px;padding:0 12px;font-size:.6em;vertical-align:middle">v4 · ۲۳ آذر ۱۴۰۵</span></h1>
 <p>برای بررسی کیفیت بصری. هر پیش‌نمایش را با «باز کردن صفحه» ببینید؛ تصویر کامل هر صفحه در سه اندازهٔ ۱۹۲۰، ۱۳۶۶ و ۱۰۲۴ پیکسل زیرش است. دادهٔ همهٔ صفحه‌ها واقعی است (BI تا ۲۱ آذر ۱۴۰۵)؛ هرجا داده نیست «نامشخص» یا کادر خط‌چین آمده.</p>
 <nav class="nav"><a href="#cmd">۱. داشبورد مدیریتی</a><a href="#vend">۲. پروندهٔ وندور</a><a href="#field">۳. اتاق عملیات میدانی</a><a href="#cards">۴. کارت‌ها</a><a href="#docs">مستندات طراحی</a></nav></div></header>
 
@@ -51,6 +51,17 @@ section h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 4px}
 @media(max-width:800px){.shots,.cols{grid-template-columns:1fr}.it{font-size:12.5px}}
 </style>
 <main>
+<div class="key" style="margin-bottom:14px;border-top:4px solid var(--red)"><b style="flex-basis:100%;font-size:16px">تغییرات نسخهٔ v4 (همهٔ اصلاحات v3 حفظ شده)</b>
+<ul style="margin:0;padding-inline-start:20px;font-size:14px;line-height:1.9">
+<li><b>نشانه‌های کاربردی:</b> هر پین، مهر، یادداشت و نخ یک معنی ثابت دارد. دکمهٔ «راهنمای نشانه‌ها» پایین هر صفحه معنی‌ها را نشان می‌دهد. کلیک روی هر پین = سنجاق همان برگه به اتاق بررسی (نمایشی).</li>
+<li><b>سه سطح اهمیت:</b> برچسب قرمز «نیازمند اقدام» روی برگه‌هایی که اقدام می‌خواهند؛ برچسب «تکمیلی» و رنگ کم‌رنگ‌تر برای اطلاعات پشتیبان؛ یادداشت‌های طراحی با خط‌چین و عنوان «بخشی از افزونه نیست».</li>
+<li><b>داشبورد:</b> شمار موارد نیازمند اقدام در «روی میز تصمیم»؛ PSP و Jira برچسب اقدام دارند؛ دفتر منابع و جاهای خالی «تکمیلی» شدند.</li>
+<li><b>پروندهٔ وندور:</b> «اقدام بعدی» بالای پرونده آمد؛ برچسب «نیازمند اقدام» وقتی پذیرنده تراکنش ندارد.</li>
+<li><b>اتاق عملیات:</b> در نوار بالا «بدون تراکنش · نیازمند بررسی» قرمز و «پلیگان بدون مسئول · نیازمند تعیین» نارنجی؛ پروندهٔ مأموریت پلیگان برچسب اقدام یا «نیازمند تعیین مسئول» دارد.</li>
+<li><b>کارت‌ها:</b> پیش‌فرض‌ها: کتگوری = تغییر تعداد سفارش؛ PSP = تعداد پروندهٔ ردشده (با بررسی‌شده و نرخ رد)؛ پلیگان = تعداد پذیرندهٔ بدون تراکنش ۳۰ روز (با کل پذیرنده و درصد). کارت‌های اولویت برچسب «نیازمند اقدام» یا «فرصت» دارند.</li>
+<li><b>خوانایی:</b> کوچک‌ترین متن‌ها از ۱۰ به ۱۱٫۵ پیکسل رسید؛ برچسب محور نمودارها ۱۱٫۵ پیکسل؛ عددهای تراکنش بزرگ‌تر؛ Jira در ۱۳۶۶ یک‌ستونه.</li>
+</ul></div>
+<div class="key" style="margin-bottom:14px"><b style="flex-basis:100%">نسخه‌ها</b><span>v4 (همین صفحه) · <a href="v4/tapesh-previews-v4.zip">دانلود ZIP نسخهٔ v4</a></span><span>· <a href="v3/index.html">نسخهٔ v3 (حفظ‌شده)</a></span></div>
 <div class="key"><b><span class="st w">کار می‌کند</span> منطق نمونه در همین فایل</b><b><span class="st d">Toast نمایشی / جای خالی</span> فقط شکل و جای امکان</b><b><span class="st n">ساخته نشده</span> در افزونهٔ ۲.۷.۲</b><p style="flex-basis:100%;margin:4px 0 0;font-size:13px;color:var(--mut)"><b>اصل:</b> هیچ تعاملی که در پیش‌نمایش فقط پیام نمایشی (Toast) می‌دهد، قابلیت آمادهٔ افزونه نیست. حتی تعامل‌هایی که اینجا «کار می‌کنند» فقط در پیش‌نمایش ساخته شده‌اند، مگر ستون آخر بگوید در افزونه موجود است.</p></div>
 <div id="list"></div>
 </main>
@@ -118,11 +129,11 @@ const P=[
 const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const tag=v=>{const c=/Toast|غیرفعال|فقط نمایش|جای خالی/.test(v)?'d':/کار می‌کند/.test(v)?'w':'n';return `<span class="st ${c}">${v}</span>`;};
 const tb=k=>`<table class="it"><thead><tr><th>تعامل</th><th>در پیش‌نمایش</th><th>در افزونهٔ ۲.۷.۲ امروز</th></tr></thead><tbody>${ISTATUS[k].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;
-document.getElementById('list').innerHTML=P.map(p=>`<section id="${p.id}"><h2>${p.t}</h2><p class="sub">${p.s}</p><a class="open" href="${p.f}" target="_blank">باز کردن صفحه ←</a>
-<div class="shots">${[1920,1366,1024].map(w=>`<a class="shot" href="${p.k}-${w}.jpg" target="_blank"><div><img src="${p.k}-${w}.jpg" alt="${p.t} در ${w} پیکسل" loading="lazy"></div><span>${w} پیکسل · تصویر کامل</span></a>`).join('')}</div>
-${p.open?`<a class="shot" href="cards-open-1366.jpg" target="_blank" style="margin-top:14px"><div><img src="cards-open-1366.jpg" alt="کارت باز" loading="lazy"></div><span>کارت باز‌شده · ۱۳۶۶ پیکسل</span></a>`:''}
+document.getElementById('list').innerHTML=P.map(p=>`<section id="${p.id}"><h2>${p.t}</h2><p class="sub">${p.s}</p><a class="open" href="v4/${p.f}" target="_blank">باز کردن صفحه ←</a>
+<div class="shots">${[1920,1366,1024].map(w=>`<a class="shot" href="v4/${p.k}-${w}.jpg" target="_blank"><div><img src="v4/${p.k}-${w}.jpg" alt="${p.t} در ${w} پیکسل" loading="lazy"></div><span>${w} پیکسل · تصویر کامل</span></a>`).join('')}</div>
+${p.open?`<a class="shot" href="v4/cards-open-1366.jpg" target="_blank" style="margin-top:14px"><div><img src="v4/cards-open-1366.jpg" alt="کارت باز" loading="lazy"></div><span>کارت باز‌شده · ۱۳۶۶ پیکسل</span></a>`:''}
 <div class="cols"><div class="col" style="--c:var(--grn)"><h3>اصلاحات این نسخه</h3>${ul(p.ch)}</div><div class="col" style="--c:var(--red)"><h3><span class="dot" style="background:var(--red)"></span>فقط روی Chrome شما</h3>${ul(p.c)}</div></div>
-<h3 class="ith">وضعیت هر تعامل</h3>${tb(p.id)}</section>`).join('')+`<section id="docs"><h2>مستندات طراحی (جدا از داشبورد)</h2><p class="sub">مودبورد، زبان طراحی و اجزا با همهٔ حالت‌ها، کارت سفارش روزانه در صفحهٔ سفارشات، و مقصد قابلیت‌های خانهٔ قبلی.</p><a class="open" href="tapesh-design-docs.html" target="_blank">باز کردن مستندات ←</a><div class="shots" style="grid-template-columns:minmax(0,1fr)"><a class="shot" href="design-docs-1920.jpg" target="_blank"><div><img src="design-docs-1920.jpg" alt="مستندات طراحی" loading="lazy"></div><span>۱۹۲۰ پیکسل</span></a></div></section>`;
+<h3 class="ith">وضعیت هر تعامل</h3>${tb(p.id)}</section>`).join('')+`<section id="docs"><h2>مستندات طراحی (جدا از داشبورد)</h2><p class="sub">مودبورد، زبان طراحی و اجزا با همهٔ حالت‌ها، کارت سفارش روزانه در صفحهٔ سفارشات، و مقصد قابلیت‌های خانهٔ قبلی.</p><a class="open" href="v4/tapesh-design-docs.html" target="_blank">باز کردن مستندات ←</a><div class="shots" style="grid-template-columns:minmax(0,1fr)"><a class="shot" href="v4/design-docs-1920.jpg" target="_blank"><div><img src="v4/design-docs-1920.jpg" alt="مستندات طراحی" loading="lazy"></div><span>۱۹۲۰ پیکسل</span></a></div></section>`;
 }
 </script>
 </body></html>
