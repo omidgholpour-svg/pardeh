@@ -143,6 +143,7 @@ h2{font-size:20px}
 <div class="top"><h1 style="font-size:24px">امشب با هم چه کنیم؟</h1></div>
 <div class="row" id="sirF" style="margin-bottom:6px"></div>
 <div class="row" id="sirW" style="margin-bottom:14px"></div>
+<div id="sirGo"></div>
 <div id="sirList"></div>
 <p class="note">سیرها پیش‌نویس پرسه‌اند؛ ساعت اجرا و قیمت را پیش از رفتن چک کنید.</p>
 </section>
@@ -189,6 +190,7 @@ h2{font-size:20px}
 </style>
 <div class="me-h"><div class="av"><svg viewBox="0 0 100 100"><path transform="translate(22.3 58)" d="M31.746000000000002 0.462Q27.786 0.462 23.661 -0.19800000000000004Q19.536 -0.8580000000000001 15.510000000000002 -2.508Q11.484 -4.158 7.854 -7.062000000000001Q4.224 -9.966000000000001 1.32 -14.520000000000001L15.576 -23.1Q16.698 -18.810000000000002 18.48 -15.708000000000002Q20.262 -12.606 22.473 -10.593Q24.684 -8.58 27.126 -7.59Q29.568 -6.6000000000000005 31.944000000000003 -6.6000000000000005Q35.178000000000004 -6.6000000000000005 36.96000000000001 -8.283000000000001Q38.742000000000004 -9.966000000000001 38.742000000000004 -12.606Q38.742000000000004 -14.652000000000001 38.148 -16.764000000000003Q37.554 -18.876 36.432 -21.714000000000002L52.866 -27.060000000000002Q53.46 -24.684 53.790000000000006 -22.374000000000002Q54.120000000000005 -20.064 54.120000000000005 -17.754Q54.120000000000005 -12.738000000000001 51.81 -8.613000000000001Q49.5 -4.488 44.55 -2.0130000000000003Q39.6 0.462 31.746000000000002 0.462Z" fill="#F3F0E8"/><g transform="translate(62.4 64.5) rotate(-160) scale(0.82 0.82)" fill="#F3F0E8"><path d="M-0.6 -10.5c3.4 0 4.6 3.2 4.3 6.6-.3 3-1.6 4.4-4 4.4S-4.4-1-4.5-4c-.1-3.6 1-6.5 3.9-6.5z"/><path d="M0 2.6c2.4 0 3.3 1.6 3.3 3.6 0 2.4-1.4 4-3.4 4s-3.2-1.6-3.2-4c0-2 1-3.6 3.3-3.6z"/></g><g transform="translate(48.4 66.5) rotate(-160) scale(-0.82 0.82)" fill="#F3F0E8"><path d="M-0.6 -10.5c3.4 0 4.6 3.2 4.3 6.6-.3 3-1.6 4.4-4 4.4S-4.4-1-4.5-4c-.1-3.6 1-6.5 3.9-6.5z"/><path d="M0 2.6c2.4 0 3.3 1.6 3.3 3.6 0 2.4-1.4 4-3.4 4s-3.2-1.6-3.2-4c0-2 1-3.6 3.3-3.6z"/></g><g transform="translate(55.4 80.5) rotate(-160) scale(0.82 0.82)" fill="#F3F0E8"><path d="M-0.6 -10.5c3.4 0 4.6 3.2 4.3 6.6-.3 3-1.6 4.4-4 4.4S-4.4-1-4.5-4c-.1-3.6 1-6.5 3.9-6.5z"/><path d="M0 2.6c2.4 0 3.3 1.6 3.3 3.6 0 2.4-1.4 4-3.4 4s-3.2-1.6-3.2-4c0-2 1-3.6 3.3-3.6z"/></g></svg></div><div><h1 style="font-size:20px">من</h1><div style="font-size:13px;color:var(--sub)">مهمان · ذخیره‌ها روی همین دستگاه</div></div></div>
 <div class="cnt" id="cnt"></div>
+<div id="book"></div>
 <div class="sec"><h2>ذخیره‌شده‌ها</h2></div>
 <div id="saved"></div>
 <div class="box"><h3>وضعیت داده‌ها</h3><div id="dstat"></div></div>
@@ -223,6 +225,19 @@ h2{font-size:20px}
 .toast{z-index:3100!important;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
 .toast.on{opacity:1}
 .share{background:var(--soft);border-radius:16px;padding:12px;margin-top:12px;font-size:13px}
+</style>
+<style>
+/* سیر همراه و دفترچه؛ با همان رنگ‌ها و اجزای اپ */
+.wh{display:flex;gap:12px;align-items:center;background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}.wh h1{font-size:21px}.wh small{font-size:12.5px;color:#C9D4F3;display:block}.wh .back{flex:none}
+.dots{display:flex;gap:4px;background:var(--blue);padding:4px 16px 14px}.dots i{flex:1;height:6px;border-radius:3px;background:#ffffff3a}.dots .v{background:var(--peri)}.dots .c{background:#fff;box-shadow:0 0 0 2px #ffffff66}
+.wn{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;margin-bottom:12px}.wn b{display:block;font-size:17px;font-weight:900}.wn span{font-size:13px;color:var(--sub)}
+.wgo{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.wgo .btn{height:52px}.wgo .btn:disabled{opacity:.35}
+.wbar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:10px}.wbar i{display:block;height:100%;background:var(--ind)}
+.stp{width:100%;display:block;color:var(--acc)}.fresh .stp{animation:stp .38s cubic-bezier(.2,1.5,.5,1)}@keyframes stp{from{transform:scale(2.3) rotate(-18deg);opacity:0}}
+.bkc{background:var(--blue);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}.bkc p{font-size:14px;margin:8px 0 12px;color:#E0E7FB}.bkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}.bkt b{display:block;font-size:30px;font-weight:900;line-height:1.3}.bkt span{font-size:12.5px;color:#C9D4F3}
+.bkp{background:light-dark(#FBF9F3,#20263F);border:1px solid var(--line);border-radius:18px;padding:16px 14px;margin-bottom:12px}.bkh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.bkh h3{font-size:17px;line-height:1.5}.bkh small{font-size:12px;color:var(--sub);font-weight:500}.bkh>b{font-size:24px;font-weight:900;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 0;margin:12px 0 14px}.slots button{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:4px}.slots button::before{content:"";position:absolute;top:50%;left:0;right:0;border-top:2.5px dotted var(--peri);z-index:0}.slots .stp{position:relative;z-index:1;background:radial-gradient(light-dark(#FBF9F3,#20263F) 62%,transparent 64%)}
+.slots span{position:relative;z-index:1;width:62%;aspect-ratio:1;border-radius:50%;border:2px dashed var(--acc);background:light-dark(#FBF9F3,#20263F);color:var(--sub);display:grid;place-items:center;font-size:18px;font-weight:800}
 </style>
 <div id="sheet" role="dialog" aria-modal="true"><div class="pane" id="pane"></div></div>
 <div class="toast" id="toast"></div>
@@ -316,7 +331,10 @@ const AREAS=[['osm-w118574379','تئاتر شهر'],['osm-w4294984','بوستا�
 function setArea(id){const a=AREAS.find(x=>x[0]===id),o=a&&byId(id);if(!o)return false;LOC={lat:o.lat,lng:o.lng,label:'حوالی '+a[1],mode:'area'};return true}
 let st={};try{st=JSON.parse(localStorage.getItem('parseh')||'{}')}catch(e){}
 st.saved=st.saved||[];st.no=st.no||[];st.went=st.went||[];st.prefs=st.prefs||{};
-const save=()=>{try{localStorage.setItem('parseh',JSON.stringify(st))}catch(e){}};
+st.walks=st.walks||{};
+const save=()=>{try{localStorage.setItem('parseh',JSON.stringify(st));return true}catch(e){return false}};
+/* اگر اپ در دو برگه باز باشد، مهرهای یکی روی دیگری نوشته نمی‌شود */
+addEventListener('storage',e=>{if(e.key==='parseh'&&e.newValue)try{const n=JSON.parse(e.newValue);for(const k of['saved','no','went'])n[k]=n[k]||[];n.prefs=n.prefs||{};n.walks=n.walks||{};st=n}catch(x){}});
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)};
 
 /* ---------- زمان ---------- */
@@ -426,7 +444,7 @@ let SW=WITHV,SS='evening';
 function renderSir(){
  $('sirF').innerHTML=[['evening','امشب'],['day','روز و آخر هفته'],...(CT?[['walk','پیاده‌گردی']]:[])].map(f=>`<button class="chip ${SS===f[0]?'on':''}" data-ss="${f[0]}">${f[0]==='evening'?ic('moon'):''}${f[1]}</button>`).join('');
  $('sirW').innerHTML=WITH.map(w=>`<button class="chip ${SW===w[0]?'on':''}" data-sw="${w[0]}">${w[1]}</button>`).join('');
- $('sirW').style.display=SS==='walk'?'none':'';if(SS==='walk'){$('sirList').innerHTML=`<div class="sec" style="margin-top:4px"><h2>${fa(CT.routes.length)} سیر پیاده‌گردی</h2></div>`+CT.routes.map(routeCard).join('');return}
+ $('sirGo').innerHTML=goOn();$('sirW').style.display=SS==='walk'?'none':'';if(SS==='walk'){$('sirList').innerHTML=`<div class="sec" style="margin-top:4px"><h2>${fa(CT.routes.length)} سیر پیاده‌گردی</h2></div>`+CT.routes.map(routeCard).join('');return}
  const r=SIRS.filter(s=>isReal(s)&&s.slot===SS&&(!SW||s.with.includes(SW)));
  $('sirList').innerHTML=`<div class="sec" style="margin-top:4px"><h2>${fa(r.length)} سیر برای شما</h2></div>`+(r.map(sirCard).join('')||'<div class="empty">برای این ترکیب هنوز سیری نچیده‌ایم.</div>')}
 
@@ -486,6 +504,7 @@ function renderMap(){
 /* ---------- من ---------- */
 function renderMe(){
  $('cnt').innerHTML=`<div><b>${fa(st.saved.length)}</b><span>ذخیره‌شده</span></div><div><b>${fa(st.went.length)}</b><span>رفته‌ام</span></div><div><b>${fa(st.no.length)}</b><span>نشان نده</span></div>`;
+ $('book').innerHTML=bookBrief();
  $('saved').innerHTML=st.saved.map(id=>byId(id)?item(byId(id)):(SIRS.find(s=>s.id===id)?sirCard(SIRS.find(s=>s.id===id)):CT?.by[id]?(id.startsWith('r-')?routeCard(CT.by[id]):storyItem(CT.by[id])):'')).join('')||'<div class="empty">هنوز چیزی ذخیره نکرده‌ای. روی «ذخیره» بزن تا اینجا بیاید.</div>';
  const likes=(st.prefs.likes||[]).map(c=>CATS.find(x=>x[0]===c)[1]);
  $('know').innerHTML=`<div class="kv"><span>سلیقه</span><b>${likes.join('، ')||'هنوز نمی‌دانیم'}</b></div><div class="kv"><span>همراه معمول</span><b>${WITHV?WITH.find(w=>w[0]===WITHV)[1]:'—'}</b></div><div class="kv"><span>محدوده</span><b>${LOC?LOC.label:'انتخاب نشده'}</b></div>`;
@@ -552,7 +571,7 @@ const hoodT=x=>CT.by[x.hood]?.title||'چند محله';
 const firstP=s=>s.blocks.find(b=>b.k==='p'&&b.t.length>60)?.t||'';
 const CLAMP='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden';
 const storyItem=(s,x)=>`<button class="item" data-go2="${s.route?'route-'+s.route:'story-'+s.id}"><div class="th">${art(CART[s.cat],'')}</div><div style="flex:1"><h4>${esc(s.title)}</h4><p style="${CLAMP}">${x||esc(firstP(s))}</p><div class="meta"><span class="tag dim">${KIND[s.kind]}</span> ${esc(hoodT(s))}</div></div></button>`;
-const routeCard=r=>{const s=CT.by[r.story];return `<button class="sir" data-go2="route-${r.id}">${art(CART[s.cat])}<div class="b"><h4>${esc(r.title)}</h4><p>${esc(r.range||hoodT(r))}</p><div class="pills"><span>${fa(r.stations.length)} ایستگاه</span>${r.duration?`<span>${esc(r.duration)}</span>`:'<span>مدت ثبت نشده</span>'}<span>${esc(hoodT(r))}</span></div></div></button>`};
+const routeCard=r=>{const s=CT.by[r.story];return `<button class="sir" data-go2="route-${r.id}">${art(CART[s.cat])}<div class="b"><h4>${esc(r.title)}</h4><p>${esc(r.range||hoodT(r))}</p><div class="pills"><span>${fa(r.stations.length)} ایستگاه</span>${r.duration?`<span>${esc(r.duration)}</span>`:'<span>مدت ثبت نشده</span>'}<span>${esc(hoodT(r))}</span>${wk(r.id)?`<span>${wk(r.id).done?'کامل شده':'مهر '+fa(got(r).length)+' از '+fa(r.stations.length)}</span>`:''}</div></div></button>`};
 function storyList(q,all){const w=ParsehContent.norm(q).split(' ').filter(Boolean),l=CT.stories.filter(s=>(CAT==='all'||s.cat===CAT)&&w.every(x=>s._text.includes(x)));
  if(!l.length)return all?'<div class="empty">مطلبی با این واژه پیدا نشد.</div>':'';
  const f=w.join(' '),rk=s=>ParsehContent.norm(s.title).includes(f)?0:1,sn=s=>{if(!f)return'';for(const b of s.blocks){const t=ParsehContent.norm(b.t),i=t.indexOf(f);if(i>=0){const a=Math.max(0,i-35);return(a?'…':'')+esc(t.slice(a,i))+'<b>'+esc(f)+'</b>'+esc(t.slice(i+f.length,i+f.length+60))+'…'}}return''};
@@ -573,24 +592,65 @@ const saveB=id=>{const v=st.saved.includes(id);return `<div class="acts" style="
 const sec=(t,h)=>h?`<div class="sec"><h2 style="font-size:17px">${t}</h2></div>${h}`:'';
 const adrLink=a=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('تهران، '+ParsehContent.norm(a))}" target="_blank" rel="noopener" style="color:inherit">${esc(a)}</a>`;
 function placeStories(id){const s=CT.of(id,'place_story').map(x=>CT.by[x]),q=CT.of(id,'station_same_place','station_inside_place').map(x=>CT.by[x]);
- return sec('در سیرهای پیاده‌گردی',q.map(stItem).join(''))+sec('در مطالب پرسه',s.map(x=>storyItem(x)).join(''))}
+ return sec('در سیرهای پیاده‌گردی',q.map(stItem).join(''))+sec('در مطالب پرسه (نیازمند بررسی)',s.map(x=>storyItem(x)).join(''))}
 const stItem=q=>`<button class="item" data-go2="station-${q.id}"><div style="flex:1"><h4>${q.side?'ایستگاه فرعی':'ایستگاه '+esc(q.label)}: ${esc(q.title)}</h4><p>${esc(q.address||'نشانی در متن نیامده')}</p></div></button>`;
 function related(s){const v=CT.venues.find(x=>x.story===s.id),p=[...CT.of(s.id,'place_story')].map(byId).filter(Boolean),
-  o=new Set([...CT.of(s.id,'story_story'),...CT.of(s.id,'story_mentions_venue').map(x=>CT.by[x].story),...(v?CT.of(v.id,'story_mentions_venue'):[])]);o.delete(s.id);
- return sec('مکان‌های روی نقشه در این مطلب',p.map(item).join(''))+sec('مطالب مرتبط',[...o].map(x=>storyItem(CT.by[x])).join(''))+(s.hood?`<div style="margin-top:12px"><button class="chip" data-go2="hood-${s.hood}">${esc(hoodT(s))}</button></div>`:'')}
+  sure=new Set(CT.of(s.id,'story_story')),may=new Set([...CT.of(s.id,'story_mentions_venue').map(x=>CT.by[x].story),...(v?CT.of(v.id,'story_mentions_venue'):[])].filter(x=>!sure.has(x)));sure.delete(s.id);may.delete(s.id);
+ const L=x=>[...x].map(i=>storyItem(CT.by[i])).join('');
+ return sec('مکان‌های روی نقشه در این مطلب (نیازمند بررسی)',p.map(item).join(''))+sec('مطالب مرتبط',L(sure))+sec('شاید مرتبط (نیازمند بررسی)',L(may))+(s.hood?`<div style="margin-top:12px"><button class="chip" data-go2="hood-${s.hood}">${esc(hoodT(s))}</button></div>`:'')}
 function openStory(id){const s=CT?.by[id];if(!s?.blocks)return miss();const v=CT.venues.find(x=>x.story===id);
  $('pane').innerHTML=hdr(CART[s.cat],`${KIND[s.kind]} · ${esc(hoodT(s))}`,s.title)+saveB(id)+(s.route?`<div class="acts" style="grid-template-columns:1fr"><button class="btn pri" data-go2="route-${s.route}">دیدن ایستگاه‌های این سیر</button></div>`:'')+
  (v?`<div class="box"><h3>اطلاعات مکان، به نقل از مطلب</h3>${v.addresses.map(a=>kv('نشانی',adrLink(a))).join('')}${v.hours_text.map(h=>kv('ساعت کاری در زمان انتشار',esc(h))).join('')}${v.phone_text.map(h=>kv('تلفن',esc(h))).join('')}${v.instagram.map(h=>kv('اینستاگرام','<bdi dir="ltr">@'+esc(h)+'</bdi>')).join('')}${kv('وضعیت',`مربوط به ${esc(v.hours_as_of)}؛ نیازمند بررسی`)}${kv('مختصات','ثبت نشده')}</div>`:'')+
  `<div style="height:16px"></div>`+body(s,0,s.blocks.length-1)+credits(s)+related(s)+'</div>';show()}
 function openRoute(id){const r=CT?.by[id];if(!r?.stations)return miss();const s=CT.by[r.story],Q=r.stations.map(x=>CT.by[x]);
- $('pane').innerHTML=hdr(CART[s.cat],`سیر پیاده‌گردی · ${esc(hoodT(r))}`,r.title)+`<div class="stats"><div><b>${fa(Q.length)}</b><span>ایستگاه</span></div><div><b style="font-size:13px">${esc(r.duration||'ثبت نشده')}</b><span>مدت</span></div><div><b>${fa(Q.filter(q=>q.coord_status==='verified').length)}</b><span>ایستگاه با مختصات تأییدشده</span></div></div>`+saveB(id)+
+ $('pane').innerHTML=hdr(CART[s.cat],`سیر پیاده‌گردی · ${esc(hoodT(r))}`,r.title)+`<div class="stats"><div><b>${fa(Q.length)}</b><span>ایستگاه</span></div><div><b style="font-size:13px">${esc(r.duration||'ثبت نشده')}</b><span>مدت</span></div><div><b>${fa(Q.filter(q=>q.coord_status==='verified').length)}</b><span>ایستگاه با مختصات تأییدشده</span></div></div>`+walkCta(r)+saveB(id)+
  `<div class="box"><h3>پیش از رفتن</h3>${kv('محدوده',esc(r.range))}${kv('هدف',esc(r.goal))}${kv('ویلچر و عصا',esc(r.wheelchair))}${kv('دوچرخه',esc(r.bike))}${kv('نکته',esc(r.tips))}${kv('نقشه','ایستگاه‌ها هنوز مختصات تأییدشده ندارند و روی نقشه نمی‌آیند')}</div><div style="height:16px"></div>`+body(s,0,r.intro_to)+
- sec('ایستگاه‌ها',`<div class="tl">${Q.map((q,i)=>`<div class="step"><div class="n"><b>${q.side?'+':fa(i+1)}</b>${i<Q.length-1?'<i></i>':''}</div><button class="item" data-go2="station-${q.id}"><div style="flex:1"><h4>${esc(q.title)}</h4><p>${esc(q.address||'نشانی در متن نیامده')}</p></div></button></div>`).join('')}</div>`)+`<button class="btn" style="width:100%" data-go2="story-${s.id}">متن کامل، پشت سر هم</button>`+credits(s)+related(s)+'</div>';show()}
+ sec('ایستگاه‌ها',`<div class="tl">${Q.map((q,i)=>`<div class="step"><div class="n"><b ${hasSt(q)?'style="background:var(--ind)"':''}>${hasSt(q)?'✓':q.side?'+':fa(i+1)}</b>${i<Q.length-1?'<i></i>':''}</div><button class="item" data-go2="station-${q.id}"><div style="flex:1"><h4>${esc(q.title)}</h4><p>${esc(q.address||'نشانی در متن نیامده')}${hasSt(q)?' · مهر خورده':''}</p></div></button></div>`).join('')}</div>`)+`<button class="btn" style="width:100%" data-go2="story-${s.id}">متن کامل، پشت سر هم</button>`+credits(s)+related(s)+'</div>';show()}
 function openStation(id){const q=CT?.by[id];if(!q?.coord_status||!q.route)return miss();const s=CT.by[q.story],r=CT.by[q.route],n=r.stations[r.stations.indexOf(id)+1],p=CT.of(id,'station_same_place','station_inside_place').map(byId).filter(Boolean),v=CT.of(id,'station_same_venue').map(x=>CT.by[CT.by[x].story]);
  $('pane').innerHTML=hdr(CART[s.cat],`${esc(r.title)} · ${q.side?'ایستگاه فرعی':'ایستگاه '+esc(q.label)}`,q.title)+`<div class="box"><h3>جای این ایستگاه</h3>${q.address?kv('نشانی',adrLink(q.address)):kv('نشانی','در متن نیامده')}${kv('مختصات','تأییدشده نداریم؛ روی نقشه نمی‌آید')}</div><div style="height:16px"></div>`+body(s,q.from+1,q.to)+sec('همین مکان روی نقشهٔ پرسه (نیازمند بررسی)',p.map(item).join(''))+sec('مطلب همین مکان',v.map(x=>storyItem(x)).join(''))+
- `<div class="wrap" style="margin-top:16px"><button class="chip" data-go2="route-${r.id}">همهٔ ایستگاه‌ها</button>${n?`<button class="chip" data-go2="station-${n}">ایستگاه بعدی: ${esc(CT.by[n].title)}</button>`:''}</div>`+credits(s)+'</div>';show()}
+ `<div class="wrap" style="margin-top:16px"><button class="chip" data-go2="walk-${id}">${ic('sir')}در سیر همراه</button><button class="chip" data-go2="route-${r.id}">همهٔ ایستگاه‌ها</button>${n?`<button class="chip" data-go2="station-${n}">ایستگاه بعدی: ${esc(CT.by[n].title)}</button>`:''}</div>`+credits(s)+'</div>';show()}
 function openHood(id){const h=CT?.by[id];if(!h?.names)return miss();const l=CT.of(id,'story_hood').map(x=>CT.by[x]);
  $('pane').innerHTML=hdr('roof','محله',h.title)+sec('سیرهای پیاده‌گردی',CT.routes.filter(r=>r.hood===id).map(routeCard).join(''))+sec('مطالب',l.filter(s=>!s.route).map(s=>storyItem(s)).join(''))+'<p class="note">گروه‌بندی محله‌ها از روی نشانی‌هاست و نیازمند بررسی است. ۵۹ مکان نقشه هنوز به محله وصل نشده‌اند.</p></div>';show()}
+/* ---------- سیر همراه و دفترچهٔ پرسه ----------
+   st.walks[شناسهٔ سیر] = {start, at: ایستگاه آخری که باز بود, done, stamps: {شناسهٔ ایستگاه: زمان}}
+   کلید هر مهر شناسهٔ ایستگاه است، پس یک ایستگاه دو مهر نمی‌گیرد. ایستگاه فرعی مهر دارد ولی برای کامل شدن لازم نیست. */
+const wk=id=>st.walks[id],hasSt=q=>!!wk(q.route)?.stamps[q.id],stamps=()=>Object.values(st.walks).reduce((a,w)=>a+Object.keys(w.stamps).length,0);
+const got=r=>r.stations.filter(x=>wk(r.id)?.stamps[x]),left=r=>r.stations.filter(x=>!CT.by[x].side&&!wk(r.id)?.stamps[x]);
+const nextOf=r=>{const w=wk(r.id);if(w&&r.stations.includes(w.at)&&!w.stamps[w.at])return w.at;const i=w?r.stations.indexOf(w.at):-1;return r.stations.slice(i+1).find(x=>!w?.stamps[x])||left(r)[0]||r.stations[0]};
+const begin=r=>st.walks[r.id]=st.walks[r.id]||{start:new Date().toISOString(),at:r.stations[0],done:null,stamps:{}};
+const day=t=>new Date(t).toLocaleDateString('fa-IR',{day:'numeric',month:'long',year:'numeric'});
+const walkCta=r=>{const w=wk(r.id),n=got(r).length,q=CT.by[nextOf(r)];return `<div class="acts" style="grid-template-columns:1fr"><button class="btn pri" data-begin="${r.id}">${ic('sir')}${!w?'شروع سیر همراه':w.done?'مرور دوبارهٔ سیر':'ادامه: '+esc(q.title)}</button></div>`+(w?`<div class="wbar" role="img" aria-label="${fa(n)} مهر از ${fa(r.stations.length)}"><i style="width:${n/r.stations.length*100}%"></i></div><p class="note" style="margin:6px 0 0">${w.done?'کامل شده در '+day(w.done):fa(n)+' مهر از '+fa(r.stations.length)+' ایستگاه'}</p>`:'')};
+/* مهر: شکل و زاویه از شناسهٔ سیر و ایستگاه می‌آید؛ هر سیر شکل خودش را دارد */
+const hsh=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const FOOT='<path d="M-.6-10.5c3.4 0 4.6 3.2 4.3 6.6-.3 3-1.6 4.4-4 4.4S-4.4-1-4.5-4c-.1-3.6 1-6.5 3.9-6.5z"/><path d="M0 2.6c2.4 0 3.3 1.6 3.3 3.6 0 2.4-1.4 4-3.4 4s-3.2-1.6-3.2-4c0-2 1-3.6 3.3-3.6z"/>';
+function stampSvg(q,t){const r=CT.by[q.route],k=CT.routes.indexOf(r)%5,a=(hsh(q.id)%25)-12,no=q.side?'+':fa(r.stations.indexOf(q.id)+1),w=ParsehContent.norm(q.title).split(' '),L=['',''];
+ for(const x of w){const i=L[1]||(L[0]+' '+x).trim().length>15?1:0;L[i]=(L[i]+' '+x).trim()}if(L[1].length>16)L[1]=L[1].slice(0,15).trim()+'…';
+ const sh=d=>[`<circle cx="60" cy="60" r="${54-d}"/>`,`<rect x="${7+d}" y="${7+d}" width="${106-2*d}" height="${106-2*d}" rx="16"/>`,`<path d="M60 ${5+d*1.15}L${108-d} 32V88L60 ${115-d*1.15} ${12+d} 88V32z"/>`,`<ellipse cx="60" cy="60" rx="${56-d}" ry="${50-d}"/>`,`<path d="M${20+d} ${8+d}H${100-d}a12 12 0 0 0 12 12V${100-d}a12 12 0 0 0-12 12H${20+d}a12 12 0 0 0-12-12V20a12 12 0 0 0 12-12z"/>`][k];
+ return `<svg viewBox="0 0 120 120" class="stp" role="img" aria-label="مهر ${esc(q.title)}، ${day(t)}"><g transform="rotate(${a} 60 60)"><g fill="none" stroke="currentColor"><g stroke-width="3.4">${sh(0)}</g><g stroke-width="1.2">${sh(6)}</g></g><g fill="currentColor" text-anchor="middle" font-family="Vazirmatn,Tahoma,sans-serif"><text x="60" y="44" font-size="25" font-weight="900">${no}</text><text x="60" y="61" font-size="10.5" font-weight="800">${esc(L[0])}</text><text x="60" y="74" font-size="10.5" font-weight="800">${esc(L[1])}</text><text x="60" y="88" font-size="8.5" font-weight="700">${new Date(t).toLocaleDateString('fa-IR')}</text><g transform="translate(53 100) rotate(80) scale(.5)">${FOOT}</g><g transform="translate(66 97) rotate(80) scale(.5)">${FOOT}</g></g></g></svg>`}
+/* یک صفحهٔ دفترچه: جای هر ایستگاه روی خط سیر؛ مهرخورده یا خالی */
+function bookPage(r){const w=wk(r.id),n=got(r).length;return `<div class="bkp"><div class="bkh"><div><h3>${esc(r.title)}</h3><small>${esc(hoodT(r))} · ${w.done?'کامل شده در '+day(w.done):'شروع '+day(w.start)}</small></div><b>${fa(n)}<small> از ${fa(r.stations.length)}</small></b></div><div class="slots">${r.stations.map((x,i)=>{const q=CT.by[x],t=w.stamps[x];return `<button data-go2="walk-${x}" style="order:${Math.floor(i/3)*3+(Math.floor(i/3)%2?2-i%3:i%3)}" ${t?'':`aria-label="${esc(q.title)}، هنوز مهر نخورده"`}>${t?stampSvg(q,t):`<span>${q.side?'+':fa(i+1)}</span>`}</button>`}).join('')}</div><button class="btn ${w.done?'':'pri'}" style="width:100%" data-begin="${r.id}">${w.done?'مرور سیر':'ادامهٔ سیر'}</button></div>`}
+const mine=()=>CT?CT.routes.filter(r=>wk(r.id)).sort((a,b)=>(!!wk(a.id).done-!!wk(b.id).done)||(wk(b.id).last||wk(b.id).start).localeCompare(wk(a.id).last||wk(a.id).start)):[];
+function bookBrief(){const n=stamps();
+ if(!CT)return n?`<div class="sec"><h2>دفترچهٔ پرسه</h2></div><div class="empty">${fa(n)} مهر روی این دستگاه محفوظ است؛ محتوای سیرها الان در دسترس نیست.</div>`:'';
+ const l=mine(),d=l.filter(r=>wk(r.id).done),h=new Set(l.filter(r=>got(r).length).map(r=>r.hood)).size;
+ return `<div class="sec"><h2>دفترچهٔ پرسه</h2>${l.length?'<small><button data-go2="book" style="min-height:44px">ورق زدن</button></small>':''}</div><div class="bkc"><div class="bkt"><div><b>${fa(n)}</b><span>مهر</span></div><div><b>${fa(d.length)}</b><span>سیر کامل</span></div><div><b>${fa(h)}</b><span>محله</span></div></div>${l.length?'':`<p>هر ایستگاهی که بروی، مهر خودش را اینجا می‌زند.</p><button class="btn" data-walks="1" style="width:100%;color:var(--blue);background:#fff">انتخاب اولین سیر</button>`}</div>`+(l.length?bookPage(l[0]):'')+(l.length>1?`<div class="box"><h3>بقیهٔ سیرهای تو</h3>${l.slice(1).map(r=>`<div class="kv"><button data-go2="route-${r.id}" style="text-align:start;min-height:40px">${esc(r.title)}</button><b>${wk(r.id).done?'کامل':fa(got(r).length)+' از '+fa(r.stations.length)}</b></div>`).join('')}</div>`:'')}
+function openBook(){if(!CT)return miss();const l=mine();$('pane').innerHTML=`<div class="wh"><button class="back" data-close aria-label="بازگشت" style="position:static">${ic('back',2.5)}</button><div><small>${fa(stamps())} مهر</small><h1>دفترچهٔ پرسه</h1></div></div><div class="pb">${l.map(bookPage).join('')||'<div class="empty">هنوز سیری شروع نکرده‌ای.</div>'}${l.length?'<button class="lnk" id="wipeBook">پاک کردن دفترچه</button>':''}</div>`;show()}
+const goOn=()=>{const r=CT&&mine().find(r=>!wk(r.id).done);if(!r)return'';const q=CT.by[nextOf(r)];return `<button class="item" data-begin="${r.id}" style="border-color:var(--ind)"><div style="flex:1"><h4>ادامهٔ «${esc(r.title)}»</h4><p>ایستگاه ${esc(q.label)}: ${esc(q.title)}</p><div class="wbar" style="margin-top:6px"><i style="width:${got(r).length/r.stations.length*100}%"></i></div></div></button>`};
+let FRESH='';
+function openWalk(id){const q=CT?.by[id];if(!q?.route)return miss();const s=CT.by[q.story],r=CT.by[q.route],w=wk(r.id),A=r.stations,i=A.indexOf(id),t=w?.stamps[id];
+ if(w&&w.at!==id){w.at=id;save()}
+ const p=CT.of(id,'station_same_place','station_inside_place').map(byId).filter(Boolean),v=CT.of(id,'station_same_venue').map(x=>CT.by[CT.by[x].story]),end=t&&w.done&&!left(r).length&&FRESH===id;
+ $('pane').innerHTML=`<div class="wh"><button class="back" data-close aria-label="بستن سیر همراه" style="position:static">${ic('back',2.5)}</button><div><small>${esc(r.title)}</small><h1>${esc(q.title)}</h1></div></div>
+ <div class="dots" role="img" aria-label="ایستگاه ${fa(i+1)} از ${fa(A.length)}">${A.map((x,j)=>`<i class="${j===i?'c':''} ${w?.stamps[x]?'v':''}"></i>`).join('')}</div>
+ <div class="pb" style="padding-bottom:20px"><div class="wn"><div><b>${q.side?'ایستگاه فرعی':'ایستگاه '+esc(q.label)}</b><span>${fa(i+1)} از ${fa(A.length)}${q.side?' · برای کامل شدن سیر لازم نیست':''}</span></div>${t?`<div class="${FRESH===id?'fresh':''}" style="width:112px;flex:none">${stampSvg(q,t)}</div>`:''}</div>
+ ${end?`<div class="bkc" id="fin"><h2 style="color:#fff">این سیر کامل شد</h2><p>${fa(got(r).length)} مهر از «${esc(r.title)}» در دفترچه‌ات نشست.</p><button class="btn" data-go2="book" style="width:100%;color:var(--blue);background:#fff">دیدن دفترچه</button></div>`:''}
+ <div class="box" style="margin-top:0"><h3>${q.address?adrLink(q.address):'نشانی این ایستگاه در متن نیامده'}</h3><p style="margin:0;font-size:13px;color:var(--sub)">${q.address?'با زدن روی نشانی، نقشه باز می‌شود و اینترنت می‌خواهد. ':''}مختصات این ایستگاه هنوز تأیید نشده؛ با نشانی و متن جلو برو.</p></div><div style="height:16px"></div>`+
+ body(s,q.from+1,q.to)+sec('همین مکان روی نقشهٔ پرسه (نیازمند بررسی)',p.map(item).join(''))+sec('مطلب همین مکان (نیازمند بررسی)',v.map(x=>storyItem(x)).join(''))+
+ `<div class="wrap" style="margin-top:14px"><button class="chip" data-go2="route-${r.id}">همهٔ ایستگاه‌ها</button><button class="chip" data-go2="story-${s.id}">متن کامل</button>${r.hood?`<button class="chip" data-go2="hood-${r.hood}">${esc(hoodT(r))}</button>`:''}</div>${t?`<button class="lnk" data-unstamp="${id}">اشتباه شد؛ این مهر را بردار</button>`:''}</div>
+ <div class="wgo"><button class="btn" data-step="${A[i-1]||''}" ${i?'':'disabled'}>قبلی</button>${t?(A[i+1]?`<button class="btn pri" data-step="${A[i+1]}">ایستگاه بعدی</button>`:`<button class="btn pri" data-go2="${w.done?'book':'route-'+r.id}">${w.done?'دفترچه':'ایستگاه‌های مانده'}</button>`):`<button class="btn pri" data-stamp="${id}">رسیدم، مهر بزن</button>`}<button class="btn" data-step="${A[i+1]||''}" ${A[i+1]?'':'disabled'}>بعدی</button></div>`;show()}
+function doStamp(id){const q=CT.by[id],r=CT.by[q.route],w=begin(r);if(w.stamps[id]){toast('این ایستگاه قبلاً مهر خورده');return}
+ w.stamps[id]=w.last=new Date().toISOString();w.at=id;const fin=!w.done&&!left(r).length;if(fin)w.done=w.last;const ok=save();FRESH=id;openWalk(id);FRESH='';
+ toast(ok?(fin?'آخرین مهر! سیر کامل شد':'مهر خورد'):'مهر خورد، ولی این مرورگر اجازهٔ ذخیره نمی‌دهد و با بستن اپ از بین می‌رود')}
 const miss=()=>{$('pane').innerHTML=`<div class="pb" style="padding-top:80px"><button class="back" data-close aria-label="بازگشت">${ic('back',2.5)}</button><div class="empty">این صفحه در این نسخه نیست.</div></div>`;show()};
 const contentBox=()=>`<div class="kv"><span>محتوا (خصوصی)</span><b>${fa(CT.stories.length)} مطلب · ${fa(CT.routes.length)} سیر پیاده‌گردی · ${fa(CT.stations.length)} ایستگاه · ${fa(CT.hoods.length)} محله</b></div>`;
 
@@ -620,7 +680,8 @@ function route(){
  const h=location.hash.slice(1)||'today';
  let m;
  if(m=h.match(/^place-([\w-]+)$/)){openPlace(m[1]);return}
- if(m=h.match(/^(story|route|station|hood)-([\w-]+)$/)){({story:openStory,route:openRoute,station:openStation,hood:openHood})[m[1]](m[2]);return}
+ if(h==='book'){openBook();return}
+ if(m=h.match(/^(story|route|station|hood|walk)-([\w-]+)$/)){({story:openStory,route:openRoute,station:openStation,hood:openHood,walk:openWalk})[m[1]](m[2]);return}
  if(m=h.match(/^(go-)?sir-(\w+)$/)){openSir(m[2],!!m[1]);return}
  hide();const tab=R[h]?h:'today';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+tab));
@@ -643,6 +704,12 @@ document.addEventListener('click',e=>{
  else if(d.reset){MOOD=null;WITHV=null;st.prefs.with=null;save();SKIP=0;if(!ALL.some(o=>fits(o,atH(),null,null)))T='today';renderToday()}
  else if(t.id==='resync')sync(true)
  else if(d.go2){location.hash=d.go2}
+ else if(d.begin){const r=CT.by[d.begin],n=wk(r.id)?.done?r.stations[0]:nextOf(r);begin(r);if(!save())toast('این مرورگر اجازهٔ ذخیره نمی‌دهد؛ پیشرفتت نمی‌ماند');location.hash='walk-'+n}
+ else if(d.stamp)doStamp(d.stamp)
+ else if(d.step!==undefined){if(d.step)location.replace('#walk-'+d.step)}
+ else if(d.unstamp){const r=CT.by[CT.by[d.unstamp].route],w=wk(r.id);delete w.stamps[d.unstamp];if(left(r).length)w.done=null;save();openWalk(d.unstamp);toast('مهر برداشته شد')}
+ else if(d.walks){SS='walk';location.hash='sir'}
+ else if(t.id==='wipeBook'){if(d.sure){st.walks={};save();openBook();toast('دفترچه پاک شد')}else{d.sure=1;t.textContent='همهٔ مهرها پاک می‌شود. برای پاک کردن دوباره بزن'}}
  else if(d.open){location.hash='place-'+d.open}
  else if(d.sir){location.hash='sir-'+d.sir}
  else if(d.close!==undefined){history.length>1?history.back():(location.hash=LAST)}
@@ -658,7 +725,7 @@ document.addEventListener('click',e=>{
  else if(d.sw){SW=SW===d.sw?null:d.sw;renderSir()}
  else if(d.r){RAD=+d.r;SEL=null;renderMap()}
  else if(d.pin){SEL=d.pin;renderMap()}
- else if(t.id==='wipe'){st={saved:[],no:[],went:[],prefs:{}};WITHV=null;LOC=null;save();renderMe();toast('سلیقه و ذخیره‌ها پاک شد')}
+ else if(t.id==='wipe'){st={saved:[],no:[],went:[],prefs:{},walks:st.walks};WITHV=null;LOC=null;save();renderMe();toast('سلیقه و ذخیره‌ها پاک شد؛ دفترچه سر جایش است')}
  else if(t.id==='area')askLoc()
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ask').classList.contains('on')){unask();return}if(e.key==='Escape'&&$('sheet').classList.contains('on'))history.back();if(e.key==='Enter'&&e.target.matches('[data-open],[data-pin]'))e.target.click()});
