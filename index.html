@@ -26,6 +26,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <link rel="stylesheet" href="https://static.neshan.org/sdk/leaflet/1.4.0/leaflet.css">
 <script src="config.js"></script>
 <script src="data-source.js"></script>
+<script src="content-source.js"></script>
 <script src="https://static.neshan.org/sdk/leaflet/1.4.0/leaflet.js" defer></script>
 </head>
 <body>
@@ -47,6 +48,7 @@ h2{font-size:20px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}
 .sec small{color:var(--acc);font-weight:700;font-size:12px}
 .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.row::-webkit-scrollbar{display:none}
+.row>.chip{flex:none}
 .demo{position:absolute;top:10px;inset-inline-start:10px;background:#fff;color:var(--blue);font:700 10px/1 Inter,sans-serif;padding:4px 7px;border-radius:6px;letter-spacing:.04em}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#DFF3E6;color:#1E7A45}
 .tag.gold{background:var(--gold);color:#3A2A00}
@@ -362,14 +364,14 @@ function rank(list){
 function whyOf(o){
  if(o.why)return o.why;
  const s=stateAt(o,atH()),nr=LOC&&far(o)<=800?'نزدیک توست و ':'';
- if(o.h&&s==='open')return `${nr}تا ساعت ${tm(o.h[1])} باز است.`;
- if(!o.h&&!o.times)return 'ساعت کارش را نداریم؛ پیش از رفتن چک کن.';
+ if(o.h&&s==='open')return `${nr}تا ساعت ${tm(o.h[1])} باز است (ساعت ثبت‌شده، بازبینی‌نشده).`;
+ if(!o.h&&!o.times)return 'ساعت واقعی‌اش را نداریم؛ با بازهٔ معمول این نوع مکان پیشنهاد شده. پیش از رفتن چک کن.';
  return 'هنوز یادداشت پرسه ندارد.'}
 
 /* ---------- کارت‌ها ---------- */
 const isFree=o=>o.price===0;
 const dots=n=>n==null?'قیمت؟':`<bdi dir="ltr">${BUD[n]}</bdi>`;const price=o=>isFree(o)?'رایگان':dots(o.price);
-const badge=o=>{const h=atH();if(o.times){const s=startH(o);return s!=null?`<span class="tag gold">امشب ${tm(s)}</span>`:''}if(!o.h)return '<span class="tag dim">ساعت نامعلوم</span>';return openAt(o,h)?'<span class="tag">الان باز است</span>':'<span class="tag dim">بسته</span>'};
+const badge=o=>{const h=atH();if(o.times){const s=startH(o);return s!=null?`<span class="tag gold">امشب ${tm(s)}</span>`:''}if(!o.h)return stateAt(o,h)==='maybe'?'<span class="tag dim">ساعت فرضی</span>':'<span class="tag dim">ساعت نامعلوم</span>';return openAt(o,h)?'<span class="tag">الان باز است</span>':'<span class="tag dim">بسته</span>'};
 const item=o=>`<button class="item" data-open="${o.id}"><div class="th">${art(o.art,'')}</div><div style="flex:1"><h4>${o.name} ${o.demo?'<span class="dm">Demo</span>':''}</h4><p>«${whyOf(o)}»</p><div class="meta">${badge(o)} ${how(o)}${isFree(o)?'<span class="tag gold">رایگان</span>':dots(o.price)}</div></div></button>`;
 const sirCard=s=>`<button class="sir" data-sir="${s.id}">${art(s.art)}${s.demo?'<span class="demo">DEMO</span>':''}<div class="b"><h4>${s.name}</h4><p>${s.stops.map(x=>byId(x[0]).sub).join(' ← ')}</p><div class="pills"><span>${sirLen(s)}</span><span>${s.cost}</span><span>فاصلهٔ مرحله‌ها تا ${mt(Math.max(...hops(s)))}</span></div></div></button>`;
 /* فاصلهٔ خط مستقیم بین مرحله‌های پشت سر هم */
@@ -396,7 +398,7 @@ function renderToday(){
  else{const sv=st.saved.includes(o.id);const s=startH(o);
  $('pick').innerHTML=`<div class="hero" data-open="${o.id}" role="button" tabindex="0">${art(o.art)}${o.demo?'<span class="demo">DEMO</span>':''}<div class="cap"><h3>${o.name}</h3><p>${o.teaser||o.sub+' · '+(o.times?'اجرا':o.demo?'محلهٔ نمونه':'تهران')}</p></div></div>
  <div class="why"><b>چرا؟</b> ${whyOf(o)}</div>
- <div class="stats"><div><b>${s!=null?tm(s):o.h?'تا '+tm(o.h[1]):'؟'}</b><span>${o.h?'باز است':s!=null?'شروع':'ساعت نامعلوم'}</span></div><div>${farBox(o)}</div><div><b>${price(o)}</b><span>قیمت</span></div></div>
+ <div class="stats"><div><b>${s!=null?tm(s):o.h?'تا '+tm(o.h[1]):'؟'}</b><span>${o.h?'ساعت ثبت‌شده':s!=null?'شروع':'ساعت نامعلوم'}</span></div><div>${farBox(o)}</div><div><b>${price(o)}</b><span>قیمت</span></div></div>
  <div class="acts"><button class="btn pri" data-go="${o.id}">${ic('go')}برو</button><button class="btn sv ${sv?'on':''}" data-save="${o.id}">${ic('heart')}${sv?'ذخیره شد':'ذخیره'}</button><button class="btn" id="other">${ic('again')}یکی دیگر</button></div>`}
  $('moods').innerHTML=MOODS.map(m=>`<button class="mood ${MOOD===m[0]?'on':''}" data-m="${m[0]}"><i>${ic(m[2])}</i>${m[1]}</button>`).join('')+`<button class="mood" data-m="${MOOD?'clear':''}" style="border-style:dashed"><i style="background:transparent">${ic(MOOD?'again':'newx')}</i>${MOOD?'همه':'هر چه شد'}</button>`;
  $('withs').innerHTML=WITH.map(w=>`<button class="chip ${WITHV===w[0]?'on':''}" data-w="${w[0]}">${w[1]}</button>`).join('');
@@ -414,16 +416,17 @@ function renderToday(){
 let CAT='all',DF=null;
 function renderDiscover(){
  $('cats').innerHTML=CATS.map(c=>`<button class="chip ${CAT===c[0]?'on':''}" data-c="${c[0]}">${c[2]?ic(c[2]):''}${c[1]}</button>`).join('');
- $('dfil').innerHTML=[['open','الان باز است'],['free','رایگان'],['near','تا ۱ کیلومتر'],['demo','نمونه‌ها']].map(f=>`<button class="chip ${DF===f[0]?'on':''}" data-df="${f[0]}">${f[1]}</button>`).join('');
- const q=$('q2').value.trim();
+ $('dfil').innerHTML=[['open','الان باز است'],['free','رایگان'],['near','تا ۱ کیلومتر'],['demo','نمونه‌ها'],...(CT?[['stories','مطالب'],['hoods','محله‌ها']]:[])].map(f=>`<button class="chip ${DF===f[0]?'on':''}" data-df="${f[0]}">${f[1]}</button>`).join('');
+ const q=$('q2').value.trim();if(CT&&(DF==='stories'||DF==='hoods')){$('dres').innerHTML=DF==='hoods'?hoodList(q):storyList(q,true);return}
  tick();const r=ALL.filter(o=>(DF==='demo'?o.demo:isReal(o))&&(CAT==='all'||o.cat===CAT)&&(!q||(o.name+o.sub+o.why).includes(q))&&(DF!=='open'||openAt(o,NOWH))&&(DF!=='free'||isFree(o))&&(DF!=='near'||(LOC&&far(o)<=1000)));
- $('dres').innerHTML=(DF==='demo'?'<p class="note" style="margin:0 0 10px">این‌ها ساختگی‌اند و فقط برای آزمایش مانده‌اند.</p>':'')+r.map(item).join('')||'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری امتحان کن.</div>'}
+ $('dres').innerHTML=(DF==='demo'?'<p class="note" style="margin:0 0 10px">این‌ها ساختگی‌اند و فقط برای آزمایش مانده‌اند.</p>':'')+r.map(item).join('')+(CT&&!DF?storyList(q):'')||'<div class="empty">چیزی پیدا نشد. واژهٔ دیگری امتحان کن.</div>'}
 
 /* ---------- سیر ---------- */
 let SW=WITHV,SS='evening';
 function renderSir(){
- $('sirF').innerHTML=[['evening','امشب'],['day','روز و آخر هفته']].map(f=>`<button class="chip ${SS===f[0]?'on':''}" data-ss="${f[0]}">${f[0]==='evening'?ic('moon'):''}${f[1]}</button>`).join('');
+ $('sirF').innerHTML=[['evening','امشب'],['day','روز و آخر هفته'],...(CT?[['walk','پیاده‌گردی']]:[])].map(f=>`<button class="chip ${SS===f[0]?'on':''}" data-ss="${f[0]}">${f[0]==='evening'?ic('moon'):''}${f[1]}</button>`).join('');
  $('sirW').innerHTML=WITH.map(w=>`<button class="chip ${SW===w[0]?'on':''}" data-sw="${w[0]}">${w[1]}</button>`).join('');
+ $('sirW').style.display=SS==='walk'?'none':'';if(SS==='walk'){$('sirList').innerHTML=`<div class="sec" style="margin-top:4px"><h2>${fa(CT.routes.length)} سیر پیاده‌گردی</h2></div>`+CT.routes.map(routeCard).join('');return}
  const r=SIRS.filter(s=>isReal(s)&&s.slot===SS&&(!SW||s.with.includes(SW)));
  $('sirList').innerHTML=`<div class="sec" style="margin-top:4px"><h2>${fa(r.length)} سیر برای شما</h2></div>`+(r.map(sirCard).join('')||'<div class="empty">برای این ترکیب هنوز سیری نچیده‌ایم.</div>')}
 
@@ -483,7 +486,7 @@ function renderMap(){
 /* ---------- من ---------- */
 function renderMe(){
  $('cnt').innerHTML=`<div><b>${fa(st.saved.length)}</b><span>ذخیره‌شده</span></div><div><b>${fa(st.went.length)}</b><span>رفته‌ام</span></div><div><b>${fa(st.no.length)}</b><span>نشان نده</span></div>`;
- $('saved').innerHTML=st.saved.map(id=>byId(id)?item(byId(id)):(SIRS.find(s=>s.id===id)?sirCard(SIRS.find(s=>s.id===id)):'')).join('')||'<div class="empty">هنوز چیزی ذخیره نکرده‌ای. روی «ذخیره» بزن تا اینجا بیاید.</div>';
+ $('saved').innerHTML=st.saved.map(id=>byId(id)?item(byId(id)):(SIRS.find(s=>s.id===id)?sirCard(SIRS.find(s=>s.id===id)):CT?.by[id]?(id.startsWith('r-')?routeCard(CT.by[id]):storyItem(CT.by[id])):'')).join('')||'<div class="empty">هنوز چیزی ذخیره نکرده‌ای. روی «ذخیره» بزن تا اینجا بیاید.</div>';
  const likes=(st.prefs.likes||[]).map(c=>CATS.find(x=>x[0]===c)[1]);
  $('know').innerHTML=`<div class="kv"><span>سلیقه</span><b>${likes.join('، ')||'هنوز نمی‌دانیم'}</b></div><div class="kv"><span>همراه معمول</span><b>${WITHV?WITH.find(w=>w[0]===WITHV)[1]:'—'}</b></div><div class="kv"><span>محدوده</span><b>${LOC?LOC.label:'انتخاب نشده'}</b></div>`;
  $('dstat').innerHTML=dataBox()}
@@ -499,9 +502,10 @@ function openPlace(id){
  <div class="pb"><div class="why"><b>چرا پرسه پیشنهاد می‌دهد؟</b><br>${o.why||'هنوز یادداشت پرسه ندارد.'}</div>
  <div class="stats"><div><b>${o.times?tm(o.times[0]):!o.h?'؟':(openAt(o,NOWH)?'باز':'بسته')}</b><span>${o.times?'شروع اجرا':o.h?'تا '+tm(o.h[1]):'ساعت نامعلوم'}</span></div><div>${farBox(o)}</div><div><b>${price(o)}</b><span>قیمت</span></div></div>
  <div class="acts"><button class="btn pri" data-go="${o.id}">${ic('go')}برو</button><button class="btn sv ${sv?'on':''}" data-save="${o.id}">${ic('heart')}${sv?'ذخیره شد':'ذخیره'}</button><button class="btn" data-shareone="${o.id}">${ic('share')}اشتراک</button></div>
- ${!o.times?`<div class="sec"><h2 style="font-size:17px">ساعات کار</h2></div><div class="hours">${!o.h?'<div><span>ساعت کار هنوز ثبت نشده</span><b>؟</b></div>':DN.map(d=>`<div><span>${d}</span><b>${tm(o.h[0])} – ${tm(o.h[1])}</b></div>`).join('')}</div>`:`<div class="sec"><h2 style="font-size:17px">اجراها</h2></div><div class="hours">${o.times.map(t=>`<div><span>امشب</span><b>${tm(t)}</b></div>`).join('')}<div><span>مکان</span><b>${byId(o.place).name}</b></div></div><p style="font-size:13px;color:var(--sub)">بلیت از منبع برگزارکننده؛ پرسه بلیت نمی‌فروشد.</p>`}
+ ${!o.times?`<div class="sec"><h2 style="font-size:17px">ساعات کار</h2></div><div class="hours">${!o.h?`<div><span>ساعت کار واقعی</span><b>ثبت نشده</b></div><div><span>بازهٔ <b>فرضی</b> برای این نوع مکان</span><b>${tm(usual(o)[0])} – ${tm(usual(o)[1])}</b></div>`:DN.map(d=>`<div><span>${d}</span><b>${tm(o.h[0])} – ${tm(o.h[1])}</b></div>`).join('')+(o.verify==='verified'?'':'<div><span>وضعیت ساعت</span><b>ثبت‌شده، بازبینی‌نشده</b></div>')}</div>`:`<div class="sec"><h2 style="font-size:17px">اجراها</h2></div><div class="hours">${o.times.map(t=>`<div><span>امشب</span><b>${tm(t)}</b></div>`).join('')}<div><span>مکان</span><b>${byId(o.place).name}</b></div></div><p style="font-size:13px;color:var(--sub)">بلیت از منبع برگزارکننده؛ پرسه بلیت نمی‌فروشد.</p>`}
  <div class="pills" style="margin-top:14px">${o.moods.map(m=>`<span>${MOODS.find(x=>x[0]===m)[1]}</span>`).join('')}${o.with.map(w=>`<span>${WITH.find(x=>x[0]===w)[1]}</span>`).join('')}</div>
  ${evs.length?`<div class="sec"><h2 style="font-size:17px">رویدادهای این مکان</h2></div>${evs.map(item).join('')}`:''}
+ ${CT?placeStories(id):''}
  <div style="display:flex;gap:8px;margin-top:14px"><button class="chip" data-went="${o.id}">${st.went.includes(id)?'رفته‌ام ✓':'رفته‌ام'}</button><button class="chip" data-no="${o.id}">دیگر نشان نده</button></div>
  <p class="note">${o.demo?'آخرین بازبینی: آذر · منبع: دادهٔ Demo':'منبع: OpenStreetMap (© OpenStreetMap contributors) · '+stLabel(o)}</p></div>`;
  show()}
@@ -539,6 +543,57 @@ function sirMap(s){
 const show=()=>{$('sheet').classList.add('on');$('pane').scrollTop=0;document.body.style.overflow='hidden'};
 const hide=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
 
+/* ---------- محتوا: مطلب، سیر پیاده‌گردی، ایستگاه و محله ---------- */
+let CT=null;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={place:'معرفی مکان',route:'سیر پیاده‌گردی',walk:'پرسه در محله',guide:'فهرست',pod:'پادکست'},CART={cafe:'cafe',food:'dinner',shop:'bazaar',art:'gallery',walk:'park'};
+const ROLE={author:'نویسنده',writer:'نگارش',route_designer:'طراح مسیر',photographer:'عکس',videographer:'ویدیو',thanks:'با تشکر از'};
+const hoodT=x=>CT.by[x.hood]?.title||'چند محله';
+const firstP=s=>s.blocks.find(b=>b.k==='p'&&b.t.length>60)?.t||'';
+const CLAMP='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden';
+const storyItem=(s,x)=>`<button class="item" data-go2="${s.route?'route-'+s.route:'story-'+s.id}"><div class="th">${art(CART[s.cat],'')}</div><div style="flex:1"><h4>${esc(s.title)}</h4><p style="${CLAMP}">${x||esc(firstP(s))}</p><div class="meta"><span class="tag dim">${KIND[s.kind]}</span> ${esc(hoodT(s))}</div></div></button>`;
+const routeCard=r=>{const s=CT.by[r.story];return `<button class="sir" data-go2="route-${r.id}">${art(CART[s.cat])}<div class="b"><h4>${esc(r.title)}</h4><p>${esc(r.range||hoodT(r))}</p><div class="pills"><span>${fa(r.stations.length)} ایستگاه</span>${r.duration?`<span>${esc(r.duration)}</span>`:'<span>مدت ثبت نشده</span>'}<span>${esc(hoodT(r))}</span></div></div></button>`};
+function storyList(q,all){const w=ParsehContent.norm(q).split(' ').filter(Boolean),l=CT.stories.filter(s=>(CAT==='all'||s.cat===CAT)&&w.every(x=>s._text.includes(x)));
+ if(!l.length)return all?'<div class="empty">مطلبی با این واژه پیدا نشد.</div>':'';
+ const f=w.join(' '),rk=s=>ParsehContent.norm(s.title).includes(f)?0:1,sn=s=>{if(!f)return'';for(const b of s.blocks){const t=ParsehContent.norm(b.t),i=t.indexOf(f);if(i>=0){const a=Math.max(0,i-35);return(a?'…':'')+esc(t.slice(a,i))+'<b>'+esc(f)+'</b>'+esc(t.slice(i+f.length,i+f.length+60))+'…'}}return''};
+ return `<div class="sec"><h2 style="font-size:17px">${fa(l.length)} مطلب</h2></div>`+(f?l.slice().sort((a,b)=>rk(a)-rk(b)):l).map(s=>storyItem(s,sn(s))).join('')}
+const hoodList=q=>{const l=CT.hoods.filter(h=>!q||h.title.includes(q));return l.map(h=>{const n=CT.of(h.id,'story_hood').length,r=CT.routes.filter(x=>x.hood===h.id).length;return `<button class="item" data-go2="hood-${h.id}"><div style="flex:1"><h4>${esc(h.title)}</h4><p>${fa(n)} مطلب${r?' · '+fa(r)+' سیر پیاده‌گردی':''}</p></div></button>`}).join('')||'<div class="empty">این محله را هنوز نداریم.</div>'};
+/* متن بدون کم‌وکاست چاپ می‌شود؛ بازه‌های درشت، مورب و لینک همان متن اصلی‌اند */
+function rich(b){const t=b.t,cut=new Set([0,t.length]);(b.m||[]).forEach(m=>{cut.add(m[0]);cut.add(m[1])});const c=[...cut].sort((x,y)=>x-y);let o='';
+ for(let i=0;i<c.length-1;i++){const x=c[i],y=c[i+1],on=(b.m||[]).filter(m=>m[0]<=x&&m[1]>=y);let h=esc(t.slice(x,y)).replace(/\n/g,'<br>');if(on.some(m=>m[2]==='b'))h=`<b>${h}</b>`;if(on.some(m=>m[2]==='i'))h=`<i>${h}</i>`;
+  const a=on.find(m=>m[2]==='a');if(a){const s=srcOf(a[3]);h=s?`<a href="#${s.route?'route-'+s.route:'story-'+s.id}">${h}</a>`:/^https?:/.test(a[3])?`<a href="${esc(a[3])}" target="_blank" rel="noopener">${h}</a>`:h}o+=h}return o}
+const ukey=u=>{try{u=decodeURIComponent(u)}catch(e){}return u.replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//,'').split(/[?#]/)[0].replace(/^http:/,'https:').replace('www.','').replace(/\/$/,'')};
+const srcOf=u=>{if(!CT.urls){CT.urls={};CT.stories.forEach(s=>CT.urls[ukey(s.source_url)]=s)}return CT.urls[ukey(u)]};
+const TAGS={h2:['<h2 style="font-size:19px;margin:22px 0 8px">','</h2>'],h3:['<h3 style="font-size:16px;margin:18px 0 6px">','</h3>'],li:['<p style="margin:0 0 8px">• ','</p>'],quote:['<div class="why">','</div>'],cap:['<p style="font-size:12.5px;color:var(--sub);margin:0 0 12px">','</p>'],p:['<p style="margin:0 0 14px">','</p>']};
+const body=(s,a,z)=>`<div style="font-size:15.5px;line-height:2;overflow-wrap:anywhere">`+s.blocks.slice(a,z+1).map(b=>{if(b.k==='hr')return'';if(b.k==='img'){const i=CT.by[b.ref];return `<div class="empty" style="padding:12px;margin:0 0 12px;font-size:12.5px">جای تصویر${i.alt?': '+esc(i.alt):''}<br>عکس: ${esc(i.credit||'نام عکاس در مطلب نیامده')}</div>`}const g=TAGS[b.k]||TAGS.p;return g[0]+rich(b)+g[1]}).join('')+'</div>';
+const kv=(a,b)=>b?`<div class="kv"><span>${a}</span><b>${b}</b></div>`:'';
+const credits=s=>`<div class="box"><h3>سازندگان و منبع</h3>${s.credits.map(c=>kv(ROLE[c.role],esc(c.name))).join('')}${kv('تاریخ انتشار',esc(s.date_text))}${kv('تصویر در منبع',s.images.length?fa(s.images.length)+' تصویر':'')}${kv('منبع',`<a href="${esc(s.source_url)}" target="_blank" rel="noopener" style="color:inherit">نشانی اصلی مطلب</a>`)}${kv('وضعیت انتشار','خصوصی؛ مجوز هنوز مشخص نیست')}${s.flags.includes('sponsor_mention')?kv('یادآوری','در متن به حامی مالی اشاره شده'):''}</div>`;
+const hdr=(a,small,t)=>`<div class="phd">${art(a)}<button class="back" data-close aria-label="بازگشت">${ic('back',2.5)}</button><div class="t"><small style="display:block">${small}</small><h1>${esc(t)}</h1></div></div><div class="pb">`;
+const saveB=id=>{const v=st.saved.includes(id);return `<div class="acts" style="grid-template-columns:1fr"><button class="btn sv ${v?'on':''}" data-save="${id}">${ic('heart')}${v?'ذخیره شد':'ذخیره'}</button></div>`};
+const sec=(t,h)=>h?`<div class="sec"><h2 style="font-size:17px">${t}</h2></div>${h}`:'';
+const adrLink=a=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('تهران، '+ParsehContent.norm(a))}" target="_blank" rel="noopener" style="color:inherit">${esc(a)}</a>`;
+function placeStories(id){const s=CT.of(id,'place_story').map(x=>CT.by[x]),q=CT.of(id,'station_same_place','station_inside_place').map(x=>CT.by[x]);
+ return sec('در سیرهای پیاده‌گردی',q.map(stItem).join(''))+sec('در مطالب پرسه',s.map(x=>storyItem(x)).join(''))}
+const stItem=q=>`<button class="item" data-go2="station-${q.id}"><div style="flex:1"><h4>${q.side?'ایستگاه فرعی':'ایستگاه '+esc(q.label)}: ${esc(q.title)}</h4><p>${esc(q.address||'نشانی در متن نیامده')}</p></div></button>`;
+function related(s){const v=CT.venues.find(x=>x.story===s.id),p=[...CT.of(s.id,'place_story')].map(byId).filter(Boolean),
+  o=new Set([...CT.of(s.id,'story_story'),...CT.of(s.id,'story_mentions_venue').map(x=>CT.by[x].story),...(v?CT.of(v.id,'story_mentions_venue'):[])]);o.delete(s.id);
+ return sec('مکان‌های روی نقشه در این مطلب',p.map(item).join(''))+sec('مطالب مرتبط',[...o].map(x=>storyItem(CT.by[x])).join(''))+(s.hood?`<div style="margin-top:12px"><button class="chip" data-go2="hood-${s.hood}">${esc(hoodT(s))}</button></div>`:'')}
+function openStory(id){const s=CT?.by[id];if(!s?.blocks)return miss();const v=CT.venues.find(x=>x.story===id);
+ $('pane').innerHTML=hdr(CART[s.cat],`${KIND[s.kind]} · ${esc(hoodT(s))}`,s.title)+saveB(id)+(s.route?`<div class="acts" style="grid-template-columns:1fr"><button class="btn pri" data-go2="route-${s.route}">دیدن ایستگاه‌های این سیر</button></div>`:'')+
+ (v?`<div class="box"><h3>اطلاعات مکان، به نقل از مطلب</h3>${v.addresses.map(a=>kv('نشانی',adrLink(a))).join('')}${v.hours_text.map(h=>kv('ساعت کاری در زمان انتشار',esc(h))).join('')}${v.phone_text.map(h=>kv('تلفن',esc(h))).join('')}${v.instagram.map(h=>kv('اینستاگرام','<bdi dir="ltr">@'+esc(h)+'</bdi>')).join('')}${kv('وضعیت',`مربوط به ${esc(v.hours_as_of)}؛ نیازمند بررسی`)}${kv('مختصات','ثبت نشده')}</div>`:'')+
+ `<div style="height:16px"></div>`+body(s,0,s.blocks.length-1)+credits(s)+related(s)+'</div>';show()}
+function openRoute(id){const r=CT?.by[id];if(!r?.stations)return miss();const s=CT.by[r.story],Q=r.stations.map(x=>CT.by[x]);
+ $('pane').innerHTML=hdr(CART[s.cat],`سیر پیاده‌گردی · ${esc(hoodT(r))}`,r.title)+`<div class="stats"><div><b>${fa(Q.length)}</b><span>ایستگاه</span></div><div><b style="font-size:13px">${esc(r.duration||'ثبت نشده')}</b><span>مدت</span></div><div><b>${fa(Q.filter(q=>q.coord_status==='verified').length)}</b><span>ایستگاه با مختصات تأییدشده</span></div></div>`+saveB(id)+
+ `<div class="box"><h3>پیش از رفتن</h3>${kv('محدوده',esc(r.range))}${kv('هدف',esc(r.goal))}${kv('ویلچر و عصا',esc(r.wheelchair))}${kv('دوچرخه',esc(r.bike))}${kv('نکته',esc(r.tips))}${kv('نقشه','ایستگاه‌ها هنوز مختصات تأییدشده ندارند و روی نقشه نمی‌آیند')}</div><div style="height:16px"></div>`+body(s,0,r.intro_to)+
+ sec('ایستگاه‌ها',`<div class="tl">${Q.map((q,i)=>`<div class="step"><div class="n"><b>${q.side?'+':fa(i+1)}</b>${i<Q.length-1?'<i></i>':''}</div><button class="item" data-go2="station-${q.id}"><div style="flex:1"><h4>${esc(q.title)}</h4><p>${esc(q.address||'نشانی در متن نیامده')}</p></div></button></div>`).join('')}</div>`)+`<button class="btn" style="width:100%" data-go2="story-${s.id}">متن کامل، پشت سر هم</button>`+credits(s)+related(s)+'</div>';show()}
+function openStation(id){const q=CT?.by[id];if(!q?.coord_status||!q.route)return miss();const s=CT.by[q.story],r=CT.by[q.route],n=r.stations[r.stations.indexOf(id)+1],p=CT.of(id,'station_same_place','station_inside_place').map(byId).filter(Boolean),v=CT.of(id,'station_same_venue').map(x=>CT.by[CT.by[x].story]);
+ $('pane').innerHTML=hdr(CART[s.cat],`${esc(r.title)} · ${q.side?'ایستگاه فرعی':'ایستگاه '+esc(q.label)}`,q.title)+`<div class="box"><h3>جای این ایستگاه</h3>${q.address?kv('نشانی',adrLink(q.address)):kv('نشانی','در متن نیامده')}${kv('مختصات','تأییدشده نداریم؛ روی نقشه نمی‌آید')}</div><div style="height:16px"></div>`+body(s,q.from+1,q.to)+sec('همین مکان روی نقشهٔ پرسه (نیازمند بررسی)',p.map(item).join(''))+sec('مطلب همین مکان',v.map(x=>storyItem(x)).join(''))+
+ `<div class="wrap" style="margin-top:16px"><button class="chip" data-go2="route-${r.id}">همهٔ ایستگاه‌ها</button>${n?`<button class="chip" data-go2="station-${n}">ایستگاه بعدی: ${esc(CT.by[n].title)}</button>`:''}</div>`+credits(s)+'</div>';show()}
+function openHood(id){const h=CT?.by[id];if(!h?.names)return miss();const l=CT.of(id,'story_hood').map(x=>CT.by[x]);
+ $('pane').innerHTML=hdr('roof','محله',h.title)+sec('سیرهای پیاده‌گردی',CT.routes.filter(r=>r.hood===id).map(routeCard).join(''))+sec('مطالب',l.filter(s=>!s.route).map(s=>storyItem(s)).join(''))+'<p class="note">گروه‌بندی محله‌ها از روی نشانی‌هاست و نیازمند بررسی است. ۵۹ مکان نقشه هنوز به محله وصل نشده‌اند.</p></div>';show()}
+const miss=()=>{$('pane').innerHTML=`<div class="pb" style="padding-top:80px"><button class="back" data-close aria-label="بازگشت">${ic('back',2.5)}</button><div class="empty">این صفحه در این نسخه نیست.</div></div>`;show()};
+const contentBox=()=>`<div class="kv"><span>محتوا (خصوصی)</span><b>${fa(CT.stories.length)} مطلب · ${fa(CT.routes.length)} سیر پیاده‌گردی · ${fa(CT.stations.length)} ایستگاه · ${fa(CT.hoods.length)} محله</b></div>`;
+
 /* ---------- پنجرهٔ موقعیت و مسیریابی ---------- */
 const ask=h=>{$('askB').innerHTML=h;$('ask').classList.add('on')},unask=()=>$('ask').classList.remove('on');
 function askLoc(msg){ask(`<h3>از کجا راه می‌افتی؟</h3><p>${msg||'فقط برای حساب کردن فاصله است و جایی فرستاده یا ذخیره نمی‌شود.'}</p><button class="btn pri" data-loc="gps">${ic('map')}موقعیت الان من</button><p style="margin-top:8px">یا یک محدوده را انتخاب کن:</p><div class="wrap">${AREAS.filter(a=>byId(a[0])).map(a=>`<button class="chip ${st.area===a[0]&&LOC?'on':''}" data-loc="${a[0]}">${a[1]}</button>`).join('')}</div>${LOC?'<button class="btn" data-loc="none">بدون موقعیت، پیشنهاد عمومی</button>':''}<button class="btn" data-loc="close">بستن</button>`)}
@@ -555,7 +610,7 @@ function askGo(o){const c=o.lat.toFixed(6)+','+o.lng.toFixed(6),L=(u,t,p)=>`<a c
 /* ---------- وضعیت داده ---------- */
 let DS={source:'',at:null,err:'',busy:false,warn:[]};
 function dataBox(){const c=(l,k)=>fa(l.filter(o=>(o.verify||(o.demo?'demo':'review'))===k).length),row=(n,l)=>`<div class="kv"><span>${n}</span><b>${c(l,'verified')} تأییدشده · ${c(l,'review')} نیازمند بررسی · ${c(l,'demo')} نمونه</b></div>`,w=DS.at?new Date(DS.at).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'';
- return `<div class="kv"><span>منبع</span><b id="dsrc">${{sheet:'گوگل‌شیت، '+w,device:'نسخهٔ ذخیره‌شدهٔ این دستگاه، '+w,backup:'فایل پشتیبان اپ'}[DS.source]||''}</b></div>${DS.err?`<div class="kv" id="derr"><span>آخرین تلاش ناموفق</span><b>${fa(DS.err)}</b></div>`:''}${row('مکان‌ها',PLACES)}${row('رویدادها',EVENTS)}${row('سیرها',SIRS)}${DS.warn.length?`<div class="kv"><span>ردیف‌های ایراددار شیت</span><b>${DS.warn.slice(0,5).join('<br>')}${DS.warn.length>5?'<br>و '+fa(DS.warn.length-5)+' مورد دیگر':''}</b></div>`:''}<button class="btn" id="resync" style="width:100%;margin-top:8px" ${DS.busy?'disabled':''}>${DS.busy?'در حال خواندن شیت…':'خواندن دوبارهٔ شیت'}</button>`}
+ return `<div class="kv"><span>منبع</span><b id="dsrc">${{sheet:'گوگل‌شیت، '+w,device:'نسخهٔ ذخیره‌شدهٔ این دستگاه، '+w,backup:'فایل پشتیبان اپ'}[DS.source]||''}</b></div>${DS.err?`<div class="kv" id="derr"><span>آخرین تلاش ناموفق</span><b>${fa(DS.err)}</b></div>`:''}${row('مکان‌ها',PLACES)}${row('رویدادها',EVENTS)}${row('سیرها',SIRS)}<div class="kv"><span>ساعت کاری مکان‌های واقعی</span><b>${fa(PLACES.filter(p=>isReal(p)&&p.h).length)} ثبت‌شده · ${fa(PLACES.filter(p=>isReal(p)&&!p.h).length)} نامعلوم (بازهٔ فرضی)</b></div>${CT?contentBox():''}${DS.warn.length?`<div class="kv"><span>ردیف‌های ایراددار شیت</span><b>${DS.warn.slice(0,5).join('<br>')}${DS.warn.length>5?'<br>و '+fa(DS.warn.length-5)+' مورد دیگر':''}</b></div>`:''}<button class="btn" id="resync" style="width:100%;margin-top:8px" ${DS.busy?'disabled':''}>${DS.busy?'در حال خواندن شیت…':'خواندن دوبارهٔ شیت'}</button>`}
 
 /* ---------- مسیریابی ---------- */
 const TABS=[['today','امروز'],['discover','کشف'],['sir','سیر'],['map','نقشه'],['me','من']];
@@ -565,6 +620,7 @@ function route(){
  const h=location.hash.slice(1)||'today';
  let m;
  if(m=h.match(/^place-([\w-]+)$/)){openPlace(m[1]);return}
+ if(m=h.match(/^(story|route|station|hood)-([\w-]+)$/)){({story:openStory,route:openRoute,station:openStation,hood:openHood})[m[1]](m[2]);return}
  if(m=h.match(/^(go-)?sir-(\w+)$/)){openSir(m[2],!!m[1]);return}
  hide();const tab=R[h]?h:'today';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+tab));
@@ -581,11 +637,12 @@ document.addEventListener('click',e=>{
  else if(d.m!==undefined){MOOD=(d.m==='clear'||d.m===''||MOOD===d.m)?null:d.m;SKIP=0;renderToday()}
  else if(d.w){WITHV=WITHV===d.w?null:d.w;st.prefs.with=WITHV;save();SKIP=0;renderToday()}
  else if(t.id==='other'){const l=rank(ALL);const cur=l[SKIP%l.length];if(cur&&!st.no.includes(cur.id))st.skips=(st.skips||0)+1;SKIP++;save();renderToday()}
- else if(d.save){const i=st.saved.indexOf(d.save);if(i<0){st.saved.push(d.save);const o=byId(d.save);if(o){st.prefs.likes=[...new Set([...(st.prefs.likes||[]),o.cat])].slice(-4)}toast('ذخیره شد · در «من» پیدایش می‌کنی')}else{st.saved.splice(i,1);toast('از ذخیره‌ها برداشته شد')}save();const h=location.hash.slice(1);if(h.startsWith('place-'))openPlace(d.save);else if(/sir-/.test(h))openSir(d.save,h.startsWith('go-'));else rerender()}
+ else if(d.save){const i=st.saved.indexOf(d.save);if(i<0){st.saved.push(d.save);const o=byId(d.save);if(o){st.prefs.likes=[...new Set([...(st.prefs.likes||[]),o.cat])].slice(-4)}toast('ذخیره شد · در «من» پیدایش می‌کنی')}else{st.saved.splice(i,1);toast('از ذخیره‌ها برداشته شد')}save();const h=location.hash.slice(1);if(h.startsWith('place-'))openPlace(d.save);else if(/^(story|route|station)-/.test(h)){const y=$('pane').scrollTop;route();$('pane').scrollTop=y}else if(/sir-/.test(h))openSir(d.save,h.startsWith('go-'));else rerender()}
  else if(d.go)askGo(byId(d.go))
  else if(d.loc){const v=d.loc;if(v==='open')askLoc();else if(v==='gps')gps();else if(v==='close')unask();else if(v==='none'){LOC=null;delete st.area;save();unask();rerender()}else if(setArea(v)){st.area=v;save();SKIP=0;unask();rerender()}}
  else if(d.reset){MOOD=null;WITHV=null;st.prefs.with=null;save();SKIP=0;if(!ALL.some(o=>fits(o,atH(),null,null)))T='today';renderToday()}
  else if(t.id==='resync')sync(true)
+ else if(d.go2){location.hash=d.go2}
  else if(d.open){location.hash='place-'+d.open}
  else if(d.sir){location.hash='sir-'+d.sir}
  else if(d.close!==undefined){history.length>1?history.back():(location.hash=LAST)}
@@ -625,7 +682,8 @@ async function sync(manual){
   if(manual)toast(changed?'دادهٔ تازه از شیت آمد':'شیت خوانده شد؛ چیزی عوض نشده')}
  catch(e){DS.busy=false;DS.err=e.message;if(location.hash==='#me')renderMe();if(manual)toast('شیت خوانده نشد؛ دادهٔ قبلی سر جایش است')}}
 async function boot(){
- try{const r=await ParsehData.start();RAW=r.data;use(r);route()}
+ const cp=ParsehContent.load();
+ try{const r=await ParsehData.start();CT=await cp;RAW=r.data;use(r);route()}
  catch(e){/* نه نسخهٔ دستگاه هست نه فایل پشتیبان؛ شاید خود شیت در دسترس باشد */
   await sync();if(!RAW){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="empty" style="margin-top:20px">داده‌ها بارگذاری نشد. اینترنت را چک کن و دوباره باز کن.</div>');return}route()}
  if(!LASTSYNC)sync();

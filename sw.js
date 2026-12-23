@@ -1,5 +1,5 @@
-const C='parseh-v7';
-const FILES=['./','index.html','config.js','data-source.js','manifest.webmanifest','data/places.json','data/events.json','data/sirs.json','icons/icon-192.png'];
+const C='parseh-v8';
+const FILES=['./','index.html','config.js','data-source.js','content-source.js','manifest.webmanifest','data/places.json','data/events.json','data/sirs.json','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
 // داده‌ها اول از شبکه، اگر نبود از حافظه
