@@ -133,6 +133,9 @@ def main(out, editorial, raws):
     hoods = [{"id": h["id"], "title": h["title"], "names": h["title"].split(" و "), "lat": None, "lng": None, "verify": "review", "basis": "گروه‌بندی دستی از روی نشانی و متن"} for h in ed["hoods"]]
     for x in stories:
         if not x["hood"]: issues.append(["story_without_hood", x["id"], x["title"]])
+    # مختصات فقط از تأییدهای نقطه‌به‌نقطه در editorial.json می‌آید؛ هیچ مختصاتی حدس زده نمی‌شود
+    for i, c in ed.get("station_coords", {}).items():
+        q = next(x for x in stations if x["id"] == i); q.update(lat=c["lat"], lng=c["lng"], coord_status="verified", coord_by=c["by"], coord_date=c["date"], coord_source=c["source"])
     for name, d in dict(stories=stories, routes=routes, stations=stations, venues=venues, hoods=hoods, images=images).items():
         (out / f"{name}.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in d) + "\n]", encoding="utf-8")
     (out / "issues.json").write_text(json.dumps(issues, ensure_ascii=False, indent=1), encoding="utf-8")
