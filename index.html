@@ -498,7 +498,10 @@ function renderMap(){
   lines=k.near.map(([p])=>`<line x1="${s.x}" y1="${s.y}" x2="${p.x}" y2="${p.y}" stroke="#4E6BD8" stroke-width="3" stroke-dasharray="6 6"/>`).join('')+
    k.sirs.map(r=>`<polyline points="${r.stops.map(x=>byId(x[0])).filter(Boolean).map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#12347C" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`).join('')}
  const pins=vis.map(o=>{const on=openAt(o,NOWH),c=o.times?'#F5C451':on?'#4E6BD8':'#9AA3C2';return `<g class="pin" data-pin="${o.id}" tabindex="0" role="button" aria-label="${o.name}"><circle cx="${o.x}" cy="${o.y}" r="${SEL===o.id?14:10}" fill="${c}" stroke="${SEL===o.id?'#F5C451':'#fff'}" stroke-width="3"/>${o.times?`<circle cx="${o.x}" cy="${o.y}" r="3.5" fill="#12347C"/>`:''}</g>`}).join('');
- $('map').innerHTML=`<path d="M300 0 C280 120 380 200 330 320 S360 480 400 520 L400 0z" style="fill:light-dark(#C9D4F2,#263159)"/>${g.join('')}${LOC?`<circle cx="${sx(LOC)}" cy="${sy(LOC)}" r="${RAD/6.5}" fill="#4E6BD81a" stroke="#4E6BD8" stroke-width="2" stroke-dasharray="6 6"/>`:''}${lines}${pins}${LOC&&LOC.mode==='gps'?`<circle cx="${sx(LOC)}" cy="${sy(LOC)}" r="9" fill="#12347C" stroke="#fff" stroke-width="4"/>`:''}`;
+ /* نقشهٔ ساده دور محدودهٔ انتخابی می‌چرخد تا پین‌ها بیرون از کادر نیفتند */
+ let F=LOC?{x:sx(LOC),y:sy(LOC),k:Math.min(1.4,145/(RAD/6.5))}:{x:200,y:230,k:1};
+ if(SEL){const q=byId(SEL),X=200+(q.x-F.x)*F.k,Y=230+(q.y-F.y)*F.k;if(X<30||X>370||Y<70||Y>330)F={x:q.x,y:q.y,k:F.k}}
+ $('map').innerHTML=`<path d="M300 0 C280 120 380 200 330 320 S360 480 400 520 L400 0z" style="fill:light-dark(#C9D4F2,#263159)"/>${g.join('')}<g transform="translate(200 230) scale(${F.k}) translate(${-F.x} ${-F.y})">${LOC?`<circle cx="${sx(LOC)}" cy="${sy(LOC)}" r="${RAD/6.5}" fill="#4E6BD81a" stroke="#4E6BD8" stroke-width="2" stroke-dasharray="6 6"/>`:''}${lines}${pins}${LOC&&LOC.mode==='gps'?`<circle cx="${sx(LOC)}" cy="${sy(LOC)}" r="9" fill="#12347C" stroke="#fff" stroke-width="4"/>`:''}</g>`;
  $('mcard').innerHTML=mapCard(o)}
 
 /* ---------- من ---------- */
