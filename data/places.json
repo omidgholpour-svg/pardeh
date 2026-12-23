@@ -28,6 +28,7 @@
   "why": "غروبش بین همه بهتر است و تا ساعت ۲۳ باز است.",
   "art": "roof",
   "demo": true,
+  "verify": "demo",
   "teaser": "هوا خوب است؛ تا یک ساعت دیگر غروب پشت‌بام‌های شهر…"
  },
  {
@@ -56,7 +57,8 @@
   ],
   "why": "دو دقیقه از موزه؛ آرام‌ترین میزهای کتاب‌خوانی محله.",
   "art": "cafe",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p3",
@@ -86,7 +88,8 @@
   ],
   "why": "نمایشگاه گروهی عکس؛ ورود رایگان، فقط تا جمعه.",
   "art": "gallery",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p4",
@@ -115,7 +118,8 @@
   ],
   "why": "غروب، خلوت‌ترین ساعت باغ است.",
   "art": "park",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p5",
@@ -145,7 +149,8 @@
   ],
   "why": "غرفه‌های دست‌ساز؛ پنج‌شنبه‌ها شلوغ‌تر است.",
   "art": "bazaar",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p6",
@@ -173,7 +178,8 @@
   ],
   "why": "شامش برای قرار دونفره است؛ میزهای کنار حیاط.",
   "art": "dinner",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p7",
@@ -201,7 +207,8 @@
   ],
   "why": "بیرون از حباب سلیقه‌ات: قفسهٔ ترجمه‌های تازه.",
   "art": "books",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p8",
@@ -228,7 +235,8 @@
   ],
   "why": "سربسته و امن؛ مناسب روزهای سرد.",
   "art": "kids",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p9",
@@ -256,7 +264,8 @@
   ],
   "why": "تا ساعت ۱ بامداد باز است؛ برای بعد از اجرا.",
   "art": "cafe",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "p10",
@@ -283,7 +292,8 @@
   ],
   "why": "برای گروه چهار تا شش نفره؛ رزرو از قبل.",
   "art": "music",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "osm-n4361403308",
@@ -311,7 +321,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4375716989",
@@ -339,7 +350,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4423102291",
@@ -367,7 +379,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4423203389",
@@ -395,7 +408,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4548129590",
@@ -424,7 +438,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4573975689",
@@ -452,7 +467,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4739446123",
@@ -480,7 +496,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4740088624",
@@ -508,7 +525,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4778118298",
@@ -536,7 +554,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4834254321",
@@ -564,7 +583,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4834254322",
@@ -592,7 +612,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4967117421",
@@ -620,7 +641,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5108031322",
@@ -648,7 +670,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5587351221",
@@ -676,7 +699,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5620520022",
@@ -704,7 +728,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5630143996",
@@ -732,7 +757,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5643481022",
@@ -760,7 +786,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5681180923",
@@ -788,7 +815,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n6010138192",
@@ -816,7 +844,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n6060971857",
@@ -844,7 +873,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n6113747387",
@@ -872,7 +902,8 @@
   ],
   "why": "",
   "art": "cafe",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n6397401940",
@@ -900,7 +931,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n7045301574",
@@ -928,7 +960,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n7192396552",
@@ -956,7 +989,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n7299091037",
@@ -984,7 +1018,8 @@
   ],
   "why": "",
   "art": "dinner",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n7769957399",
@@ -1013,7 +1048,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n8033748007",
@@ -1040,7 +1076,8 @@
   ],
   "why": "",
   "art": "books",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n12704130746",
@@ -1067,7 +1104,8 @@
   ],
   "why": "",
   "art": "books",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n12407064762",
@@ -1095,7 +1133,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n13734450413",
@@ -1123,7 +1162,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n14084364774",
@@ -1152,7 +1192,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w570044887",
@@ -1181,7 +1222,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w641200650",
@@ -1210,7 +1252,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w641200651",
@@ -1239,7 +1282,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-r5581508",
@@ -1268,7 +1312,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n26206700",
@@ -1294,7 +1339,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n28873389",
@@ -1320,7 +1366,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n28892090",
@@ -1346,7 +1393,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n31074187",
@@ -1372,7 +1420,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n3856733606",
@@ -1398,7 +1447,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4460010189",
@@ -1424,7 +1474,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4804619121",
@@ -1449,7 +1500,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4804684721",
@@ -1474,7 +1526,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4805259923",
@@ -1499,7 +1552,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n4805297221",
@@ -1524,7 +1578,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5068535321",
@@ -1550,7 +1605,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n5110583362",
@@ -1576,7 +1632,8 @@
   ],
   "why": "",
   "art": "gallery",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n6475729345",
@@ -1602,7 +1659,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n7730019280",
@@ -1628,7 +1686,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n8635883343",
@@ -1654,7 +1713,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n12000520461",
@@ -1680,7 +1740,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n13001271784",
@@ -1706,7 +1767,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-n13018563680",
@@ -1732,7 +1794,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w118574379",
@@ -1758,7 +1821,8 @@
   ],
   "why": "",
   "art": "theatre",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w4294984",
@@ -1784,7 +1848,8 @@
   ],
   "why": "",
   "art": "park",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w30725482",
@@ -1810,7 +1875,8 @@
   ],
   "why": "",
   "art": "park",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w43140833",
@@ -1836,7 +1902,8 @@
   ],
   "why": "",
   "art": "park",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w161072034",
@@ -1862,7 +1929,8 @@
   ],
   "why": "",
   "art": "park",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  },
  {
   "id": "osm-w161072035",
@@ -1888,6 +1956,7 @@
   ],
   "why": "",
   "art": "park",
-  "demo": false
+  "demo": false,
+  "verify": "review"
  }
 ]

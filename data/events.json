@@ -24,7 +24,8 @@
   ],
   "why": "اجرای امشب جا دارد؛ ۱۴ دقیقه با مترو.",
   "art": "theatre",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "e2",
@@ -49,7 +50,8 @@
   ],
   "why": "فقط امشب؛ گروه کر با سازهای محلی.",
   "art": "music",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  },
  {
   "id": "e3",
@@ -74,6 +76,7 @@
   ],
   "why": "رایگان؛ پنج‌شنبه‌ها در همان کافهٔ کتاب.",
   "art": "books",
-  "demo": true
+  "demo": true,
+  "verify": "demo"
  }
 ]
